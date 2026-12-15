@@ -1,0 +1,238 @@
+(() => {
+  const header = document.querySelector('.site-header');
+  const hero = document.querySelector('.hero');
+
+  if (header && 'IntersectionObserver' in window) {
+    const headerObserver = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }, { threshold: 0.8 });
+    if (hero) headerObserver.observe(hero);
+  }
+
+  // The links and disclosures continue to work before the script loads.
+  const menu = document.querySelector('.mobile-nav');
+  if (menu) {
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false;
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+
+  const tiles = Array.from(document.querySelectorAll('[data-gallery]'));
+  const gallery = document.querySelector('.gallery-dialog');
+  if (tiles.length && typeof gallery?.showModal === 'function') {
+    const image = gallery.querySelector('figure img');
+    const caption = gallery.querySelector('figcaption');
+    const position = gallery.querySelector('.gallery-position');
+    let active = 0;
+    let touchStart = null;
+
+    function selectImage(index) {
+      active = (index + tiles.length) % tiles.length;
+      const tile = tiles[active];
+      const description = tile.querySelector('img').alt;
+      image.src = tile.href;
+      caption.textContent = description;
+      position.textContent = (active + 1) + ' of ' + tiles.length;
+    }
+
+    tiles.forEach((tile, index) => {
+      tile.setAttribute('aria-haspopup', 'dialog');
+      tile.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectImage(index);
+        gallery.showModal();
+      });
+    });
+
+    gallery.querySelector('[data-gallery-prev]').addEventListener('click', () => selectImage(active - 1));
+    gallery.querySelector('[data-gallery-next]').addEventListener('click', () => selectImage(active + 1));
+    gallery.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        selectImage(active + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+
+    image.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    image.addEventListener('touchcancel', () => { touchStart = null; });
+    image.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStart.clientX;
+      const deltaY = touch.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+        selectImage(active + (deltaX > 0 ? -1 : 1));
+      }
+    }, { passive: true });
+  }
+
+  const ticker = document.querySelector('.quality-ticker');
+  if (ticker) {
+    const track = ticker.querySelector('.quality-track');
+    const repeat = ticker.querySelector('.quality-strip').cloneNode(true);
+    const toggle = ticker.querySelector('.quality-toggle');
+    repeat.classList.add('quality-repeat');
+    repeat.removeAttribute('aria-label');
+    repeat.setAttribute('aria-hidden', 'true');
+    track.append(repeat);
+    ticker.classList.add('is-looping');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const paused = ticker.classList.toggle('is-paused');
+      toggle.setAttribute('aria-label', paused ? 'Resume benefits scroll' : 'Pause benefits scroll');
+    });
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reviews = document.querySelector('.reviews');
+  const track = reviews?.querySelector('.review-track');
+  if (track && track.children.length > 1) {
+    const controls = reviews.querySelector('.review-controls');
+    let timer, moving = false, reading = false, visible = false;
+    controls.hidden = false;
+    track.classList.add('ready');
+    function activate(active) {
+      for (const card of track.children) card.setAttribute('aria-hidden', String(card !== active));
+    }
+    activate(track.firstElementChild);
+    function schedule() {
+      clearTimeout(timer);
+      if (visible && !document.hidden && !moving && !reading &&
+          !reducedMotion.matches && !reviews.querySelector(':focus-visible')) {
+        timer = setTimeout(() => slide(1, true), 3000);
+      }
+    }
+    function slide(direction, automatic = false) {
+      if (moving) return;
+      clearTimeout(timer);
+      moving = true;
+      const first = track.firstElementChild;
+      const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+      const forward = direction > 0;
+      const active = forward ? first.nextElementSibling : track.lastElementChild;
+      // Keep the trailing preview filled even with just two reviews.
+      const extra = (forward ? first : active).cloneNode(true);
+      track.append(extra);
+      if (!forward) track.prepend(active);
+      activate(active);
+      const finish = () => {
+        if (forward) track.append(first);
+        extra.remove();
+        moving = false;
+        schedule();
+      };
+      if (reducedMotion.matches || !track.animate) return finish();
+      const frames = [{transform:'translateX(0)'}, {transform:'translateX(-' + step + 'px)'}];
+      const animation = track.animate(forward ? frames : frames.reverse(), {
+        duration: automatic ? 800 : 620,
+        easing: 'cubic-bezier(.42,0,.25,1)',
+        fill: 'forwards'
+      });
+      animation.oncancel = finish;
+      animation.onfinish = () => {
+        // Keep the last frame until the cards are reordered to avoid a flash.
+        animation.oncancel = null;
+        finish();
+        animation.cancel();
+      };
+    }
+    controls.querySelector('[data-review-prev]').onclick = () => slide(-1);
+    controls.querySelector('[data-review-next]').onclick = () => slide(1);
+    reviews.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        slide(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    let start;
+    track.addEventListener('pointerdown', event => {
+      start = event.clientX;
+      track.setPointerCapture(event.pointerId);
+      clearTimeout(timer);
+    });
+    track.addEventListener('pointerup', event => {
+      const delta = event.clientX - start;
+      if (Math.abs(delta) > 45) slide(delta < 0 ? 1 : -1);
+      else schedule();
+    });
+    track.addEventListener('pointercancel', schedule);
+    track.addEventListener('mouseenter', () => { reading = true; schedule(); });
+    track.addEventListener('mouseleave', () => { reading = false; schedule(); });
+    reviews.addEventListener('focusin', schedule);
+    reviews.addEventListener('focusout', () => setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      }).observe(track);
+    } else { visible = true; schedule(); }
+  }
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const el = entry.target;
+      if (entry.isIntersecting) {
+        if (!el.hasAttribute('data-motion-pending')) return;
+        el.removeAttribute('data-motion-pending');
+        el.classList.add('motion-in');
+      } else if (entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) {
+        // Re-arm only below the viewport so scrolling back up stays readable.
+        el.classList.remove('motion-in');
+        el.setAttribute('data-motion-pending', '');
+      } else {
+        // A jump link or a fast scroll can skip the entire viewport.
+        el.removeAttribute('data-motion-pending');
+        el.classList.remove('motion-in');
+      }
+    });
+  }, { threshold: 0 });
+
+  function stage(selector, direction, step = 0) {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.dataset.motion = direction;
+      element.style.setProperty('--ng-delay', Math.min(index, 3) * step + 'ms');
+      const bounds = element.getBoundingClientRect();
+      if (bounds.top >= 0) element.setAttribute('data-motion-pending', '');
+      revealObserver.observe(element);
+    });
+  }
+
+  stage('.hero-copy > *', 'rise', 90);
+  stage('.hero-pouch', 'art');
+  stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
+  stage('.safety-card', 'rise', 85);
+  stage('.safety-grid > .button, .safety-note, .social > .shell > .button', 'rise');
+  stage('.feature', 'art');
+  stage('.story > div', 'rise', 90);
+  stage('.reviews > div', 'rise', 90);
+  stage('.catalog-grid > *', 'rise', 65);
+  stage('.values-grid > *', 'rise', 65);
+  stage('.gallery-tile', 'art', 65);
+  stage('.footer-content > *', 'rise', 55);
+
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      revealObserver.disconnect();
+      document.querySelectorAll('[data-motion]').forEach(element => {
+        element.removeAttribute('data-motion-pending');
+        element.classList.remove('motion-in');
+      });
+    }
+  });
+})();

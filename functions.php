@@ -1,0 +1,160 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+const NG_PURE_DEFAULT_FOOD_LICENSE = '11326010001234';
+const NG_PURE_INSTAGRAM = 'https://www.instagram.com/ngpure.food/';
+
+function ng_pure_setup() {
+    add_theme_support( 'title-tag' );
+    add_theme_support( 'post-thumbnails' );
+    add_theme_support( 'woocommerce' );
+}
+add_action( 'after_setup_theme', 'ng_pure_setup' );
+
+function ng_pure_styles() {
+    $version = wp_get_theme()->get( 'Version' );
+    wp_enqueue_style( 'ng-pure-fonts', 'https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap', array(), null );
+    wp_enqueue_style( 'ng-pure', get_stylesheet_uri(), array( 'ng-pure-fonts' ), $version );
+    if ( is_front_page() ) {
+        wp_enqueue_style( 'ng-pure-motion', get_theme_file_uri( '/motion.css' ), array( 'ng-pure' ), $version );
+        wp_enqueue_script( 'ng-pure-motion', get_theme_file_uri( '/motion.js' ), array(), $version, true );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'ng_pure_styles' );
+
+function ng_pure_customize( $customizer ) {
+    $customizer->add_section( 'ng_pure_homepage', array( 'title' => __( 'NG Pure homepage', 'ng-pure' ) ) );
+    foreach ( array(
+        'pepper_product' => array( 'Black pepper WooCommerce product ID', 'absint', 'number' ),
+        'cardamom_product' => array( 'Cardamom WooCommerce product ID', 'absint', 'number' ),
+        'cloves_product' => array( 'Cloves WooCommerce product ID', 'absint', 'number' ),
+        'bay-leaves_product' => array( 'Bay leaves WooCommerce product ID', 'absint', 'number' ),
+        'pepper_delivery_note' => array( 'Black pepper delivery note', 'sanitize_text_field', 'text' ),
+        'food_license'   => array( 'Verified FSSAI licence number', 'sanitize_text_field', 'text' ),
+        'food_document'  => array( 'Food safety document URL', 'esc_url_raw', 'url' ),
+        'instagram'      => array( 'Instagram profile URL', 'esc_url_raw', 'url' ),
+        'facebook'       => array( 'Facebook profile URL', 'esc_url_raw', 'url' ),
+        'youtube'        => array( 'YouTube channel URL', 'esc_url_raw', 'url' ),
+    ) as $setting => $args ) {
+        $key = 'ng_pure_' . $setting;
+        $customizer->add_setting( $key, array(
+            'default'           => 'food_license' === $setting ? NG_PURE_DEFAULT_FOOD_LICENSE : ( 'instagram' === $setting ? NG_PURE_INSTAGRAM : '' ),
+            'sanitize_callback' => $args[1],
+        ) );
+        $customizer->add_control( $key, array(
+            'section' => 'ng_pure_homepage',
+            'label'   => $args[0],
+            'type'    => $args[2],
+        ) );
+    }
+}
+add_action( 'customize_register', 'ng_pure_customize' );
+
+function ng_pure_page_url( $slug, $fallback ) {
+    $page = get_page_by_path( $slug );
+    return $page && 'publish' === get_post_status( $page ) ? get_permalink( $page ) : $fallback;
+}
+
+function ng_pure_action( $url, $label, $color ) {
+    return sprintf(
+        '<a class="button has-arrow %s" href="%s">%s</a>',
+        esc_attr( $color ),
+        esc_url( $url ),
+        esc_html( $label )
+    );
+}
+
+function ng_pure_testimonials() {
+    $reviews = get_comments( array(
+        'post_type' => 'product', 'post_status' => 'publish', 'status' => 'approve',
+        'type' => 'review', 'parent' => 0, 'number' => 8,
+    ) );
+    $cards = '';
+    foreach ( $reviews as $review ) {
+        if ( post_password_required( $review->comment_post_ID ) || ! trim( $review->comment_content ) ) {
+            continue;
+        }
+        $cards .= sprintf(
+            '<figure class="review"><blockquote>%s</blockquote><figcaption>%s<span><strong>%s</strong><br>%s</span></figcaption></figure>',
+            esc_html( wp_strip_all_tags( $review->comment_content ) ),
+            get_avatar( $review, 46, '', '', array( 'loading' => 'lazy' ) ),
+            esc_html( get_comment_author( $review ) ),
+            esc_html( get_the_title( $review->comment_post_ID ) )
+        );
+    }
+    return $cards;
+}
+
+function ng_pure_render_homepage() {
+    $home = home_url( '/' );
+    $shop = $home . '#shop';
+    $cart = $shop;
+    $cards = array();
+    $has_store = function_exists( 'wc_get_product' );
+    if ( $has_store ) {
+        $shop = wc_get_page_permalink( 'shop' ) ?: $shop;
+        $cart = wc_get_cart_url() ?: $shop;
+    }
+    foreach ( array( 'pepper' => 'wayanadan-black-pepper', 'cardamom' => 'cardamom', 'cloves' => 'cloves', 'bay-leaves' => 'bay-leaves' ) as $key => $slug ) {
+        $product = false;
+        if ( $has_store ) {
+            $id = absint( get_theme_mod( 'ng_pure_' . $key . '_product' ) );
+            if ( ! $id ) {
+                $page = get_page_by_path( $slug, OBJECT, 'product' );
+                $id = $page ? $page->ID : 0;
+            }
+            $product = $id ? wc_get_product( $id ) : false;
+            if ( $product && ( 'publish' !== $product->get_status() || ! $product->is_visible() ) ) {
+                $product = false;
+            }
+        }
+        $url = $product ? $product->get_permalink() : '';
+        $price_html = $product ? wp_kses_post( $product->get_price_html() ) : '';
+        $can_add = $product && $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
+        $cards[ $key . '-link' ] = $url ? 'href="' . esc_url( $url ) . '"' : '';
+        $cards[ $key . '-price' ] = $price_html ? '<p class="price">' . $price_html . '</p>' : '';
+        $cards[ $key . '-buy' ] = $product
+            ? ng_pure_action( $can_add ? $product->add_to_cart_url() : $url, $can_add ? 'Add To Cart' : 'View Product', 'yellow' )
+            : '<button type="button" class="button yellow" disabled>Coming soon</button>';
+        if ( 'pepper' === $key ) {
+            $product_url = $url ?: $home . '#pepper';
+            $price = $price_html;
+        }
+    }
+    $delivery_note = get_theme_mod( 'ng_pure_pepper_delivery_note' );
+    $feature_price = $price ? '<span class="feature-price">' . $price . '</span>' : '';
+    if ( $price && $delivery_note ) {
+        $feature_price .= ' <span class="feature-delivery">' . esc_html( $delivery_note ) . '</span>';
+    }
+    $license = get_theme_mod( 'ng_pure_food_license', NG_PURE_DEFAULT_FOOD_LICENSE );
+    $document = get_theme_mod( 'ng_pure_food_document' );
+    $instagram = get_theme_mod( 'ng_pure_instagram', NG_PURE_INSTAGRAM );
+    $slots = $cards + array(
+        'testimonials'  => ng_pure_testimonials(),
+        'assets'        => esc_url( get_theme_file_uri( '/assets' ) ),
+        'home'          => esc_url( $home ),
+        'story'         => esc_url( ng_pure_page_url( 'our-story', $home . '#story' ) ),
+        'learn'         => esc_url( ng_pure_page_url( 'our-story', $home . '#values' ) ),
+        'recipes'       => esc_url( ng_pure_page_url( 'recipes', ng_pure_page_url( 'recipe', $home . '#journey' ) ) ),
+        'contact'       => esc_url( ng_pure_page_url( 'contact', $home . '#contact' ) ),
+        'shop'          => esc_url( $shop ),
+        'cart'          => esc_url( $cart ),
+        'product'       => esc_url( $product_url ),
+        'buy'           => $cards['pepper-buy'],
+        'feature-price' => $feature_price ? '<span class="feature-pricing">' . $feature_price . '</span>' : '',
+        'license'       => $license ? '<p class="seal-license">Licence No. ' . esc_html( $license ) . '</p>' : '',
+        'document'      => $document ? ng_pure_action( $document, 'View Document', 'red' ) : '<span></span>',
+        'instagram'     => $instagram ? '<a class="button red has-arrow" href="' . esc_url( $instagram ) . '" target="_blank" rel="noopener noreferrer">See More On Instagram</a>' : '',
+    );
+    $slots['footer-license'] = $license ? 'Lic. no. ' . esc_html( $license ) : '';
+    foreach ( array( 'facebook', 'instagram', 'youtube' ) as $network ) {
+        $url = 'instagram' === $network ? $instagram : get_theme_mod( 'ng_pure_' . $network );
+        $slots[ $network . '-link' ] = $url ? 'href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer"' : '';
+    }
+    $replacements = array();
+    foreach ( $slots as $key => $value ) {
+        $replacements[ '{{' . $key . '}}' ] = $value;
+    }
+    // The bundled template is trusted markup. Values are escaped at their point of insertion above.
+    echo strtr( file_get_contents( get_theme_file_path( '/homepage.html' ) ), $replacements );
+}
