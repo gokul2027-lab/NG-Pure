@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.10
+Version: 1.3.11
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -80,7 +80,8 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 .quality-strip{display:flex;align-items:center;justify-content:space-evenly;gap:24px;padding:20px 30px;margin:0;list-style:none;min-height:90px;color:var(--maroon);font:500 clamp(16px,2vw,23px)/1.3 var(--heading)}
 .quality-strip li{display:flex;align-items:center;gap:13px}
 .quality-strip li::before{content:"✦";color:var(--red)}
-.grain{background:#ffc107 url("assets/grain.png") repeat;background-blend-mode:multiply}
+/* An 85% yellow overlay leaves 15% of the wave pattern visible. */
+.grain{--wave-overlay:rgb(255 193 7 / 85%);background:linear-gradient(var(--wave-overlay),var(--wave-overlay)),url("assets/grain.png") repeat var(--yellow);background-blend-mode:normal,multiply}
 .safety-section{padding-top:60px}
 .safety-panel{border-radius:20px;padding:58px 40px 53px}
 .safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:21px;margin-top:43px;align-items:start}
@@ -161,7 +162,7 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 .review figcaption{display:flex;gap:14px;align-items:center;margin-top:auto;padding-top:18px;border-top:1px solid #0000001a;font-size:13.65px;line-height:20px}
 .review strong{font:600 14.56px var(--heading)}
 .review img{border-radius:50%;width:46px;height:46px;object-fit:cover}
-.social{padding-block:80px;text-align:center;background-image:linear-gradient(#ffc107d9,#ffc107d9),url("assets/grain.png");background-blend-mode:normal,multiply}
+.social{padding-block:80px;text-align:center;}
 .social .section-intro p{font-size:16px;line-height:27.3px}
 .social-grid{margin:29px 0 31px}
 .social-grid img{width:100%;aspect-ratio:280/498;object-fit:cover}
