@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.4
+Version: 1.3.5
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -253,7 +253,7 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 
 /* FSSAI poster and player share the same footprint. */
 .safety-video{background:#f8ebcc;min-height:0;padding:10px;border:1px solid #2a200c1a}
-.safety-video .safety-photo-frame,.safety-video video{display:block;position:relative;width:100%;aspect-ratio:516/252;border:0;border-radius:10px;padding:0;background:#211910;color:white;opacity:1}
+.safety-video .safety-photo-frame,.safety-video iframe,.safety-video video{display:block;position:relative;width:100%;aspect-ratio:516/252;border:0;border-radius:10px;padding:0;background:#211910;color:white;opacity:1}
 .safety-video button:enabled{cursor:pointer}
 .safety-video button:disabled{cursor:default}
 .safety-video button::before,.safety-video button::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none}

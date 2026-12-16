@@ -291,8 +291,28 @@
   });
 })();
 
-// Load the MP4 only on an explicit play request.
+// Keep the original poster and avoid third-party requests until playback.
 document.querySelector('.safety-video button[data-video]')?.addEventListener('click', function () {
+  const url = new URL(this.dataset.video, document.baseURI);
+  const host = url.hostname.replace(/^(www|m|music)\./, '');
+  let id;
+  if (host === 'youtu.be') {
+    id = url.pathname.slice(1);
+  } else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = url.pathname === '/watch' ? url.searchParams.get('v')
+      : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+  }
+  if (id && /^[\w-]{11}$/.test(id)) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Why FSSAI Matters?';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    this.replaceWith(frame);
+    frame.focus();
+    return;
+  }
   const player = document.createElement('video');
   player.controls = true;
   player.playsInline = true;

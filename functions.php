@@ -2,6 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const NG_PURE_DEFAULT_FOOD_LICENSE = '11326010001234';
+const NG_PURE_FOOD_VIDEO = 'https://youtu.be/Rx-J92ukrZ8';
 const NG_PURE_INSTAGRAM = 'https://www.instagram.com/ngpure.food/';
 
 function ng_pure_setup() {
@@ -23,6 +24,11 @@ function ng_pure_styles() {
 add_action( 'wp_enqueue_scripts', 'ng_pure_styles' );
 
 function ng_pure_customize( $customizer ) {
+    $defaults = array(
+        'food_license' => NG_PURE_DEFAULT_FOOD_LICENSE,
+        'food_video'   => NG_PURE_FOOD_VIDEO,
+        'instagram'    => NG_PURE_INSTAGRAM,
+    );
     $customizer->add_section( 'ng_pure_homepage', array( 'title' => __( 'NG Pure homepage', 'ng-pure' ) ) );
     foreach ( array(
         'pepper_product' => array( 'Black pepper WooCommerce product ID', 'absint', 'number' ),
@@ -31,7 +37,7 @@ function ng_pure_customize( $customizer ) {
         'bay-leaves_product' => array( 'Bay leaves WooCommerce product ID', 'absint', 'number' ),
         'pepper_delivery_note' => array( 'Black pepper delivery note', 'sanitize_text_field', 'text' ),
         'food_license'   => array( 'Verified FSSAI licence number', 'sanitize_text_field', 'text' ),
-        'food_video'     => array( 'Why FSSAI Matters? — MP4 video URL', 'esc_url_raw', 'url' ),
+        'food_video'     => array( 'Why FSSAI Matters? — YouTube or MP4 URL', 'esc_url_raw', 'url' ),
         'food_document'  => array( 'Food safety document URL', 'esc_url_raw', 'url' ),
         'instagram'      => array( 'Instagram profile URL', 'esc_url_raw', 'url' ),
         'facebook'       => array( 'Facebook profile URL', 'esc_url_raw', 'url' ),
@@ -39,7 +45,7 @@ function ng_pure_customize( $customizer ) {
     ) as $setting => $args ) {
         $key = 'ng_pure_' . $setting;
         $customizer->add_setting( $key, array(
-            'default'           => 'food_license' === $setting ? NG_PURE_DEFAULT_FOOD_LICENSE : ( 'instagram' === $setting ? NG_PURE_INSTAGRAM : '' ),
+            'default'           => $defaults[ $setting ] ?? '',
             'sanitize_callback' => $args[1],
         ) );
         $customizer->add_control( $key, array(
@@ -128,7 +134,7 @@ function ng_pure_render_homepage() {
         $feature_price .= ' <span class="feature-delivery">' . esc_html( $delivery_note ) . '</span>';
     }
     $license = get_theme_mod( 'ng_pure_food_license', NG_PURE_DEFAULT_FOOD_LICENSE );
-    $video_url = esc_url( get_theme_mod( 'ng_pure_food_video', '' ), array( 'http', 'https' ) );
+    $video_url = esc_url( get_theme_mod( 'ng_pure_food_video', NG_PURE_FOOD_VIDEO ), array( 'http', 'https' ) );
     $poster = esc_url( get_theme_file_uri( '/assets/safety-video.svg' ) );
     $video = $video_url
         ? '<button type="button" class="safety-photo-frame" data-video="' . $video_url . '" aria-label="Play Why FSSAI Matters?">'
