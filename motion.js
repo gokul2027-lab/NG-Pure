@@ -1,4 +1,58 @@
+// Shared by the homepage, dialogs and dynamically added WooCommerce controls.
 (() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(any-hover: hover)');
+  const segmenter = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+
+  function roll(event) {
+    const button = event.target.closest('.button, .wp-element-button, .wc-block-components-button');
+    if (!button || reduced.matches || !Element.prototype.animate ||
+        button.matches(':disabled, .disabled, .loading, [aria-disabled="true"]')) return;
+    if (event.type === 'pointerover') {
+      if (!hover.matches || event.pointerType === 'touch' || button.contains(event.relatedTarget)) return;
+    } else if (!button.matches(':focus-visible')) return;
+
+    const label = button.querySelector('.wc-block-components-button__text') || button;
+    const original = label.firstChild;
+    if (label.childNodes.length !== 1 || original.nodeType !== Node.TEXT_NODE) return;
+    const text = original.data.trim();
+    if (!text || label.scrollHeight > label.clientHeight + 1) return;
+    const letters = segmenter ? Array.from(segmenter.segment(text), part => part.segment) : Array.from(text);
+    const strip = document.createElement('span');
+    strip.className = 'ng-roll';
+    const glyphs = [];
+    let word;
+    for (const letter of letters) {
+      if (/\s/.test(letter)) {
+        word = null;
+        strip.append(letter);
+        continue;
+      }
+      if (!word) {
+        word = document.createElement('span');
+        strip.append(word);
+      }
+      const cell = document.createElement('span');
+      const glyph = document.createElement('span');
+      glyph.textContent = letter;
+      cell.append(glyph);
+      word.append(cell);
+      glyphs.push(glyph);
+    }
+    original.replaceWith(strip);
+    const step = Math.min(24, 240 / Math.max(1, glyphs.length - 1));
+    const animations = glyphs.map((glyph, index) => glyph.animate(
+      [{transform: 'translateY(0)'}, {transform: 'translateY(-100%)'}],
+      {duration: 205, delay: index * step, easing: 'cubic-bezier(.45,0,.25,1)'}
+    ));
+    animations.at(-1).onfinish = () => strip.replaceWith(original);
+  }
+  document.addEventListener('pointerover', roll);
+  document.addEventListener('focusin', roll);
+})();
+
+(() => {
+  if (!document.querySelector('.hero')) return;
   const header = document.querySelector('.site-header');
   const hero = document.querySelector('.hero');
 

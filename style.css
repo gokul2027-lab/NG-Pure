@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.2
+Version: 1.3.3
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -22,9 +22,12 @@ h2 em{color:var(--red)}
 .peach{background:var(--peach)}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:49px;padding:9px 26px;border-radius:999px;border:0;text-decoration:none;font-size:17px;font-weight:700;cursor:pointer;line-height:1.25}
 .button.red{background:var(--red);color:white}
-.button.red:hover{background:var(--maroon)}
 .button.yellow{background:var(--yellow);color:var(--ink)}
-.button.yellow:hover{background:#ffce38}
+/* The second line is a shadow, so the accessible label is never duplicated. */
+.ng-roll{pointer-events:none;line-height:1.25}
+.ng-roll>span{white-space:nowrap}
+.ng-roll>span>span{display:inline-block;clip-path:inset(0 -0.08em)}
+.ng-roll>span>span>span{display:block;text-shadow:0 1.25em currentColor}
 .button:disabled{cursor:default;opacity:.64}
 .button:disabled:hover{background:var(--yellow)}
 .has-arrow::after,[data-gallery-prev]::before,[data-gallery-next]::before,[data-review-prev]::before,[data-review-next]::before{

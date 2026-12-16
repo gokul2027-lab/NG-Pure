@@ -17,8 +17,8 @@ function ng_pure_styles() {
     wp_enqueue_style( 'ng-pure', get_stylesheet_uri(), array( 'ng-pure-fonts' ), $version );
     if ( is_front_page() ) {
         wp_enqueue_style( 'ng-pure-motion', get_theme_file_uri( '/motion.css' ), array( 'ng-pure' ), $version );
-        wp_enqueue_script( 'ng-pure-motion', get_theme_file_uri( '/motion.js' ), array(), $version, true );
     }
+    wp_enqueue_script( 'ng-pure-motion', get_theme_file_uri( '/motion.js' ), array(), $version, true );
 }
 add_action( 'wp_enqueue_scripts', 'ng_pure_styles' );
 

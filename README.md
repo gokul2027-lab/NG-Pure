@@ -1,6 +1,6 @@
 # NG Pure | WordPress theme and project handoff
 
-**16 December 2026 · Theme 1.3.2 · Homepage built locally · GitHub repository connected**
+**16 December 2026 · Theme 1.3.3 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -12,7 +12,7 @@ If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP i
 
 ## Resume here
 
-1. Check the current user request and any uncommitted edits before changing files. The last local design change set the product cards to #FAF8F4 and added the divider above Our Story.
+1. Check the current user request and any uncommitted edits before changing files. The latest change adds the rolling button labels from buttonreference1.mp4.
 2. Start future work from the private GitHub main branch. The original Windows checkout has separate local commit history. Fetch and compare both histories before pushing from that checkout. Never force-push.
 3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
 
@@ -87,6 +87,12 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 16 December 2026 — Rolling button labels · 1.3.3
+
+Updated functions.php, motion.js, motion.css and style.css. The shared script runs on all theme pages. Text rolls up once from left to right on hover or keyboard focus. Preserve the fixed arrow and pill colours. Each character takes 205 ms with up to 24 ms between starts. Reduced motion, disabled buttons and touch hover skip the effect. Keep simple text inside .button or .wp-element-button, or use the WooCommerce block label span.
+
+Node syntax check passed. On [localhost](http://localhost:8765/?v=133#shop) the narrow Add To Cart button started the stagger and stayed 56 px tall without console errors. Verify WooCommerce on staging. Both theme folders and the static preview assets were synchronized. GitHub base 5f3483f matched the original local tree. This change travels with the new ZIP and GitHub sync. Check remote main for the resulting commit. Production remains unchanged.
 
 ### 2026-12-16 · Complete GitHub theme snapshot
 
