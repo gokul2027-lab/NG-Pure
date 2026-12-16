@@ -97,6 +97,61 @@
     });
   }
 
+  // Reuse the catalog's product data and purchase actions in the featured card.
+  const feature = document.querySelector('.harvest .feature');
+  const alternatives = [...document.querySelectorAll('.catalog-grid [data-spice]:not([data-spice="pepper"])')];
+  if (feature && alternatives.length) {
+    const photo = feature.querySelector('.feature-photo');
+    const copy = feature.querySelector('.feature-copy');
+    const slides = [[photo, copy]];
+    for (const product of alternatives) {
+      const source = product.querySelector('.product-copy');
+      const action = source.querySelector('.button');
+      const cover = product.querySelector('img').cloneNode();
+      cover.className = 'feature-photo';
+      cover.alt = source.querySelector('h3').textContent;
+      const panel = copy.cloneNode();
+      panel.append(source.querySelector('h3').cloneNode(true), source.querySelector('p').cloneNode(true));
+      const buy = document.createElement('div');
+      buy.className = 'feature-buy';
+      const link = action.cloneNode(true);
+      if (link.matches('button:not(:disabled)')) {
+        link.removeAttribute('data-add');
+        link.addEventListener('click', () => action.click());
+      }
+      buy.append(link);
+      const price = source.querySelector('.price');
+      if (price) {
+        const amount = document.createElement('span');
+        amount.className = 'feature-pricing feature-price';
+        amount.append(...price.cloneNode(true).childNodes);
+        buy.append(amount);
+      }
+      panel.append(buy);
+      panel.inert = true;
+      feature.append(panel);
+      slides.push([cover, panel]);
+    }
+    let current = 0;
+    feature.setAttribute('aria-label', 'Featured products');
+    feature.setAttribute('aria-live', 'polite');
+    function showSlide(step) {
+      const previous = slides[current];
+      current = (current + step + slides.length) % slides.length;
+      previous[0].replaceWith(slides[current][0]);
+      previous[1].inert = true;
+      slides[current][1].inert = false;
+    }
+    for (const [name, label, step] of [['prev', 'Previous product', -1], ['next', 'Next product', 1]]) {
+      const arrow = document.createElement('button');
+      arrow.type = 'button';
+      arrow.className = 'feature-arrow feature-' + name;
+      arrow.setAttribute('aria-label', label);
+      arrow.addEventListener('click', () => showSlide(step));
+      feature.append(arrow);
+    }
+  }
+
   const search = document.querySelector('.nav-search');
   if (search) {
     const input = search.querySelector('input');
