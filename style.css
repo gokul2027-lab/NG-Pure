@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.9
+Version: 1.3.10
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -284,3 +284,9 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 .ng-video-popup :is(iframe,video){display:block;border:0;border-radius:inherit;width:100%;height:auto;aspect-ratio:16/9}
 .ng-video-popup button{position:absolute;right:0;bottom:calc(100% + 10px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font:30px/1 Arial,sans-serif;cursor:pointer}
 .ng-video-popup button:hover{background:var(--red);color:white}
+
+/* The ring follows the mouse without intercepting links or obscuring the pointer. */
+.ng-cursor{position:fixed;inset:0 auto auto 0;width:0;height:0;pointer-events:none;z-index:9999}
+.ng-cursor::before{content:"";display:block;position:absolute;left:-15px;top:-15px;width:30px;height:30px;border:1.5px solid var(--red);border-radius:50%;box-shadow:0 0 0 1px #fff8;opacity:.72;transition:transform .2s ease-out,border-color .2s ease,background-color .2s ease}
+.ng-cursor.is-link::before{transform:scale(1.45);border-color:#dba124;background-color:#ffc10714}
+body:has(dialog[open]) .ng-cursor{display:none}
