@@ -14,7 +14,7 @@ add_action( 'after_setup_theme', 'ng_pure_setup' );
 
 function ng_pure_styles() {
     $version = wp_get_theme()->get( 'Version' );
-    wp_enqueue_style( 'ng-pure-fonts', 'https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap', array(), null );
+    wp_enqueue_style( 'ng-pure-fonts', 'https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Prociono&display=swap', array(), null );
     wp_enqueue_style( 'ng-pure', get_stylesheet_uri(), array( 'ng-pure-fonts' ), $version );
     if ( is_front_page() ) {
         wp_enqueue_style( 'ng-pure-motion', get_theme_file_uri( '/motion.css' ), array( 'ng-pure' ), $version );
