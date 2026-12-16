@@ -97,6 +97,56 @@
     });
   }
 
+  const search = document.querySelector('.nav-search');
+  if (search) {
+    const input = search.querySelector('input');
+    const results = search.querySelector('.nav-results');
+    const status = search.querySelector('[role="status"]');
+    const products = Array.from(document.querySelectorAll('.catalog-grid .product'));
+    function renderMatches() {
+      const query = input.value.trim().toLowerCase();
+      results.replaceChildren();
+      for (const product of products) {
+        const name = product.querySelector('h3').textContent;
+        const description = product.querySelector('p')?.textContent || '';
+        if (!(name + ' ' + description).toLowerCase().includes(query)) continue;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.textContent = name;
+        item.addEventListener('click', () => {
+          search.open = false;
+          product.tabIndex = -1;
+          product.focus({ preventScroll: true });
+          product.scrollIntoView({ block: 'center' });
+        });
+        results.append(item);
+      }
+      status.textContent = results.childElementCount ? '' : 'No matching products';
+    }
+    search.addEventListener('toggle', () => {
+      if (search.open) {
+        renderMatches();
+        input.focus();
+      }
+    });
+    input.addEventListener('input', renderMatches);
+    search.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        search.open = false;
+        search.querySelector('summary').focus();
+      } else if (event.target === input && event.key === 'Enter') {
+        results.firstElementChild?.click();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!search.contains(event.target)) search.open = false;
+    });
+    search.addEventListener('focusout', event => {
+      if (event.relatedTarget && !search.contains(event.relatedTarget)) search.open = false;
+    });
+  }
+
   const tiles = Array.from(document.querySelectorAll('[data-gallery]'));
   const gallery = document.querySelector('.gallery-dialog');
   if (tiles.length && typeof gallery?.showModal === 'function') {

@@ -13,11 +13,21 @@
     </nav>
     <a class="brand" href="{{home}}"><img src="{{assets}}/logo.svg" width="71" height="72" alt="NG Pure"></a>
     <div class="nav-actions">
-      <a class="button red has-arrow contact-button" href="{{contact}}">Contact</a>
-      <a class="cart-link" href="{{cart}}" aria-label="Cart">
-        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h3l2.5 12h11.8l2.2-8h-16M10 20h.01M18 20h.01" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <details class="nav-search">
+        <summary aria-label="Search products">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg>
+        </summary>
+        <div class="nav-search-panel" role="search">
+          <input type="search" aria-label="Search products" placeholder="Search products" autocomplete="off">
+          <div class="nav-results"></div>
+          <span role="status"></span>
+        </div>
+      </details>
+      <a class="cart-link" href="{{cart}}" aria-label="Shopping bag">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 6h15L21.5 22h-19zM8.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg>
         <span class="cart-count" data-cart-count hidden>0</span>
       </a>
+      <a class="button red has-arrow contact-button" href="{{contact}}">Contact</a>
     </div>
   </div>
 </header>
