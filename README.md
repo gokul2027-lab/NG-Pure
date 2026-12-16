@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 16 December 2026 — Footer and reel icons 1.3.33
+
+Simplified the reel play symbol. The footer now groups configured social links with the brand, includes a back-to-top link and gives the three promises an evenly spaced row. The static homepage and WordPress template share these styles.
+
 ### 16 December 2026 — Banner arrows and Instagram play badges 1.3.32
 
 The banner shares the featured product arrow styles. Arrows flank the image on desktop and sit beside the progress tracks on narrow screens. Keyboard focus suspends rotation, and reduced motion starts the banner paused. Instagram covers reveal a Watch Reel badge on hover or keyboard focus, with a compact play icon on touch screens. Reel destinations are unchanged.
