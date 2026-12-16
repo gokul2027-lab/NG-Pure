@@ -150,7 +150,7 @@ function ng_pure_render_homepage() {
         ? '<button type="button" class="safety-photo-frame" data-video="' . $video_url . '" aria-label="Play Why FSSAI Matters?">'
         : '<button type="button" class="safety-photo-frame" disabled title="Video coming soon" aria-label="Why FSSAI Matters? Video coming soon">';
     $video .= '<img class="safety-photo" src="' . $poster . '" width="516" height="252" loading="lazy" alt=""></button>';
-    $document = get_theme_mod( 'ng_pure_food_document' );
+    $document = esc_url( get_theme_mod( 'ng_pure_food_document', '' ), array( 'http', 'https' ) );
     $instagram = get_theme_mod( 'ng_pure_instagram', NG_PURE_INSTAGRAM );
     $slots = $cards + array(
         'testimonials'  => ng_pure_testimonials(),
@@ -167,7 +167,9 @@ function ng_pure_render_homepage() {
         'feature-price' => $feature_price ? '<span class="feature-pricing">' . $feature_price . '</span>' : '',
         'license'       => $license ? '<p class="seal-license">Licence No. ' . esc_html( $license ) . '</p>' : '',
         'safety-video'  => $video,
-        'document'      => $document ? ng_pure_action( $document, 'View Document', 'red' ) : '<span></span>',
+        'document'      => $document
+            ? sprintf( '<a class="button red has-arrow safety-document" href="%s" target="_blank" rel="noopener noreferrer" aria-label="View Document — FSSAI licence (opens in a new tab)">View Document</a>', $document )
+            : '<button type="button" class="button red has-arrow safety-document" disabled title="FSSAI licence document pending" aria-label="View Document — FSSAI licence pending">View Document</button>',
         'instagram'     => $instagram ? '<a class="button red has-arrow" href="' . esc_url( $instagram ) . '" target="_blank" rel="noopener noreferrer">See More On Instagram</a>' : '',
     );
     $slots['footer-license'] = $license ? 'Lic. no. ' . esc_html( $license ) : '';
