@@ -606,45 +606,47 @@ ngVideoTrigger?.addEventListener('click', function () {
   sync();
 })();
 
-// Homepage carousel. Manual navigation keeps the selected slide in view.
+// Homepage carousel. The leaf and slide share one eight-second clock.
 (() => {
   const root = document.querySelector('.hero-carousel');
   if (!root) return;
   const slides = [...root.querySelectorAll('.hero')];
   const controls = root.querySelector('.hero-controls');
-  const dots = [...controls.querySelectorAll('[data-dot]')];
+  const tracks = [...controls.querySelectorAll('[data-track]')];
   const play = controls.querySelector('[data-play]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let running = !reduced.matches, visible = true, current = 0, timer, start;
+  let running = !reduced.matches, visible = true, current = 0, clock, start;
   function schedule() {
-    clearTimeout(timer);
     play.classList.toggle('paused', !running);
     play.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
-    if (running && visible && !document.hidden) timer = setTimeout(() => show(current + 1, false), 8000);
+    if (running && visible && !document.hidden) clock.play();
+    else clock.pause();
   }
-  function show(index, manual = true) {
-    if (manual) running = false;
+  function show(index) {
+    clock?.cancel();
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.inert = i !== current;
       slide.classList.toggle('is-current', i === current);
-      if (i === current) dots[i].setAttribute('aria-current', 'true');
-      else dots[i].removeAttribute('aria-current');
+      if (i === current) tracks[i].setAttribute('aria-current', 'true');
+      else tracks[i].removeAttribute('aria-current');
     });
+    clock = tracks[current].querySelector('i').animate([
+      {transform:'translateX(12%)'}, {transform:'translateX(100%)'}
+    ], {duration:8000, fill:'both'});
+    clock.onfinish = () => show(current + 1);
     schedule();
   }
-  controls.querySelector('[data-back]').onclick = () => show(current - 1);
-  controls.querySelector('[data-forward]').onclick = () => show(current + 1);
-  dots.forEach((dot, i) => { dot.onclick = () => show(i); });
+  tracks.forEach((track, i) => { track.onclick = () => show(i); });
   play.onclick = () => { running = !running; schedule(); };
   root.addEventListener('focusin', event => {
-    if (event.target !== play) { running = false; schedule(); }
+    if (!controls.contains(event.target)) { running = false; schedule(); }
   });
   controls.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       show(current + (event.key === 'ArrowRight' ? 1 : -1));
-      dots[current].focus({preventScroll:true});
+      tracks[current].focus({preventScroll:true});
     }
   });
   root.addEventListener('pointerdown', e => {
@@ -664,5 +666,5 @@ ngVideoTrigger?.addEventListener('click', function () {
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', () => { running = false; schedule(); });
   controls.hidden = false;
-  schedule();
+  show(0);
 })();
