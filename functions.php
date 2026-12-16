@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-const NG_PURE_DEFAULT_FOOD_LICENSE = '11326010001234';
+const NG_PURE_DEFAULT_FOOD_LICENSE = '21326246000132';
 const NG_PURE_FOOD_VIDEO = 'https://youtu.be/Rx-J92ukrZ8';
 const NG_PURE_INSTAGRAM = 'https://www.instagram.com/ngpure.food/';
 
@@ -150,7 +150,7 @@ function ng_pure_render_homepage() {
         ? '<button type="button" class="safety-photo-frame" data-video="' . $video_url . '" aria-label="Play Why FSSAI Matters?">'
         : '<button type="button" class="safety-photo-frame" disabled title="Video coming soon" aria-label="Why FSSAI Matters? Video coming soon">';
     $video .= '<img class="safety-photo" src="' . $poster . '" width="516" height="252" loading="lazy" alt=""></button>';
-    $document = esc_url( get_theme_mod( 'ng_pure_food_document', '' ), array( 'http', 'https' ) );
+    $document = esc_url( get_theme_mod( 'ng_pure_food_document', get_theme_file_uri( '/assets/fssai-redacted.pdf' ) ), array( 'http', 'https' ) );
     $instagram = get_theme_mod( 'ng_pure_instagram', NG_PURE_INSTAGRAM );
     $slots = $cards + array(
         'testimonials'  => ng_pure_testimonials(),
@@ -165,14 +165,14 @@ function ng_pure_render_homepage() {
         'product'       => esc_url( $product_url ),
         'buy'           => $cards['pepper-buy'],
         'feature-price' => $feature_price ? '<span class="feature-pricing">' . $feature_price . '</span>' : '',
-        'license'       => $license ? '<p class="seal-license">Licence No. ' . esc_html( $license ) . '</p>' : '',
+        'license'       => $license ? '<p class="seal-license">Registration No. ' . esc_html( $license ) . '</p>' : '',
         'safety-video'  => $video,
         'document'      => $document
-            ? sprintf( '<a class="button red has-arrow safety-document" href="%s" target="_blank" rel="noopener noreferrer" aria-label="View Document — FSSAI licence (opens in a new tab)">View Document</a>', $document )
+            ? sprintf( '<a class="button red has-arrow safety-document" href="%s" target="_blank" rel="noopener noreferrer" aria-label="View Document — FSSAI registration certificate (opens in a new tab)">View Document</a>', $document )
             : '<button type="button" class="button red has-arrow safety-document" disabled title="FSSAI licence document pending" aria-label="View Document — FSSAI licence pending">View Document</button>',
         'instagram'     => $instagram ? '<a class="button red has-arrow" href="' . esc_url( $instagram ) . '" target="_blank" rel="noopener noreferrer">See More On Instagram</a>' : '',
     );
-    $slots['footer-license'] = $license ? 'Lic. no. ' . esc_html( $license ) : '';
+    $slots['footer-license'] = $license ? 'Reg. no. ' . esc_html( $license ) : '';
     foreach ( array( 'facebook', 'instagram', 'youtube' ) as $network ) {
         $url = 'instagram' === $network ? $instagram : get_theme_mod( 'ng_pure_' . $network );
         $slots[ $network . '-link' ] = $url ? 'href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer"' : '';
