@@ -31,6 +31,7 @@ function ng_pure_customize( $customizer ) {
         'bay-leaves_product' => array( 'Bay leaves WooCommerce product ID', 'absint', 'number' ),
         'pepper_delivery_note' => array( 'Black pepper delivery note', 'sanitize_text_field', 'text' ),
         'food_license'   => array( 'Verified FSSAI licence number', 'sanitize_text_field', 'text' ),
+        'food_video'     => array( 'Why FSSAI Matters? — MP4 video URL', 'esc_url_raw', 'url' ),
         'food_document'  => array( 'Food safety document URL', 'esc_url_raw', 'url' ),
         'instagram'      => array( 'Instagram profile URL', 'esc_url_raw', 'url' ),
         'facebook'       => array( 'Facebook profile URL', 'esc_url_raw', 'url' ),
@@ -127,6 +128,12 @@ function ng_pure_render_homepage() {
         $feature_price .= ' <span class="feature-delivery">' . esc_html( $delivery_note ) . '</span>';
     }
     $license = get_theme_mod( 'ng_pure_food_license', NG_PURE_DEFAULT_FOOD_LICENSE );
+    $video_url = esc_url( get_theme_mod( 'ng_pure_food_video', '' ), array( 'http', 'https' ) );
+    $poster = esc_url( get_theme_file_uri( '/assets/safety-video.svg' ) );
+    $video = $video_url
+        ? '<button type="button" class="safety-photo-frame" data-video="' . $video_url . '" aria-label="Play Why FSSAI Matters?">'
+        : '<button type="button" class="safety-photo-frame" disabled title="Video coming soon" aria-label="Why FSSAI Matters? Video coming soon">';
+    $video .= '<img class="safety-photo" src="' . $poster . '" width="516" height="252" loading="lazy" alt=""></button>';
     $document = get_theme_mod( 'ng_pure_food_document' );
     $instagram = get_theme_mod( 'ng_pure_instagram', NG_PURE_INSTAGRAM );
     $slots = $cards + array(
@@ -143,6 +150,7 @@ function ng_pure_render_homepage() {
         'buy'           => $cards['pepper-buy'],
         'feature-price' => $feature_price ? '<span class="feature-pricing">' . $feature_price . '</span>' : '',
         'license'       => $license ? '<p class="seal-license">Licence No. ' . esc_html( $license ) . '</p>' : '',
+        'safety-video'  => $video,
         'document'      => $document ? ng_pure_action( $document, 'View Document', 'red' ) : '<span></span>',
         'instagram'     => $instagram ? '<a class="button red has-arrow" href="' . esc_url( $instagram ) . '" target="_blank" rel="noopener noreferrer">See More On Instagram</a>' : '',
     );

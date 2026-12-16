@@ -290,3 +290,16 @@
     }
   });
 })();
+
+// Load the MP4 only on an explicit play request.
+document.querySelector('.safety-video button[data-video]')?.addEventListener('click', function () {
+  const player = document.createElement('video');
+  player.controls = true;
+  player.playsInline = true;
+  player.setAttribute('aria-label', 'Why FSSAI Matters?');
+  player.poster = this.querySelector('img').src;
+  player.src = this.dataset.video;
+  this.replaceWith(player);
+  player.focus();
+  player.play().catch(() => { /* Native controls remain available. */ });
+});
