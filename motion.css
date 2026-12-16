@@ -349,3 +349,17 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
   }
   .hero-copy > .button[data-motion] { --ng-delay: 620ms !important; }
 }
+
+@media (max-width:720px) and (prefers-reduced-motion:no-preference){
+  .is-looping .quality-strip{padding-inline:30px;gap:22px}
+  .is-looping .quality-strip li{display:contents}
+  .is-looping .quality-strip li+li::before{display:block}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:1000px){
+  .quality-ticker .quality-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+  .quality-ticker li{display:block;text-align:center}
+  .quality-ticker li+li::before{display:none}
+}
+
+body:has(.ng-video-popup[open], #preview-product[open]){overflow:hidden}
+

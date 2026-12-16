@@ -83,6 +83,7 @@
   // The links and disclosures continue to work before the script loads.
   const menu = document.querySelector('.mobile-nav');
   if (menu) {
+    matchMedia('(max-width: 720px)').addEventListener('change', () => { menu.open = false; });
     menu.addEventListener('click', event => {
       if (event.target.closest('a')) menu.open = false;
     });
@@ -126,6 +127,20 @@
         }
       });
     }
+    // Let vertical scrolling and pinch zoom stay native.
+    let swipe = null;
+    feature.addEventListener('pointerdown', event => {
+      swipe = event.isPrimary && event.pointerType === 'touch' && !event.target.closest('a,button')
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+    });
+    feature.addEventListener('pointercancel', () => { swipe = null; });
+    feature.addEventListener('pointerup', event => {
+      if (!swipe || swipe.id !== event.pointerId) return;
+      const dx = event.clientX - swipe.x;
+      const dy = event.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) showSlide(dx < 0 ? 1 : -1);
+    });
     for (const [name, label, step] of [['prev', 'Previous product', -1], ['next', 'Next product', 1]]) {
       const arrow = document.createElement('button');
       arrow.type = 'button';
