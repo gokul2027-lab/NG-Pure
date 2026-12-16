@@ -22,22 +22,6 @@
   position: relative;
 }
 
-.desktop-nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: -3px;
-  left: 0;
-  height: 1px;
-  background: var(--red);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--hover-time) var(--motion-ease);
-}
-
-.desktop-nav a[aria-current]::after,
-.desktop-nav a:focus-visible::after { transform: scaleX(1); }
-
 .button,
 .icon-button,
 .cart-link {
@@ -104,7 +88,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .desktop-nav a:hover::after { transform: scaleX(1); }
   .cart-link:hover { background: var(--peach); }
   .icon-button:not(:disabled):hover {
     translate: 0 -2px;
@@ -326,7 +309,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .desktop-nav a::after, .button,
+  .site-header, .button,
   .icon-button, .cart-link, .catalog-grid .product, .product-visual, .safety-card, .values-grid article,
   .gallery-tile, .product-visual img, .safety-photo, .gallery-tile img, .gallery-expand {
     transition: none;
