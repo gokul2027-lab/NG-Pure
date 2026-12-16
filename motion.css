@@ -257,7 +257,6 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 @media screen and (prefers-reduced-motion: no-preference) {
   .quality-ticker.is-looping {
     position: relative;
-    padding-inline-end: 45px;
   }
 
   .is-looping .quality-window { overflow: hidden; }
@@ -272,15 +271,27 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
     display: flex;
     flex: 0 0 auto;
     min-width: 100vw;
-    justify-content: space-around;
-    padding-inline: 18px;
-    gap: clamp(28px, 4vw, 68px);
+    padding-block: 0;
+    position: relative;
+    padding-inline: max(44px, 6.67vw);
+    gap: clamp(36px, 4.75vw, 72px);
     white-space: nowrap;
   }
+
+  .is-looping .quality-strip:not(.quality-repeat)::after {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .is-looping .quality-strip li { display: contents; }
+  .is-looping .quality-strip li+li::before { display: block; }
 
   .is-looping .quality-toggle:not([hidden]) {
     position: absolute;
     inset: 50% 9px auto auto;
+    opacity: 0;
+    transition: opacity .16s ease;
     display: grid;
     width: 30px;
     height: 30px;
@@ -294,6 +305,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
     cursor: pointer;
   }
 
+  .is-looping .quality-toggle:not([hidden]):is(:hover,:focus-visible), .is-looping.is-paused .quality-toggle:not([hidden]) { opacity: 1; }
   .quality-toggle:hover { background: var(--peach); }
   .quality-ticker.is-paused .quality-track { animation-play-state: paused; }
   .quality-play-icon, .is-paused .quality-pause-icon { display: none; }
