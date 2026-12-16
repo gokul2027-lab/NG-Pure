@@ -1,5 +1,7 @@
 # NG Pure | WordPress theme and project handoff
 
+[Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
+
 **16 December 2026 · Theme 1.3.25 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
@@ -13,7 +15,7 @@ If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP i
 ## Resume here
 
 1. Check the current user request and any uncommitted edits before changing files. The theme now includes product hover images, heading animations and supporting text reveals.
-2. Continue theme work on design/fssai-video-card until it is merged. Main has separate GitHub Pages preview changes. The original Windows checkout has separate local commit history. Fetch and compare both histories before pushing from that checkout. Never force-push.
+2. Compare the latest main branch with the local checkout before pushing. Keep index.html in sync with template-parts/home.html.
 3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
 
 ## Where to work
@@ -32,11 +34,11 @@ In a fresh clone the repository root is the theme directory. The two work/ paths
 
 ### Source map
 
-- front-page.php and functions.php render homepage.html, replace its double-brace slots, register Customizer options and connect WooCommerce. Keep demo slot values in the preview server aligned with template changes.
+- front-page.php and functions.php render template-parts/home.html, replace its double-brace slots, register Customizer options and connect WooCommerce. Keep demo slot values in the preview server aligned with template changes.
 - style.css contains the theme version, responsive layout and design colours. WordPress uses the version for asset caching. Bump it when changing shipped styles or scripts.
 - motion.css and motion.js handle section reveals, sliders, hover and keyboard feedback, and reduced motion.
 - assets/ contains the brand artwork, spice photography, icons and reel covers. Keep the exact logo, packet artwork, text and proportions.
-- header.php, footer.php, index.php and woocommerce.php provide the WordPress wrappers. The custom homepage footer markup is in homepage.html.
+- header.php, footer.php, index.php and woocommerce.php provide the WordPress wrappers. The custom homepage footer markup is in template-parts/home.html.
 
 ## Preview and verify
 
@@ -48,7 +50,7 @@ If stopped, run the following in PowerShell from the workspace containing work/ 
 powershell.exe -NoProfile -File .\work\serve-preview.ps1
 ~~~
 
-Restart the preview server after changing homepage.html or the server's sample data. Refresh for CSS, JS and asset changes. The preview uses ₹199 sample prices, a demo cart, a sample delivery note and repeated testimonials. It cannot validate PHP, payments or order processing.
+Restart the preview server after changing template-parts/home.html or the server's sample data. Refresh for CSS, JS and asset changes. The preview uses ₹199 sample prices, a demo cart, a sample delivery note and repeated testimonials. It cannot validate PHP, payments or order processing.
 
 For a fresh clone or staging site, install the theme under wp-content/themes/ng-pure/ or upload the theme ZIP via Appearance > Themes > Add New > Upload Theme. Activate WooCommerce and the theme. Configure the store pages and Appearance > Customize > NG Pure homepage.
 
@@ -87,6 +89,16 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 16 December 2026 — Updated GitHub Pages preview
+
+The root index.html now shows the 1.3.25 homepage with sample prices and a demo cart. WordPress loads template-parts/home.html for dynamic WooCommerce values.
+
+### 16 December 2026 — GitHub Pages homepage preview
+
+Restored `homepage.html` for the WordPress theme, whose PHP renderer loads that template. Rebuilt root `index.html` as a standalone static preview with theme styles, motion, local artwork and anchor navigation. GitHub Pages can display this preview, but does not run PHP or WooCommerce; product actions are marked “Coming soon.” The live store remains intended for WordPress hosting.
+
+Checked that the preview has no unresolved template tokens, all 30 local references resolve, `motion.js` passes `node --check`, and `git diff --check` passes. `origin/main` is the configured source; verify Pages publication after syncing. No production store or checkout was changed.
 
 ### 2026-12-16 · Theme 1.3.25 GitHub update
 

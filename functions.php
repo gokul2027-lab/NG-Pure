@@ -180,5 +180,5 @@ function ng_pure_render_homepage() {
         $replacements[ '{{' . $key . '}}' ] = $value;
     }
     // The bundled template is trusted markup. Values are escaped at their point of insertion above.
-    echo strtr( file_get_contents( get_theme_file_path( '/homepage.html' ) ), $replacements );
+    echo strtr( file_get_contents( get_theme_file_path( '/template-parts/home.html' ) ), $replacements );
 }
