@@ -88,6 +88,12 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 16 December 2026 — GitHub Pages homepage preview
+
+Restored `homepage.html` for the WordPress theme, whose PHP renderer loads that template. Rebuilt root `index.html` as a standalone static preview with theme styles, motion, local artwork and anchor navigation. GitHub Pages can display this preview, but does not run PHP or WooCommerce; product actions are marked “Coming soon.” The live store remains intended for WordPress hosting.
+
+Checked that the preview has no unresolved template tokens, all 30 local references resolve, `motion.js` passes `node --check`, and `git diff --check` passes. `origin/main` is the configured source; verify Pages publication after syncing. No production store or checkout was changed.
+
 ### 16 December 2026 — Rolling button labels · 1.3.3
 
 Updated functions.php, motion.js, motion.css and style.css. The shared script runs on all theme pages. Text rolls up once from left to right on hover or keyboard focus. Preserve the fixed arrow and pill colours. Each character takes 205 ms with up to 24 ms between starts. Reduced motion, disabled buttons and touch hover skip the effect. Keep simple text inside .button or .wp-element-button, or use the WooCommerce block label span.

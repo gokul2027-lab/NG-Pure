@@ -1,20 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover authentic Kerala spices from NG Pure, sourced from their native origins.">
+<title>NG Pure | Native Goodness, Pure By Origin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+</head>
+<body>
 <header class="site-header" id="top">
   <div class="shell nav-layout">
     <details class="mobile-nav">
       <summary aria-label="Open navigation">☰</summary>
       <nav aria-label="Mobile navigation">
-        <a href="{{home}}">Home</a><a href="{{story}}">Our Story</a>
-        <a href="{{shop}}">Shop</a><a href="{{recipes}}">Recipes</a><a href="{{contact}}">Contact</a>
+        <a href="#top">Home</a><a href="#story">Our Story</a>
+        <a href="#shop">Shop</a><a href="#journey">Recipes</a><a href="#contact">Contact</a>
       </nav>
     </details>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="{{home}}" aria-current="page">Home</a><a href="{{story}}">Our Story</a>
-      <a href="{{shop}}">Shop</a><a href="{{recipes}}">Recipes</a>
+      <a href="#top" aria-current="page">Home</a><a href="#story">Our Story</a>
+      <a href="#shop">Shop</a><a href="#journey">Recipes</a>
     </nav>
-    <a class="brand" href="{{home}}"><img src="{{assets}}/logo.svg" width="71" height="72" alt="NG Pure"></a>
+    <a class="brand" href="#top"><img src="assets/logo.svg" width="71" height="72" alt="NG Pure"></a>
     <div class="nav-actions">
-      <a class="button red has-arrow contact-button" href="{{contact}}">Contact</a>
-      <a class="cart-link" href="{{cart}}" aria-label="Cart">
+      <a class="button red has-arrow contact-button" href="#contact">Contact</a>
+      <a class="cart-link" href="#shop" aria-label="Cart">
         <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h3l2.5 12h11.8l2.2-8h-16M10 20h.01M18 20h.01" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
         <span class="cart-count" data-cart-count hidden>0</span>
       </a>
@@ -27,9 +42,9 @@
       <div class="hero-copy">
         <h1>The Soul Of Kerala, In <em>Every Spice</em></h1>
         <p>Discover authentic Indian spices, sourced from their native origins and selected for their natural aroma, rich flavour and quality.</p>
-        <a class="button red has-arrow" href="{{product}}">Buy It Now</a>
+        <a class="button red has-arrow" href="#pepper">Buy It Now</a>
       </div>
-      <img class="hero-pouch" src="{{assets}}/hero-pouch.svg" width="494" height="591" alt="NG Pure Wayanadan black pepper pouch with whole peppercorns" fetchpriority="high">
+      <img class="hero-pouch" src="assets/hero-pouch.svg" width="494" height="591" alt="NG Pure Wayanadan black pepper pouch with whole peppercorns" fetchpriority="high">
     </div>
   </section>
   <div class="quality-ticker">
@@ -59,25 +74,25 @@
         <div class="safety-grid">
           <article class="safety-card">
             <div class="safety-photo-frame">
-              <img class="safety-photo" src="{{assets}}/safety-food.svg" width="516" height="252" loading="lazy" alt="">
+              <img class="safety-photo" src="assets/safety-food.svg" width="516" height="252" loading="lazy" alt="">
             </div>
             <div class="safety-detail seal">
               <div class="seal-logo">
-                <img src="{{assets}}/fssai.svg" width="103" height="50" loading="lazy" alt="FSSAI">
+                <img src="assets/fssai.svg" width="103" height="50" loading="lazy" alt="FSSAI">
               </div>
-              <div><h3>Food Safety &amp; Standards of India</h3>{{license}}</div>
+              <div><h3>Food Safety &amp; Standards of India</h3><p class="seal-license">Licence No. 11326010001234</p></div>
             </div>
           </article>
           <article class="safety-card">
             <div class="safety-photo-frame">
-              <img class="safety-photo" src="{{assets}}/safety-video.svg" width="516" height="252" loading="lazy" alt="">
+              <img class="safety-photo" src="assets/safety-video.svg" width="516" height="252" loading="lazy" alt="">
             </div>
             <div class="safety-detail">
               <h3>Why FSSAI Matters?</h3>
               <p>A little knowledge about food safety goes a long way. Learn what FSSAI means and why it matters.</p>
             </div>
           </article>
-          {{document}}
+          <span></span>
           <a class="safety-note" href="#shop">
             <span>Now you can go down and shop with confidence</span>
             <span class="safety-note-arrow" aria-hidden="true">
@@ -96,11 +111,11 @@
         <h2 id="harvest-title">The Flavour Of <em>Native Origins.</em></h2>
       </div>
       <article class="feature">
-        <img class="feature-photo" src="{{assets}}/pepper-feature.svg" width="489" height="476" loading="lazy" alt="NG Pure black pepper pouch and whole peppercorns">
+        <img class="feature-photo" src="assets/pepper-feature.svg" width="489" height="476" loading="lazy" alt="NG Pure black pepper pouch and whole peppercorns">
         <div class="feature-copy">
           <h3>Wayanadan Black Pepper</h3>
           <p>Sourced From The Lush Hills Of Wayanad, Our Black Pepper Is Carefully Selected For Its Bold Aroma, Natural Warmth, And Rich Flavour. Grown In Kerala's Renowned Pepper-Growing Region, It Brings Authentic Wayanadan Goodness To Every Dish.</p>
-          <div class="feature-buy">{{buy}} {{feature-price}}</div>
+          <div class="feature-buy"><a class="button yellow has-arrow" href="#shop">Browse Spices</a> </div>
         </div>
       </article>
     </section>
@@ -114,20 +129,20 @@
     </div>
     <div class="catalog-grid">
       <article class="product" data-spice="pepper">
-        <a class="product-visual" {{pepper-link}} aria-label="Black Pepper"><img src="{{assets}}/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p>{{pepper-price}} {{pepper-buy}}</div>
+        <a class="product-visual" href="#pepper" aria-label="Black Pepper"><img src="assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
       </article>
       <article class="product" data-spice="cardamom">
-        <a class="product-visual" {{cardamom-link}} aria-label="Cardamom"><img class="spice" src="{{assets}}/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p>{{cardamom-price}} {{cardamom-buy}}</div>
+        <a class="product-visual"  aria-label="Cardamom"><img class="spice" src="assets/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
       </article>
       <article class="product" data-spice="cloves">
-        <a class="product-visual" {{cloves-link}} aria-label="Cloves"><img class="spice" src="{{assets}}/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p>{{cloves-price}} {{cloves-buy}}</div>
+        <a class="product-visual"  aria-label="Cloves"><img class="spice" src="assets/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
       </article>
       <article class="product" data-spice="bay-leaves">
-        <a class="product-visual" {{bay-leaves-link}} aria-label="Bay Leaves"><img class="spice" src="{{assets}}/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p>{{bay-leaves-price}} {{bay-leaves-buy}}</div>
+        <a class="product-visual"  aria-label="Bay Leaves"><img class="spice" src="assets/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
       </article>
     </div>
   </section>
@@ -136,14 +151,14 @@
     <div>
       <span class="eyebrow">Our Story</span>
       <h2 id="story-title">It Started With A <em>Simple Idea</em></h2>
-      <div class="story-image"><img src="{{assets}}/our-story.svg" width="388" height="264" loading="lazy" alt="A farmer harvesting pepper in Kerala"></div>
+      <div class="story-image"><img src="assets/our-story.svg" width="388" height="264" loading="lazy" alt="A farmer harvesting pepper in Kerala"></div>
     </div>
     <div class="story-copy">
       <p>Spices are the heartbeat of every Indian home. From Amma’s aromatic fish curry to comforting chicken roast, and from soothing chukku kappi to golden turmeric remedies, spices have always been a part of the warmth and traditions we grew up with.</p>
       <p>But somewhere between mass-produced packets and commercial shortcuts, that soulful goodness began to fade.</p>
       <p>Rooted in the spice-scented hills of Kerala, NG Pure was born with a simple mission to bring pure, authentic spices sourced from hardworking farmers to your kitchen, carrying the true essence of God’s Own Country.</p>
       <p>Because every spice should bring back the magic of home-cooked food, the warmth of tradition, and the natural goodness we grew up with.</p>
-      <a class="button red has-arrow" href="{{learn}}">Know More About Us</a>
+      <a class="button red has-arrow" href="#values">Know More About Us</a>
     </div>
   </section>
 
@@ -155,10 +170,10 @@
         <p>We believe great flavour begins with understanding where our spices come from and choosing them with care.</p>
       </div>
       <div class="values-grid">
-        <article><img src="{{assets}}/value-1.svg" width="44" height="44" alt="" loading="lazy"><h3>Sourced From Kerala</h3><p>Our journey begins in Kerala, a land known for its rich spice-growing heritage.</p></article>
-        <article><img src="{{assets}}/value-2.svg" width="44" height="44" alt="" loading="lazy"><h3>Carefully Selected</h3><p>We choose spices for their natural aroma, rich flavour and quality.</p></article>
-        <article><img src="{{assets}}/value-3.svg" width="44" height="44" alt="" loading="lazy"><h3>Naturally Rich Aroma</h3><p>Whole spices bring their distinct character to everyday cooking.</p></article>
-        <article><img src="{{assets}}/value-4.svg" width="44" height="44" alt="" loading="lazy"><h3>Freshness-Sealed Packs</h3><p>Resealable pouches make it easy to store spices between uses.</p></article>
+        <article><img src="assets/value-1.svg" width="44" height="44" alt="" loading="lazy"><h3>Sourced From Kerala</h3><p>Our journey begins in Kerala, a land known for its rich spice-growing heritage.</p></article>
+        <article><img src="assets/value-2.svg" width="44" height="44" alt="" loading="lazy"><h3>Carefully Selected</h3><p>We choose spices for their natural aroma, rich flavour and quality.</p></article>
+        <article><img src="assets/value-3.svg" width="44" height="44" alt="" loading="lazy"><h3>Naturally Rich Aroma</h3><p>Whole spices bring their distinct character to everyday cooking.</p></article>
+        <article><img src="assets/value-4.svg" width="44" height="44" alt="" loading="lazy"><h3>Freshness-Sealed Packs</h3><p>Resealable pouches make it easy to store spices between uses.</p></article>
       </div>
     </div>
   </section>
@@ -174,7 +189,7 @@
       </div>
     </div>
     <div class="review-window">
-      <div class="review-track">{{testimonials}}</div>
+      <div class="review-track"></div>
     </div>
   </section>
 
@@ -187,23 +202,23 @@
       </div>
       <div class="social-grid" aria-label="Behind the scenes at NG Pure">
         <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/Dg4YNkgKhgz/" target="_blank" rel="noopener noreferrer">
-          <img src="{{assets}}/reel-1.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 12 December 2026">
+          <img src="assets/reel-1.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 12 December 2026">
           <span class="gallery-expand" aria-hidden="true"></span>
         </a>
         <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/Dgh0pRkJlqP/" target="_blank" rel="noopener noreferrer">
-          <img src="{{assets}}/reel-2.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 4 December 2026">
+          <img src="assets/reel-2.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 4 December 2026">
           <span class="gallery-expand" aria-hidden="true"></span>
         </a>
         <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/DgU9d0eqJ1t/" target="_blank" rel="noopener noreferrer">
-          <img src="{{assets}}/reel-3.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 29 November 2026">
+          <img src="assets/reel-3.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 29 November 2026">
           <span class="gallery-expand" aria-hidden="true"></span>
         </a>
         <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/DfuQo7MoeQA/" target="_blank" rel="noopener noreferrer">
-          <img src="{{assets}}/reel-4.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 14 November 2026">
+          <img src="assets/reel-4.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 14 November 2026">
           <span class="gallery-expand" aria-hidden="true"></span>
         </a>
       </div>
-      {{instagram}}
+      <a class="button red has-arrow" href="https://www.instagram.com/ngpure.food/" target="_blank" rel="noopener noreferrer">See More On Instagram</a>
     </div>
   </section>
 </main>
@@ -225,11 +240,11 @@
   <div class="footer-banner" aria-hidden="true"><div class="footer-track"><span>Native Goodness, Pure By Origin</span><span>Native Goodness, Pure By Origin</span></div></div>
   <div class="shell footer-content">
     <div class="footer-brand">
-      <img src="{{assets}}/logo.svg" width="92" height="94" loading="lazy" alt="NG Pure">
+      <img src="assets/logo.svg" width="92" height="94" loading="lazy" alt="NG Pure">
       <h2>Native Goodness Pure By Origin</h2>
       <p>Bringing authentic Indian spices from their native origins to kitchens everywhere.</p>
     </div>
-    <nav aria-label="Footer navigation"><h2>Quick Links</h2><a href="{{home}}">Home</a><a href="{{shop}}">Shop All Spices</a><a href="{{story}}">Our Story</a><a href="{{contact}}">Contact Us</a></nav>
+    <nav aria-label="Footer navigation"><h2>Quick Links</h2><a href="#top">Home</a><a href="#shop">Shop All Spices</a><a href="#story">Our Story</a><a href="#contact">Contact Us</a></nav>
     <address>
       <h2>Contact Us</h2>
       <p class="footer-mail"><a href="mailto:ngpure.india@gmail.com">ngpure.india@gmail.com</a></p>
@@ -237,15 +252,17 @@
       <p class="footer-location">Kerala, Kozhikode, India</p>
     </address>
     <div class="footer-social">
-      <a {{facebook-link}}><img src="{{assets}}/footer-facebook.svg" alt="Facebook" width="50" height="50"></a>
-      <a {{instagram-link}}><img src="{{assets}}/footer-instagram.svg" alt="Instagram" width="50" height="50"></a>
-      <a {{youtube-link}}><img src="{{assets}}/footer-youtube.svg" alt="YouTube" width="50" height="50"></a>
+      <a ><img src="assets/footer-facebook.svg" alt="Facebook" width="50" height="50"></a>
+      <a href="https://www.instagram.com/ngpure.food/" target="_blank" rel="noopener noreferrer"><img src="assets/footer-instagram.svg" alt="Instagram" width="50" height="50"></a>
+      <a ><img src="assets/footer-youtube.svg" alt="YouTube" width="50" height="50"></a>
     </div>
     <div class="footer-promises">
-      <span><img src="{{assets}}/footer-natural.svg" alt="" width="50" height="50">100%<br>Natural Spices</span>
-      <span><img src="{{assets}}/footer-sourced.svg" alt="" width="50" height="50">Carefully Sourced</span>
-      <span><img src="{{assets}}/footer-packaging.svg" alt="" width="50" height="50">Secure Packaging</span>
+      <span><img src="assets/footer-natural.svg" alt="" width="50" height="50">100%<br>Natural Spices</span>
+      <span><img src="assets/footer-sourced.svg" alt="" width="50" height="50">Carefully Sourced</span>
+      <span><img src="assets/footer-packaging.svg" alt="" width="50" height="50">Secure Packaging</span>
     </div>
   </div>
-  <div class="footer-bottom"><div class="shell"><span><img src="{{assets}}/fssai.svg" width="60" height="29" loading="lazy" alt="FSSAI">{{footer-license}}</span><small>&copy;2026 NG Pure. All Rights Reserved</small></div></div>
+  <div class="footer-bottom"><div class="shell"><span><img src="assets/fssai.svg" width="60" height="29" loading="lazy" alt="FSSAI">Lic. no. 11326010001234</span><small>&copy;2026 NG Pure. All Rights Reserved</small></div></div>
 </footer>
+</body>
+</html>
