@@ -32,7 +32,8 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero">
+  <section class="hero-carousel" aria-roledescription="carousel" aria-label="NG Pure highlights">
+    <div class="hero is-current" role="group" aria-roledescription="slide" aria-label="1 of 3">
     <svg class="hero-landscape" viewBox="0 0 1881 836" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <use href="{{assets}}/hero-landscape.svg#image1_581_19994"></use>
     </svg>
@@ -46,6 +47,35 @@
         <svg class="hero-bowl" viewBox="0 0 324 201" aria-hidden="true" focusable="false"><use href="{{assets}}/hero-pouch.svg#image2_581_19994"></use></svg>
         <img src="{{assets}}/pepper-pouch.svg" width="394" height="591" alt="NG Pure Wayanadan black pepper pouch with whole peppercorns" fetchpriority="high">
       </div>
+    </div>
+  </div>
+    <div class="hero hero-scene" role="group" aria-roledescription="slide" aria-label="2 of 3" inert>
+      <img class="hero-landscape" src="{{assets}}/hero-harvest.jpg" width="1860" height="845" alt="Fresh green peppercorns on the vine" fetchpriority="low">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h2>From The <br class="hero-break">Hills Of <br class="hero-break"><em>Wayanad</em></h2>
+          <p>Our journey begins in the hills of Wayanad, where pepper vines climb through the shade.</p>
+          <a class="button red has-arrow" href="{{story}}">Our Story</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero hero-scene" role="group" aria-roledescription="slide" aria-label="3 of 3" inert>
+      <img class="hero-landscape" src="{{assets}}/hero-roast.jpg" width="1860" height="846" alt="Kerala pepper chicken roast with curry leaves" fetchpriority="low">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h2>A Taste Of <br class="hero-break">Kerala At <br class="hero-break"><em>Home</em></h2>
+          <p>Finish a Kerala roast with freshly crushed black pepper for a warm, fragrant bite.</p>
+          <a class="button red has-arrow" href="{{shop}}">Shop Spices</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-controls" hidden>
+      <button type="button" data-back aria-label="Previous banner"></button>
+      <button type="button" data-dot aria-label="Show banner 1" aria-current="true"></button>
+      <button type="button" data-dot aria-label="Show banner 2"></button>
+      <button type="button" data-dot aria-label="Show banner 3"></button>
+      <button type="button" data-forward aria-label="Next banner"></button>
+      <button type="button" data-play aria-label="Pause slideshow"></button>
     </div>
   </section>
   <div class="quality-ticker" id="benefits">

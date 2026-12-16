@@ -605,3 +605,64 @@ ngVideoTrigger?.addEventListener('click', function () {
   enabled.addEventListener('change', sync);
   sync();
 })();
+
+// Homepage carousel. Manual navigation keeps the selected slide in view.
+(() => {
+  const root = document.querySelector('.hero-carousel');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.hero')];
+  const controls = root.querySelector('.hero-controls');
+  const dots = [...controls.querySelectorAll('[data-dot]')];
+  const play = controls.querySelector('[data-play]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let running = !reduced.matches, visible = true, current = 0, timer, start;
+  function schedule() {
+    clearTimeout(timer);
+    play.classList.toggle('paused', !running);
+    play.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
+    if (running && visible && !document.hidden) timer = setTimeout(() => show(current + 1, false), 8000);
+  }
+  function show(index, manual = true) {
+    if (manual) running = false;
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      slide.classList.toggle('is-current', i === current);
+      if (i === current) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    });
+    schedule();
+  }
+  controls.querySelector('[data-back]').onclick = () => show(current - 1);
+  controls.querySelector('[data-forward]').onclick = () => show(current + 1);
+  dots.forEach((dot, i) => { dot.onclick = () => show(i); });
+  play.onclick = () => { running = !running; schedule(); };
+  root.addEventListener('focusin', event => {
+    if (event.target !== play) { running = false; schedule(); }
+  });
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      dots[current].focus({preventScroll:true});
+    }
+  });
+  root.addEventListener('pointerdown', e => {
+    start = e.isPrimary && e.pointerType === 'touch' && !e.target.closest('button,a')
+      ? {id:e.pointerId, x:e.clientX, y:e.clientY} : null;
+  });
+  root.addEventListener('pointercancel', () => { start = null; });
+  root.addEventListener('pointerup', e => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > Math.max(42, 1.5 * Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(root);
+  }
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', () => { running = false; schedule(); });
+  controls.hidden = false;
+  schedule();
+})();

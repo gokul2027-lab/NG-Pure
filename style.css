@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.28
+Version: 1.3.29
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -83,8 +83,8 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 @keyframes ng-hero-drift{from{transform:translateY(0)}to{transform:translateY(var(--hero-drift))}}
 .hero-layout{min-height:0;display:grid;grid-template-columns:55% 45%;align-items:center;position:relative}
 .hero-copy{position:relative;z-index:1;padding:45px 0}
-.hero h1{font-size:clamp(39px,5.278vw,76px);line-height:1;margin-bottom:20px;text-shadow:0 4px 54px #0004}
-.hero h1 em{color:var(--paper)}
+.hero :is(h1,h2){font-size:clamp(39px,5.278vw,76px);line-height:1;margin-bottom:20px;text-shadow:0 4px 54px #0004}
+.hero :is(h1,h2) em{color:var(--paper)}
 .hero p,.hero .button{font-family:Prociono,Georgia,serif;font-weight:400;text-transform:capitalize}
 .hero p{font-size:20px;line-height:1.4;max-width:539px;margin-bottom:30px}
 .hero .button{font-size:17px;line-height:24px;width:175.61px;min-height:55px;padding:10px 28px;gap:8.61px;border:1px solid #fad9ae80;border-radius:52.55px}
@@ -101,9 +101,9 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   .hero-landscape{left:-.69444%;width:102.22222%}
   .hero-layout{width:min(100%,1440px);min-height:min(45.41667vw,654px);grid-template-columns:55.41667% 44.58333%}
   .hero-copy{margin-left:12.53133%;padding:0 0 min(.41667vw,6px)}
-  .hero h1{font-size:min(5.27778vw,76px);line-height:.94737;max-width:min(38.95834vw,561px);padding-bottom:min(1.31944vw,19px);margin-bottom:min(.69444vw,10px)}
+  .hero :is(h1,h2){font-size:min(5.27778vw,76px);line-height:.94737;max-width:min(38.95834vw,561px);padding-bottom:min(1.31944vw,19px);margin-bottom:min(.69444vw,10px)}
   .hero-break{display:initial}
-  .hero h1{white-space:nowrap}
+  .hero :is(h1,h2){white-space:nowrap}
   .hero p{font-size:clamp(16px,1.38889vw,20px);max-width:max(431.2px,min(37.43056vw,539px));margin-bottom:min(2.08333vw,30px)}
   .hero .button{margin-left:1px}
   .hero-pouch{width:76.24455%;justify-self:start;margin-bottom:11.0514%}
@@ -314,7 +314,7 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   .hero-landscape{left:-7%;width:107%}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(170deg,#130e087a,#15100959 44%,transparent 73%)}
   .hero-layout{z-index:1}
-  .hero-copy{padding:clamp(32px,10vw,48px) 0 8px}.hero h1{font-size:clamp(36px,10.4vw,52px);line-height:1.04;margin-bottom:16px;text-wrap:balance}
+  .hero-copy{padding:clamp(32px,10vw,48px) 0 8px}.hero :is(h1,h2){font-size:clamp(36px,10.4vw,52px);line-height:1.04;margin-bottom:16px;text-wrap:balance}
   .hero p{font-size:clamp(16px,4vw,17px);margin-bottom:20px;line-height:1.45;text-wrap:pretty}.hero-pouch{width:min(68%,286px);margin:0 0 18px}
   .quality-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:19px 16px}
   .quality-strip li{display:block;text-align:center}
@@ -404,7 +404,7 @@ body:has(dialog[open]) .ng-cursor{display:none}
 }
 @media(min-width:721px) and (max-width:1000px){
   .hero-layout{min-height:clamp(438px,59vw,590px)}
-  .hero h1{font-size:clamp(39px,5.4vw,52px);line-height:1;margin-bottom:22px}
+  .hero :is(h1,h2){font-size:clamp(39px,5.4vw,52px);line-height:1;margin-bottom:22px}
   .hero p{font-size:17px;margin:0 20px 22px 0}
   .hero-pouch{margin-bottom:30px}
   .safety-grid{gap:16px}
@@ -418,7 +418,7 @@ body:has(dialog[open]) .ng-cursor{display:none}
 /* Landscape handsets and small tablets retain the split banner. */
 @media(min-width:560px) and (max-width:720px){
   .hero-layout{grid-template-columns:55% 45%;min-height:380px}
-  .hero h1{font-size:clamp(31px,5.7vw,40px)}
+  .hero :is(h1,h2){font-size:clamp(31px,5.7vw,40px)}
   .hero-copy{padding-block:32px}
   .hero-pouch{width:100%;margin-bottom:24px}
   .hero p{margin-right:12px}
@@ -459,11 +459,45 @@ body:has(dialog[open]) .ng-cursor{display:none}
   .hero-copy{padding-block:24px}
   .hero-layout{min-height:0}
   .hero-pouch{max-width:80svh;margin-bottom:14px}
-  .hero h1{font-size:clamp(30px,5vw,44px);line-height:1.04;margin-bottom:12px}
+  .hero :is(h1,h2){font-size:clamp(30px,5vw,44px);line-height:1.04;margin-bottom:12px}
   .hero p{font-size:16px;line-height:1.35;margin-bottom:16px}
 }
 @media(max-width:1000px){
   .quality-ticker:not(.is-looping) .quality-strip{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:12px;padding:16px}
   .quality-ticker:not(.is-looping) li{display:block}
   .quality-ticker:not(.is-looping) li::before{display:none}
+}
+
+/* All slides share a grid cell so changing the image never moves the ticker. */
+.hero-carousel{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;background:#211b11;touch-action:pan-y pinch-zoom}
+.hero-carousel .hero{grid-area:1/1;opacity:0;pointer-events:none}
+.hero-carousel .hero.is-current{opacity:1;pointer-events:auto;z-index:1}
+.hero-scene .hero-landscape{object-fit:cover;object-position:65% center;max-width:none}
+.hero-scene .hero-layout{height:100%}
+.hero-scene h2{font-weight:500}
+.hero-controls:not([hidden]){display:flex;align-items:center;position:absolute;z-index:3;bottom:clamp(10px,1.3vw,20px);left:50%;transform:translateX(-50%);background:#180f087a;border:1px solid #fff4;border-radius:40px;color:white;backdrop-filter:blur(8px)}
+.hero-controls button{display:grid;place-items:center;background:none;color:inherit;border:0;padding:0;width:44px;height:42px;cursor:pointer;border-radius:24px}
+.hero-controls button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.hero-controls [data-dot]{width:28px}
+.hero-controls [data-dot]::before{content:"";width:7px;height:7px;border-radius:8px;background:#ffffff90}
+.hero-controls [aria-current]::before{width:21px;background:#ffc107}
+.hero-controls [data-back]::before,.hero-controls [data-forward]::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg)}
+.hero-controls [data-back]::before{transform:rotate(135deg)}
+.hero-controls [data-play]::before{content:"";width:10px;height:12px;border-inline:3px solid}
+.hero-controls .paused::before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+@media(hover:hover){.hero-controls button:hover{background:#fff2}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-carousel .hero{transition:opacity .65s ease}
+  .hero-controls [data-dot]::before{transition:width .25s,background-color .25s}
+}
+@media(max-width:1000px){
+  .hero-scene::before{background:linear-gradient(90deg,#100b07b8,transparent 85%)}
+  .hero-carousel .hero-layout{padding-bottom:40px}
+}
+@media(max-width:559px){
+  .hero-scene .hero-layout{align-items:start}
+  .hero-scene .hero-landscape{width:100%;left:0;object-position:76% center}
+  .hero-scene::before{background:linear-gradient(#0a0908ad 0%,#0a09085e 43%,transparent 68%)}
+  .hero-scene::after{background:linear-gradient(transparent 74%,#0006)}
+  .hero-controls button{height:44px}
 }
