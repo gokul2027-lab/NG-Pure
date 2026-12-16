@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 16 December 2026 — Footer social icons 1.3.35
+
+Show the three original 50px icons with 12px gaps even when a profile URL is empty. Instagram is linked. Facebook and YouTube remain unlinked until configured in WordPress or added to the preview.
+
 ### 16 December 2026 — Footer typography and arrow 1.3.34
 
 Restored the footer colors, fonts, type sizes and weights from 1.3.32 while retaining the 1.3.33 layout. The back-to-top arrow moves vertically by 2px either side of center unless reduced motion is enabled.
