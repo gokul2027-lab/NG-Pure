@@ -118,6 +118,16 @@ function ng_pure_render_homepage() {
         $url = $product ? $product->get_permalink() : '';
         $price_html = $product ? wp_kses_post( $product->get_price_html() ) : '';
         $can_add = $product && $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
+        // The first gallery photo is the alternate, styled product shot.
+        $gallery_ids = $product ? $product->get_gallery_image_ids() : array();
+        $cards[ $key . '-hover' ] = ! empty( $gallery_ids[0] )
+            ? wp_get_attachment_image( $gallery_ids[0], 'woocommerce_thumbnail', false, array(
+                'class' => 'product-hover-photo',
+                'alt' => '',
+                'aria-hidden' => 'true',
+                'loading' => 'lazy',
+            ) )
+            : '';
         $cards[ $key . '-link' ] = $url ? 'href="' . esc_url( $url ) . '"' : '';
         $cards[ $key . '-price' ] = $price_html ? '<p class="price">' . $price_html . '</p>' : '';
         $cards[ $key . '-buy' ] = $product

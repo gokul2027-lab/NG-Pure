@@ -344,6 +344,83 @@
   }
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
 
+  // Animate a temporary copy so normal text shaping and emphasis return intact.
+  const activeTitles = new Map();
+  const titleSegments = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  function revealTitle(title) {
+    if (activeTitles.has(title) || reducedMotion.matches || !Element.prototype.animate) return;
+    const original = [...title.childNodes];
+    const copy = title.cloneNode(true);
+    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const letters = [];
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      for (const token of node.data.split(/(\s+)/)) {
+        if (!token.trim()) {
+          fragment.append(token);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.style.whiteSpace = 'nowrap';
+        const chars = titleSegments ? Array.from(titleSegments.segment(token), p => p.segment) : Array.from(token);
+        for (const char of chars) {
+          const glyph = document.createElement('span');
+          glyph.textContent = char;
+          glyph.style.display = 'inline-block';
+          word.append(glyph);
+          letters.push(glyph);
+        }
+        fragment.append(word);
+      }
+      node.replaceWith(fragment);
+    }
+    if (!letters.length) return;
+    const label = title.getAttribute('aria-label');
+    if (label === null) title.setAttribute('aria-label', title.textContent.trim());
+    const height = title.offsetHeight;
+    title.replaceChildren(...copy.childNodes);
+    const restore = () => {
+      title.replaceChildren(...original);
+      if (label === null) title.removeAttribute('aria-label');
+      activeTitles.delete(title);
+    };
+    // If a tight line would wrap differently, reveal the intact heading instead.
+    if (title.offsetHeight !== height || title.scrollWidth > title.clientWidth + 2) {
+      restore();
+      title.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+        {duration:650,easing:'ease-out'});
+      return;
+    }
+    const stagger = Math.min(30, 680 / Math.max(1, letters.length - 1));
+    const animations = letters.map((glyph, i) => glyph.animate(
+      [{transform:'scale(0)'}, {transform:'scale(1)'}],
+      {duration:400, delay:i * stagger, easing:'cubic-bezier(.175,.885,.32,1.6)', fill:'backwards'}
+    ));
+    activeTitles.set(title, () => animations.forEach(animation => animation.cancel()));
+    Promise.allSettled(animations.map(animation => animation.finished)).then(restore);
+  }
+
+  const titleObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      titleObserver.unobserve(entry.target);
+      const title = entry.target;
+      revealTitle(title);
+      // Start the copy just before the last letters settle.
+      const copy = title.nextElementSibling;
+      const paragraphs = copy?.matches('p') ? [copy] :
+        title.closest('.story')?.querySelectorAll('.story-copy > p') || [];
+      const delay = Math.min(540, title.textContent.replace(/\s/g, '').length * 20);
+      paragraphs.forEach((paragraph, index) => {
+        paragraph.style.setProperty('--copy-delay', (delay + index * 85) + 'ms');
+        paragraph.classList.add('ng-copy-in');
+      });
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('main h1, main h2').forEach(title => titleObserver.observe(title));
+
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const el = entry.target;
@@ -373,7 +450,7 @@
     });
   }
 
-  stage('.hero-copy > *', 'rise', 90);
+  stage('.hero-copy > .button', 'rise');
   stage('.hero-pouch', 'art');
   stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 85);
@@ -388,6 +465,8 @@
 
   reducedMotion.addEventListener('change', event => {
     if (event.matches) {
+      titleObserver.disconnect();
+      activeTitles.forEach(cancel => cancel());
       revealObserver.disconnect();
       document.querySelectorAll('[data-motion]').forEach(element => {
         element.removeAttribute('data-motion-pending');

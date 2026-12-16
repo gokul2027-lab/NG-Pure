@@ -1,6 +1,6 @@
 # NG Pure | WordPress theme and project handoff
 
-**16 December 2026 · Theme 1.3.20 · Homepage built locally · GitHub repository connected**
+**16 December 2026 · Theme 1.3.25 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -12,8 +12,8 @@ If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP i
 
 ## Resume here
 
-1. Check the current user request and any uncommitted edits before changing files. The latest change adds the rolling button labels from buttonreference1.mp4.
-2. Start future work from the private GitHub main branch. The original Windows checkout has separate local commit history. Fetch and compare both histories before pushing from that checkout. Never force-push.
+1. Check the current user request and any uncommitted edits before changing files. The theme now includes product hover images, heading animations and supporting text reveals.
+2. Continue theme work on design/fssai-video-card until it is merged. Main has separate GitHub Pages preview changes. The original Windows checkout has separate local commit history. Fetch and compare both histories before pushing from that checkout. Never force-push.
 3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
 
 ## Where to work
@@ -87,6 +87,30 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-16 · Theme 1.3.25 GitHub update
+
+This commit consolidates 1.3.21 through 1.3.25 on design/fssai-video-card from 426c4a3. Changes cover the delivery label, alternate product gallery photos, landscape hover backgrounds and heading and subtext animations in style.css, functions.php, homepage.html, motion.css and motion.js. Node syntax passed and the local preview served the current CSS and JavaScript. The main branch and live store are unchanged. WordPress and WooCommerce staging checks remain pending.
+
+### 2026-12-16 · Supporting text animation
+
+Updated motion.js, motion.css and the style.css version. Hero and main section subtexts fade up 10px over 580ms in sync with heading length. Story paragraphs follow 85ms apart. Reduced motion skips the effect. Checked script syntax and verified the hero and safety text in the browser on port 8769, including final opacity. Packaged locally. GitHub sync and WordPress staging remain pending.
+
+### 2026-12-16 · Homepage heading animation
+
+Updated motion.js and style.css version. Main h1 and h2 headings reveal once on entry with a staggered scale bounce inspired by Vibe Bevvy. A whole-heading wipe handles tight wraps. Original nodes are restored after motion. Reduced motion skips the effect. Verified hero and section headings in the local browser at 8769 and checked script syntax. Packaged locally. GitHub sync and WordPress staging remain pending.
+
+### 2026-12-16 · Black pepper card
+
+Updated style.css to keep the original pouch visible as the same landscape used by the other spices fades in over a peach base. Verified the white resting state and hover in the local browser on 8769. WooCommerce gallery photos still take precedence. Packaged locally, GitHub sync remains pending.
+
+### 2026-12-16 · Product card hover photos
+
+Changed style.css, motion.css, homepage.html and functions.php. The first WooCommerce gallery photo acts as the alternate image on hover and keyboard focus. Without a gallery image, pepper uses its existing styled shot and the other three products use the Kerala landscape. Verified white resting images, hover scenes and return transitions for all four cards at localhost port 8769. WooCommerce staging remains untested. Saved locally and packaged. GitHub sync was not retried following the earlier approval rejection.
+
+### 2026-12-16 · Delivery label size
+
+Updated style.css to set Free Delivery to 16px and retain the existing opacity of each text element. Browser checks on port 8769 confirmed all four slides use 80% opacity for delivery and description and 100% for heading and price. Prepared from 426c4a3 on design/fssai-video-card for connector sync and ZIP refresh.
 
 ### 2026-12-16 · Featured card purchase order
 

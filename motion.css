@@ -44,6 +44,8 @@
 .catalog-grid .product:has(:focus-visible) {
   --product-bg: var(--peach);
   --product-edge: var(--maroon);
+    --show-scene: 1;
+    --show-plain: 0;
   translate: 0 -3px;
 }
 
@@ -57,7 +59,7 @@
 .product-visual,
 .gallery-tile { overflow: hidden; }
 
-.product-visual img,
+.product-visual img { transition: scale 430ms var(--motion-ease), opacity 350ms ease; }
 .safety-photo,
 .gallery-tile img { transition: scale 430ms var(--motion-ease); }
 
@@ -99,6 +101,8 @@
   .catalog-grid .product:hover {
     --product-bg: var(--peach);
     --product-edge: var(--maroon);
+    --show-scene: 1;
+    --show-plain: 0;
     translate: 0 -3px;
   }
   .gallery-tile:hover {
@@ -331,4 +335,17 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 
   .mobile-nav[open] nav, .gallery-dialog[open], #preview-cart[open],
   #preview-information[open], .cart-count.is-updated { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .product-visual::before, .product-visual img.product-hover-photo { transition: none; } }
+
+/* Only the starting frame is specified so each paragraph keeps its authored opacity. */
+@keyframes ng-copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ng-copy-in {
+    animation: ng-copy-in 580ms cubic-bezier(.22,.75,.25,1) var(--copy-delay, 360ms) backwards;
+  }
+  .hero-copy > .button[data-motion] { --ng-delay: 620ms !important; }
 }
