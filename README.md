@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 16 December 2026 — Homepage spacing 1.3.31
+
+Compared the rendered Home frame at 1440px with the static preview. Updated the shared theme stylesheet and preview cache keys. The desktop layout uses an 1180px shell, 20px grid gaps, 80px section padding, and a 60px inset above and inside the safety panel. Preserve responsive overrides and the automatic hiding of empty reviews. Frame measurements were taken visually because Figma inspection was unavailable. WordPress staging remains unverified.
+
 ### Three-slide homepage banner 1.3.30
 
 The original product banner leads into generated photographs illustrating the harvest and Kerala cooking. Automatic rotation runs every eight seconds unless reduced motion is enabled. Selecting a progress track or swiping restarts the eight-second interval. The gold leaf follows the timer. Pausing holds the current position.
