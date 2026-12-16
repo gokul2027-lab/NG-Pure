@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 16 December 2026 — Footer typography and arrow 1.3.34
+
+Restored the footer colors, fonts, type sizes and weights from 1.3.32 while retaining the 1.3.33 layout. The back-to-top arrow moves vertically by 2px either side of center unless reduced motion is enabled.
+
 ### 16 December 2026 — Footer and reel icons 1.3.33
 
 Simplified the reel play symbol. The footer now groups configured social links with the brand, includes a back-to-top link and gives the three promises an evenly spaced row. The static homepage and WordPress template share these styles.

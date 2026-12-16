@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.33
+Version: 1.3.34
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -235,7 +235,7 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 .social-grid img{width:100%;aspect-ratio:280/498;object-fit:cover}
 .social>.shell>.button{min-width:min(267px,100%)}
 .site-footer{background:#f5ebde;font:400 17px/22px var(--body)}
-.footer-banner{overflow:hidden;border-bottom:1px solid #0000001a;color:rgb(122 20 12 / 13%);font:500 clamp(42px,6vw,88px)/1.15 var(--heading);padding:clamp(12px,1.32vw,19px) 0}
+.footer-banner{overflow:hidden;border-bottom:1px solid #0000001a;color:rgb(77 77 77 / 10%);font:500 clamp(48px,6.91vw,99.466px)/1.15 var(--heading);padding:clamp(12px,1.32vw,19px) 0}
 .footer-track{display:flex;width:max-content;animation:footer-scroll 32s linear infinite}
 .footer-track span{white-space:nowrap;flex:none}
 .footer-track span::after{content:"\00a0"}
@@ -243,17 +243,18 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   .footer-track span::after{content:"\00a0Native Goodness, Pure By Origin\00a0Native Goodness, Pure By Origin\00a0"}
   .footer-track{animation-duration:96s}
 }
+@keyframes footer-arrow-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
 @keyframes footer-scroll{to{transform:translateX(-50%)}}
 .footer-content{display:grid;grid-template-columns:40% 22% 1fr auto;padding-top:clamp(42px,4.5vw,68px);row-gap:46px;align-items:start}
-.footer-content h2{font:600 21px/1.25 var(--heading);color:var(--maroon);margin:0 0 22px}
+.footer-content h2{font:600 17px/23px var(--heading);color:var(--red);margin:0 0 22px}
 .footer-brand{max-width:360px;padding-right:20px}
 .footer-brand>img{width:74px}
-.footer-brand h2{font-size:22px;color:var(--ink);margin:18px 0 10px}
-.footer-brand p{max-width:305px;margin:0;line-height:1.5;color:#584638}
+.footer-brand h2{font-size:20px;color:var(--ink);margin:18px 0 10px}
+.footer-brand p{max-width:305px;margin:0}
 .footer-content a{text-decoration:none}
 .footer-content nav a,.footer-content address a{display:block;width:fit-content;max-width:100%}
 .footer-content nav a+a{margin-top:16px}
-.footer-content :is(nav,address) a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.footer-content :is(nav,address) a:hover{text-decoration:underline;text-underline-offset:4px}
 .footer-content address{font-style:normal}
 .footer-content address p{padding-left:27px;margin:0 0 18px;background:var(--icon) no-repeat left 3px/16px;overflow-wrap:anywhere}
 .footer-mail{--icon:url("assets/footer-mail.svg")}
@@ -262,19 +263,20 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 .footer-location{--icon:url("assets/footer-location.svg")}
 .footer-social{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .footer-social a:not([href]){display:none}
-.footer-social a[href]{display:inline-flex;gap:9px;align-items:center;color:var(--maroon);font-weight:700;min-height:44px}
+.footer-social a[href]{display:inline-flex;gap:9px;align-items:center;min-height:44px}
 .footer-social img{width:36px}
 .footer-top{display:grid;place-items:center;width:48px;height:48px;color:var(--maroon);background:var(--yellow);border-radius:50%}
 .footer-top:hover{background:var(--maroon);color:var(--paper)}
-.footer-promises{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding-block:26px;border-top:1px solid #7a140c26;font:600 18px/1.25 var(--heading);color:var(--maroon)}
+.footer-promises{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding-block:26px;border-top:1px solid #0000001a;font:700 16px/20px var(--body)}
 .footer-promises span,.footer-bottom span{display:flex;align-items:center;gap:14px}
 .footer-promises span{justify-content:center;padding-inline:8px}
-.footer-promises span+span{border-left:1px solid #7a140c26}
+.footer-promises span+span{border-left:1px solid #0000001a}
 .footer-promises img{flex:none;width:46px}
-.footer-bottom{background:#7a140c08;border-top:1px solid #7a140c1a;color:#584638;font-size:15px}
+.footer-bottom{border-top:1px solid #0000001a}
 .footer-bottom .shell{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .footer-bottom small{font-size:inherit}
 @media(prefers-reduced-motion:no-preference){
+  .footer-top svg{animation:footer-arrow-float 2.2s ease-in-out infinite}
   .footer-top,.footer-social a[href]{transition:translate .25s ease,background .25s ease,color .25s ease}
   .footer-top:hover,.footer-social a[href]:hover{translate:0 -3px}
 }
@@ -303,9 +305,7 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
 }
 @media(max-width:1080px){
   .footer-content{grid-template-columns:36% 21% 1fr auto;row-gap:34px}
-  .footer-promises{font-size:16px}
   .footer-promises img{width:40px}
-  .site-footer{font-size:16px}
 }
 @media(max-width:820px){
   .footer-content{grid-template-columns:38% 1fr;row-gap:28px;padding-top:34px}
@@ -313,18 +313,22 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   .footer-brand>img{width:62px}
   .footer-brand p{max-width:460px}
   .footer-top{grid-area:1/2;justify-self:end}
-  .footer-content h2{font-size:19px;margin-bottom:16px}
-  .footer-brand h2{font-size:21px;margin:14px 0 8px}
+  .footer-content h2{margin-bottom:16px}
+  .footer-brand h2{margin:14px 0 8px}
   .footer-content nav a+a{margin-top:12px}
   .footer-content address p{margin-bottom:14px;padding-left:22px}
-  .footer-promises{font-size:15px;padding-block:20px}
+  .footer-promises{padding-block:20px}
   .footer-promises span{flex-direction:column;text-align:center;gap:9px}
   .footer-bottom .shell{flex-direction:column;justify-content:center;gap:10px;padding-block:20px}
 }
+@media(max-width:720px){
+  .site-footer{font-size:16px}
+  .footer-promises{font-size:14px;line-height:18px}
+  .footer-bottom .shell{font-size:15px}
+}
+@media(max-width:380px){.footer-promises{font-size:13px}}
 @media(max-width:520px){
-  .footer-promises{font-size:14px}
   .footer-promises span{padding-inline:5px}
-  .footer-content address{font-size:15px}
 }
 @media(max-width:374px){
   .footer-content{grid-template-columns:1fr auto}
