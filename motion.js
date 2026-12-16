@@ -292,7 +292,29 @@
 })();
 
 // Keep the original poster and avoid third-party requests until playback.
-document.querySelector('.safety-video button[data-video]')?.addEventListener('click', function () {
+const ngVideoTrigger = document.querySelector('.safety-video button[data-video]');
+ngVideoTrigger?.setAttribute('aria-haspopup', 'dialog');
+ngVideoTrigger?.addEventListener('click', function () {
+  if (document.querySelector('.ng-video-popup')) return;
+  const popup = document.createElement('dialog');
+  popup.className = 'ng-video-popup';
+  popup.setAttribute('aria-label', 'Why FSSAI Matters?');
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', 'Close video');
+  dismiss.textContent = '\u00d7';
+  dismiss.addEventListener('click', () => popup.close());
+  popup.addEventListener('click', event => {
+    if (event.target === popup) popup.close();
+  });
+  popup.addEventListener('close', () => {
+    popup.querySelector('video')?.pause();
+    popup.remove();
+    this.focus({ preventScroll: true });
+  }, { once: true });
+  popup.append(dismiss);
+  document.body.append(popup);
+  popup.showModal();
   const url = new URL(this.dataset.video, document.baseURI);
   const host = url.hostname.replace(/^(www|m|music)\./, '');
   let id;
@@ -309,8 +331,7 @@ document.querySelector('.safety-video button[data-video]')?.addEventListener('cl
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
-    this.replaceWith(frame);
-    frame.focus();
+    popup.append(frame);
     return;
   }
   const player = document.createElement('video');
@@ -319,7 +340,6 @@ document.querySelector('.safety-video button[data-video]')?.addEventListener('cl
   player.setAttribute('aria-label', 'Why FSSAI Matters?');
   player.poster = this.querySelector('img').src;
   player.src = this.dataset.video;
-  this.replaceWith(player);
-  player.focus();
+  popup.append(player);
   player.play().catch(() => { /* Native controls remain available. */ });
 });
