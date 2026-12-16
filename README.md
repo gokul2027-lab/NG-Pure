@@ -1,15 +1,113 @@
-# NG Pure homepage
+# NG Pure | WordPress theme and project handoff
 
-The homepage uses the Final pages → Home frame in the NG PURE Figma file (581:19994). The theme includes SVG assets assembled from the original design artwork, responsive styles, and editable WooCommerce product data.
+**16 December 2026 · Theme 1.3.2 · Homepage built locally · GitHub repository connected**
 
-## WordPress
+NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
-Upload the theme ZIP through Appearance → Themes → Add New → Upload Theme on a local or staging site. Activate WooCommerce and configure its store and pages. In Appearance → Customize → NG Pure homepage, select the published WooCommerce product ID for Wayanadan Black Pepper. A public product with slug `wayanadan-black-pepper` is detected automatically if no ID is entered. The homepage loads its price, stock status, and product links from WooCommerce.
+## Start a new chat with this prompt
 
-Use the same settings section to add the verified FSSAI licence number, the licence document URL, and the brand’s Instagram URL. Suggested page slugs for the relevant links are `our-story`, `recipes`, and `contact`. WooCommerce supplies its standard product, shop, cart and checkout views. The supplied Figma build covers the homepage.
+> Continue the NG Pure theme from this README and the latest project files. Read AGENTS.md if available. First check the working tree and progress log. Preserve the Figma design and original packaging, make only the requested changes, test them and share the localhost preview. Prefer Git CLI. The owner approved the GitHub connector for this upload. Keep GitHub work out of the browser. Update this handoff and the theme ZIP with each change. Report what was tested, committed and successfully pushed separately. My next request is …
 
-Configure all four WooCommerce IDs in the homepage settings. Automatic product slugs are wayanadan-black-pepper, cardamom, cloves and bay-leaves. In-stock, purchasable simple products support Add To Cart. Other visible products link to their details. Unconfigured or unavailable listings show Coming soon. Review the testimonial, public contact details and product copy before going live. The browser preview has a demo cart and a sample price of ₹199. Production prices and checkout are controlled by WooCommerce.
+If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP includes this README and the theme source. It excludes Git history, the local preview server and the WordPress database.
 
-The homepage includes smooth section reveals on downward scroll, button and card feedback, and four linked Instagram reel covers. It uses native browser features and respects the device’s reduced-motion setting. The Instagram cards link directly to @ngpure.food reels. The local cover images and links are a snapshot from 15 December 2026. Changing the profile URL only changes the See More button.
+## Resume here
 
-The testimonial carousel displays up to eight approved WooCommerce product reviews. The product name appears below each reviewer. With one review it stays still, and with no reviews the section is hidden. The localhost preview repeats the Figma example for testing.
+1. Check the current user request and any uncommitted edits before changing files. The last local design change set the product cards to #FAF8F4 and added the divider above Our Story.
+2. Start future work from the private GitHub main branch. The original Windows checkout has separate local commit history. Fetch and compare both histories before pushing from that checkout. Never force-push.
+3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
+
+## Where to work
+
+| Location | Purpose |
+| --- | --- |
+| [NG PURE design](https://www.figma.com/design/kVJuxsdkEx72pTSEMiJ97w/NG-PURE?node-id=581-19994) | Final pages / Home frame, 1440 px wide. Use the user's latest corrections where they differ. |
+| [Zoff Foods](https://zofffoods.com/) | Reference for motion and interactions. Keep NG Pure branding and layouts. |
+| [gokul2027-lab/NG-Pure](https://github.com/gokul2027-lab/NG-Pure) | Configured Git remote, origin, branch main. Never include credentials or private store data. |
+| work/ng-pure-github/ | Local Git checkout in the original workspace. Use as the source for new edits after comparing both copies. |
+| work/ng-pure/ | Theme served by localhost and used to build the ZIP. Mirror changed files here before testing. |
+| work/serve-preview.ps1 and work/preview.js | Workspace-only PowerShell preview and demo cart. Keep them out of the installable theme. |
+| outputs/ng-pure-figma-homepage.zip | Installable package with a single ng-pure/ folder. |
+
+In a fresh clone the repository root is the theme directory. The two work/ paths only apply to the original workspace.
+
+### Source map
+
+- front-page.php and functions.php render homepage.html, replace its double-brace slots, register Customizer options and connect WooCommerce. Keep demo slot values in the preview server aligned with template changes.
+- style.css contains the theme version, responsive layout and design colours. WordPress uses the version for asset caching. Bump it when changing shipped styles or scripts.
+- motion.css and motion.js handle section reveals, sliders, hover and keyboard feedback, and reduced motion.
+- assets/ contains the brand artwork, spice photography, icons and reel covers. Keep the exact logo, packet artwork, text and proportions.
+- header.php, footer.php, index.php and woocommerce.php provide the WordPress wrappers. The custom homepage footer markup is in homepage.html.
+
+## Preview and verify
+
+In the original workspace, open [localhost](http://localhost:8765/) or jump to [products](http://localhost:8765/#shop), [story](http://localhost:8765/#story), [reviews](http://localhost:8765/#reviews), [Instagram](http://localhost:8765/#journey) or [footer](http://localhost:8765/#contact). The URL works only where the preview server is running.
+
+If stopped, run the following in PowerShell from the workspace containing work/ and outputs/.
+
+~~~powershell
+powershell.exe -NoProfile -File .\work\serve-preview.ps1
+~~~
+
+Restart the preview server after changing homepage.html or the server's sample data. Refresh for CSS, JS and asset changes. The preview uses ₹199 sample prices, a demo cart, a sample delivery note and repeated testimonials. It cannot validate PHP, payments or order processing.
+
+For a fresh clone or staging site, install the theme under wp-content/themes/ng-pure/ or upload the theme ZIP via Appearance > Themes > Add New > Upload Theme. Activate WooCommerce and the theme. Configure the store pages and Appearance > Customize > NG Pure homepage.
+
+- Select the four product IDs or use the published slugs wayanadan-black-pepper, cardamom, cloves and bay-leaves. Test Add To Cart for purchasable in-stock simple products, View Product for other visible products and Coming soon for missing items.
+- Configure the pepper delivery note, licence document and social URLs. The safety card and footer share the same licence setting. The current default 11326010001234 came from the safety design. The footer mockup differed. Verify against the official certificate before publishing.
+- Confirm public contact details, Facebook and YouTube destinations, and page links for our-story, recipes and contact. Check the real cart and checkout on staging.
+- Check desktop and mobile layout, image loading, keyboard focus, reduced motion, button links, cart behaviour and any changed sections. Record what was actually tested.
+
+## Design decisions to preserve
+
+| Area | Expected behaviour |
+| --- | --- |
+| Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
+| Motion | Smooth downward section reveals and a continuous benefits ticker. Respect reduced motion. |
+| Food safety | Both cards lift, gain a dark lower shadow and zoom the image slightly on hover. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
+| First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
+| Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
+| Testimonials | Active card has a stroke. Show the next card partially, navigation arrows and smooth autoplay with a 3-second delay. No visible pause button here. WordPress displays up to eight approved reviews, stays still with one and hides the section with none. |
+| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Keep the hover lift and shadow, without profile or volume overlays. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
+| Footer | Original icons and three-column desktop layout. “Native Goodness, Pure By Origin” loops right to left with one word space between repeats. |
+
+## Git and progress routine
+
+Prefer Git CLI for repository work. The owner approved using the GitHub connector to complete this upload. Avoid browser uploads. From the Git checkout, inspect the working tree and remote before syncing.
+
+~~~sh
+git status -sb
+git log -5 --oneline
+git remote -v
+git fetch origin
+git branch -r
+~~~
+
+If origin/main exists, inspect its history and compare its tree with local main. Preserve remote work, including any independent initial commit. Reconcile differences before pushing. Never force-push to resolve a mismatch. If the remote is empty, push main with git push -u origin main. Verify the resulting remote SHA with git ls-remote origin refs/heads/main and compare with git rev-parse HEAD. A local commit alone does not confirm publication.
+
+For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
+
+## Progress log
+
+### 2026-12-16 · Complete GitHub theme snapshot
+
+Verified the original GitHub commit 04fb571 contained 11 files. Prepared the full 1.3.2 theme from local commit 73004b2 with 38 assets, the current README and AGENTS.md. Localhost returned HTTP 200. The owner approved the GitHub connector for this transfer because terminal authentication remained unavailable. The original local Git history is preserved separately. No live deployment was requested.
+
+### 2026-12-16 · Git handoff
+
+Prepared the full main branch as a Git bundle for transfer. The Git and preview theme files matched before the documentation update. Git integrity checks passed. GitHub did not expose the repository to the connected account and Git CLI authentication failed. Verify the destination and fetch its history before publishing. No storefront code changed.
+
+### 2026-12-15 · Portable homepage review
+
+Rebuilt NG-Pure-Homepage.html as a separate review file from the 1.3.2 theme ZIP with inline artwork, sample testimonials and a demo cart. Open the HTML in a browser. Google Fonts needs internet access. All 38 embedded image references decoded, template fields resolved and JavaScript passed Node syntax checking. Visual and interaction checks remain pending because the local Chromium executable was unavailable. No theme design changes. GitHub was inaccessible in this workspace. Continue from the next requested section.
+
+### 2026-12-15 · Project handoff
+
+Replaced the short setup notes in README.md with this handoff and added AGENTS.md for future sessions. Documentation only. Localhost returned HTTP 200. Git fetch failed on port 443. Remote contents remain unverified. Next step is to reconcile main and test WordPress staging.
+
+### 2026-12-15 · Product card corrections · c3fd6e7
+
+Updated style.css to version 1.3.2. Verified all four resting backgrounds in the browser, the peach hover state and the grid-width divider above Our Story. Local commit only.
+
+### 2026-12-15 · Homepage baseline · 34e9b1f
+
+Committed 49 theme files including the Figma artwork, WooCommerce hooks, responsive sections, transitions, reviews, reel covers and continuous footer. Desktop and phone footer previews checked. Production checkout and live deployment remain unverified.
