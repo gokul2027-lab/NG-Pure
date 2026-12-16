@@ -1,6 +1,6 @@
 # NG Pure | WordPress theme and project handoff
 
-**16 December 2026 · Theme 1.3.16 · Homepage built locally · GitHub repository connected**
+**16 December 2026 · Theme 1.3.17 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -87,6 +87,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-16 · Restore Instagram hover
+
+Restored motion.css from 1.3.15 and bumped style.css for cache refresh. Reverted the Instagram badge and dark overlay from f5d4b12 while retaining lift and zoom. Prepared for connector sync on design/fssai-video-card and ZIP refresh. Check preview on 8769. WordPress staging remains pending.
 
 ### 2026-12-16 · Instagram reel hover
 
