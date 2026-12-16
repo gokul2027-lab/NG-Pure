@@ -5,7 +5,7 @@
   const segmenter = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
   function roll(event) {
-    const button = event.target.closest('.button, .wp-element-button, .wc-block-components-button');
+    const button = event.target.closest('.site-header nav a, .button, .wp-element-button, .wc-block-components-button');
     if (!button || reduced.matches || !Element.prototype.animate ||
         button.matches(':disabled, .disabled, .loading, [aria-disabled="true"]')) return;
     if (event.type === 'pointerover') {
@@ -39,13 +39,30 @@
       word.append(cell);
       glyphs.push(glyph);
     }
-    original.replaceWith(strip);
+    // Keep the real menu text in flow so kerning changes cannot shift nearby links.
+    const menuLink = button.matches('.site-header nav a');
+    if (menuLink) {
+      strip.setAttribute('aria-hidden', 'true');
+      label.classList.add('ng-rolling');
+      label.append(strip);
+    } else {
+      original.replaceWith(strip);
+    }
     const step = Math.min(24, 240 / Math.max(1, glyphs.length - 1));
     const animations = glyphs.map((glyph, index) => glyph.animate(
       [{transform: 'translateY(0)'}, {transform: 'translateY(-100%)'}],
       {duration: 205, delay: index * step, easing: 'cubic-bezier(.45,0,.25,1)'}
     ));
-    animations.at(-1).onfinish = () => strip.replaceWith(original);
+    const restore = () => {
+      if (menuLink) {
+        strip.remove();
+        label.classList.remove('ng-rolling');
+      } else {
+        strip.replaceWith(original);
+      }
+    };
+    animations.at(-1).onfinish = restore;
+    animations.at(-1).oncancel = restore;
   }
   document.addEventListener('pointerover', roll);
   document.addEventListener('focusin', roll);
