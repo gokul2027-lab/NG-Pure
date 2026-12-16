@@ -613,12 +613,9 @@ ngVideoTrigger?.addEventListener('click', function () {
   const slides = [...root.querySelectorAll('.hero')];
   const controls = root.querySelector('.hero-controls');
   const tracks = [...controls.querySelectorAll('[data-track]')];
-  const play = controls.querySelector('[data-play]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reduced.matches, visible = true, current = 0, clock, start;
   function schedule() {
-    play.classList.toggle('paused', !running);
-    play.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
     if (running && visible && !document.hidden) clock.play();
     else clock.pause();
   }
@@ -638,9 +635,19 @@ ngVideoTrigger?.addEventListener('click', function () {
     schedule();
   }
   tracks.forEach((track, i) => { track.onclick = () => show(i); });
-  play.onclick = () => { running = !running; schedule(); };
+  controls.querySelector('.feature-prev').onclick = () => show(current - 1);
+  controls.querySelector('.feature-next').onclick = () => show(current + 1);
   root.addEventListener('focusin', event => {
-    if (!controls.contains(event.target)) { running = false; schedule(); }
+    if (event.target.closest('.hero') || event.target.matches(':focus-visible')) {
+      running = false;
+      schedule();
+    }
+  });
+  root.addEventListener('focusout', event => {
+    if (!root.contains(event.relatedTarget)) {
+      running = !reduced.matches;
+      schedule();
+    }
   });
   controls.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

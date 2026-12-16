@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.31
+Version: 1.3.32
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -493,8 +493,12 @@ body:has(dialog[open]) .ng-cursor{display:none}
 .hero-scene .hero-landscape{object-fit:cover;object-position:65% center;max-width:none}
 .hero-scene .hero-layout{height:100%}
 .hero-scene h2{font-weight:500}
-.hero-controls:not([hidden]){display:flex;align-items:center;position:absolute;z-index:3;bottom:clamp(6px,1.3vw,20px);left:50%;transform:translateX(-50%);color:#fff7e7;filter:drop-shadow(0 1px 3px #170a02)}
-.hero-controls button{display:grid;place-items:center;background:none;color:inherit;border:0;padding:0;width:44px;height:44px;cursor:pointer;border-radius:5px}
+.hero-controls:not([hidden]){display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0;z-index:3;padding-bottom:clamp(8px,1.3vw,20px);pointer-events:none}
+.hero-controls button{pointer-events:auto}
+.hero-controls .feature-arrow{position:absolute;top:50%;transform:translateY(-50%);translate:none}
+.hero-controls .feature-prev{left:clamp(12px,1.6vw,32px)}
+.hero-controls .feature-next{right:clamp(12px,1.6vw,32px)}
+.hero-controls [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;height:44px;cursor:pointer;border-radius:5px;filter:drop-shadow(0 1px 3px #170a02)}
 .hero-controls button:focus-visible{outline:2px solid white;outline-offset:-3px}
 .hero-controls [data-track]{width:clamp(62px,6vw,84px)}
 .hero-controls span{position:relative;width:calc(100% - 12px);height:2px;background:#fff7e789;border-radius:2px}
@@ -505,8 +509,10 @@ body:has(dialog[open]) .ng-cursor{display:none}
 .hero-controls [aria-current] span{clip-path:inset(-18px -8px -5px 0)}
 .hero-controls i::before{content:"";position:absolute;inset:0;background:currentColor}
 .hero-controls i::after{content:"";position:absolute;right:-7px;bottom:1px;width:16px;height:16px;background:currentColor;clip-path:path("M8 16 C8 7 2 5 0 5 Q0 13 7 14 L7 16 Z M8 16 Q7 6 16 2 Q16 12 9 14 L9 16 Z")}
-.hero-controls [data-play]::before{content:"";width:8px;height:11px;border-inline:2px solid}
-.hero-controls .paused::before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+@media(max-width:1000px),(max-height:500px){
+  .hero-controls .feature-arrow{top:auto;bottom:clamp(8px,1.3vw,20px);transform:none;width:44px;height:44px}
+  .hero-controls [data-track]{width:clamp(44px,18vw,76px)}
+}
 @media(prefers-reduced-motion:no-preference){
   .hero-carousel .hero{transition:opacity .65s ease}
 }
@@ -519,4 +525,19 @@ body:has(dialog[open]) .ng-cursor{display:none}
   .hero-scene .hero-landscape{width:100%;left:0;object-position:76% center}
   .hero-scene::before{background:linear-gradient(#0a0908ad 0%,#0a09085e 43%,transparent 68%)}
   .hero-scene::after{background:linear-gradient(transparent 74%,#0006)}
+}
+
+/* Each cover remains one link to its own Instagram reel. */
+.social-grid .gallery-expand{display:grid;place-items:center;width:auto;height:auto}
+.reel-action{display:inline-flex;align-items:center;gap:7px;padding:5px 16px 5px 6px;border-radius:40px;background:#fff9ed;color:var(--maroon);font:600 16px/1.2 var(--heading);white-space:nowrap;box-shadow:0 4px 18px #21070033;opacity:0;transform:translateY(8px) scale(.94)}
+.gallery-tile:is(:hover,:focus-visible) .gallery-expand{background:rgb(26 12 3 / 24%)}
+.gallery-tile:is(:hover,:focus-visible) .reel-action{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  .gallery-expand{transition:background-color .25s ease}
+  .reel-action{transition:opacity .22s ease,transform .32s var(--motion-ease)}
+}
+@media(hover:none),(max-width:720px){
+  .social-grid .gallery-expand{place-items:end start;padding:9px}
+  .reel-action{opacity:1;transform:none;font-size:0;gap:0;padding:2px}
+  .reel-action svg{width:30px;height:30px}
 }
