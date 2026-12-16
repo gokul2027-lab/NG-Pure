@@ -5,7 +5,7 @@
   const segmenter = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
   function roll(event) {
-    const button = event.target.closest('.button, .wp-element-button, .wc-block-components-button');
+    const button = event.target.closest('.site-header nav a, .button, .wp-element-button, .wc-block-components-button');
     if (!button || reduced.matches || !Element.prototype.animate ||
         button.matches(':disabled, .disabled, .loading, [aria-disabled="true"]')) return;
     if (event.type === 'pointerover') {
@@ -39,13 +39,30 @@
       word.append(cell);
       glyphs.push(glyph);
     }
-    original.replaceWith(strip);
+    // Keep the real menu text in flow so kerning changes cannot shift nearby links.
+    const menuLink = button.matches('.site-header nav a');
+    if (menuLink) {
+      strip.setAttribute('aria-hidden', 'true');
+      label.classList.add('ng-rolling');
+      label.append(strip);
+    } else {
+      original.replaceWith(strip);
+    }
     const step = Math.min(24, 240 / Math.max(1, glyphs.length - 1));
     const animations = glyphs.map((glyph, index) => glyph.animate(
       [{transform: 'translateY(0)'}, {transform: 'translateY(-100%)'}],
       {duration: 205, delay: index * step, easing: 'cubic-bezier(.45,0,.25,1)'}
     ));
-    animations.at(-1).onfinish = () => strip.replaceWith(original);
+    const restore = () => {
+      if (menuLink) {
+        strip.remove();
+        label.classList.remove('ng-rolling');
+      } else {
+        strip.replaceWith(original);
+      }
+    };
+    animations.at(-1).onfinish = restore;
+    animations.at(-1).oncancel = restore;
   }
   document.addEventListener('pointerover', roll);
   document.addEventListener('focusin', roll);
@@ -77,6 +94,95 @@
     });
     document.addEventListener('click', event => {
       if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+
+  // All four positions share the original, server-rendered pepper offer.
+  const feature = document.querySelector('.harvest .feature');
+  if (feature) {
+    const original = [feature.querySelector('.feature-photo'), feature.querySelector('.feature-copy')];
+    const slides = [original];
+    for (let i = 1; i < 4; i++) {
+      const slide = original.map(node => node.cloneNode(true));
+      const button = slide[1].querySelector('button:not(:disabled)');
+      if (button) button.addEventListener('click', () => original[1].querySelector('button').click());
+      slides.push(slide);
+    }
+    let current = 0;
+    feature.setAttribute('aria-roledescription', 'carousel');
+    feature.setAttribute('aria-label', 'Featured products');
+    feature.setAttribute('aria-live', 'polite');
+    feature.dataset.slide = '1';
+    function showSlide(step) {
+      const previous = slides[current];
+      current = (current + step + slides.length) % slides.length;
+      feature.dataset.slide = String(current + 1);
+      previous.forEach((node, i) => {
+        const next = slides[current][i];
+        node.replaceWith(next);
+        if (!reducedMotion.matches && next.animate) {
+          next.animate([{ opacity: .5, transform: 'translateX(' + step * 12 + 'px)' },
+            { opacity: 1, transform: 'translateX(0)' }], { duration: 260, easing: 'ease-out' });
+        }
+      });
+    }
+    for (const [name, label, step] of [['prev', 'Previous product', -1], ['next', 'Next product', 1]]) {
+      const arrow = document.createElement('button');
+      arrow.type = 'button';
+      arrow.className = 'feature-arrow feature-' + name;
+      arrow.setAttribute('aria-label', label);
+      arrow.addEventListener('click', () => showSlide(step));
+      feature.append(arrow);
+    }
+  }
+
+  const search = document.querySelector('.nav-search');
+  if (search) {
+    const input = search.querySelector('input');
+    const results = search.querySelector('.nav-results');
+    const status = search.querySelector('[role="status"]');
+    const products = Array.from(document.querySelectorAll('.catalog-grid .product'));
+    function renderMatches() {
+      const query = input.value.trim().toLowerCase();
+      results.replaceChildren();
+      for (const product of products) {
+        const name = product.querySelector('h3').textContent;
+        const description = product.querySelector('p')?.textContent || '';
+        if (!(name + ' ' + description).toLowerCase().includes(query)) continue;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.textContent = name;
+        item.addEventListener('click', () => {
+          search.open = false;
+          product.tabIndex = -1;
+          product.focus({ preventScroll: true });
+          product.scrollIntoView({ block: 'center' });
+        });
+        results.append(item);
+      }
+      status.textContent = results.childElementCount ? '' : 'No matching products';
+    }
+    search.addEventListener('toggle', () => {
+      if (search.open) {
+        renderMatches();
+        input.focus();
+      }
+    });
+    input.addEventListener('input', renderMatches);
+    search.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        search.open = false;
+        search.querySelector('summary').focus();
+      } else if (event.target === input && event.key === 'Enter') {
+        results.firstElementChild?.click();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!search.contains(event.target)) search.open = false;
+    });
+    search.addEventListener('focusout', event => {
+      if (event.relatedTarget && !search.contains(event.relatedTarget)) search.open = false;
     });
   }
 
@@ -238,6 +344,83 @@
   }
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
 
+  // Animate a temporary copy so normal text shaping and emphasis return intact.
+  const activeTitles = new Map();
+  const titleSegments = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  function revealTitle(title) {
+    if (activeTitles.has(title) || reducedMotion.matches || !Element.prototype.animate) return;
+    const original = [...title.childNodes];
+    const copy = title.cloneNode(true);
+    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const letters = [];
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      for (const token of node.data.split(/(\s+)/)) {
+        if (!token.trim()) {
+          fragment.append(token);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.style.whiteSpace = 'nowrap';
+        const chars = titleSegments ? Array.from(titleSegments.segment(token), p => p.segment) : Array.from(token);
+        for (const char of chars) {
+          const glyph = document.createElement('span');
+          glyph.textContent = char;
+          glyph.style.display = 'inline-block';
+          word.append(glyph);
+          letters.push(glyph);
+        }
+        fragment.append(word);
+      }
+      node.replaceWith(fragment);
+    }
+    if (!letters.length) return;
+    const label = title.getAttribute('aria-label');
+    if (label === null) title.setAttribute('aria-label', title.textContent.trim());
+    const height = title.offsetHeight;
+    title.replaceChildren(...copy.childNodes);
+    const restore = () => {
+      title.replaceChildren(...original);
+      if (label === null) title.removeAttribute('aria-label');
+      activeTitles.delete(title);
+    };
+    // If a tight line would wrap differently, reveal the intact heading instead.
+    if (title.offsetHeight !== height || title.scrollWidth > title.clientWidth + 2) {
+      restore();
+      title.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+        {duration:650,easing:'ease-out'});
+      return;
+    }
+    const stagger = Math.min(30, 680 / Math.max(1, letters.length - 1));
+    const animations = letters.map((glyph, i) => glyph.animate(
+      [{transform:'scale(0)'}, {transform:'scale(1)'}],
+      {duration:400, delay:i * stagger, easing:'cubic-bezier(.175,.885,.32,1.6)', fill:'backwards'}
+    ));
+    activeTitles.set(title, () => animations.forEach(animation => animation.cancel()));
+    Promise.allSettled(animations.map(animation => animation.finished)).then(restore);
+  }
+
+  const titleObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      titleObserver.unobserve(entry.target);
+      const title = entry.target;
+      revealTitle(title);
+      // Start the copy just before the last letters settle.
+      const copy = title.nextElementSibling;
+      const paragraphs = copy?.matches('p') ? [copy] :
+        title.closest('.story')?.querySelectorAll('.story-copy > p') || [];
+      const delay = Math.min(540, title.textContent.replace(/\s/g, '').length * 20);
+      paragraphs.forEach((paragraph, index) => {
+        paragraph.style.setProperty('--copy-delay', (delay + index * 85) + 'ms');
+        paragraph.classList.add('ng-copy-in');
+      });
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('main h1, main h2').forEach(title => titleObserver.observe(title));
+
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const el = entry.target;
@@ -267,7 +450,7 @@
     });
   }
 
-  stage('.hero-copy > *', 'rise', 90);
+  stage('.hero-copy > .button', 'rise');
   stage('.hero-pouch', 'art');
   stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 85);
@@ -282,6 +465,8 @@
 
   reducedMotion.addEventListener('change', event => {
     if (event.matches) {
+      titleObserver.disconnect();
+      activeTitles.forEach(cancel => cancel());
       revealObserver.disconnect();
       document.querySelectorAll('[data-motion]').forEach(element => {
         element.removeAttribute('data-motion-pending');
@@ -289,4 +474,119 @@
       });
     }
   });
+})();
+
+// Keep the original poster and avoid third-party requests until playback.
+const ngVideoTrigger = document.querySelector('.safety-video button[data-video]');
+ngVideoTrigger?.setAttribute('aria-haspopup', 'dialog');
+ngVideoTrigger?.addEventListener('click', function () {
+  if (document.querySelector('.ng-video-popup')) return;
+  const popup = document.createElement('dialog');
+  popup.className = 'ng-video-popup';
+  popup.setAttribute('aria-label', 'Why FSSAI Matters?');
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', 'Close video');
+  dismiss.textContent = '\u00d7';
+  dismiss.addEventListener('click', () => popup.close());
+  popup.addEventListener('click', event => {
+    if (event.target === popup) popup.close();
+  });
+  popup.addEventListener('close', () => {
+    popup.querySelector('video')?.pause();
+    popup.remove();
+    this.focus({ preventScroll: true });
+  }, { once: true });
+  popup.append(dismiss);
+  document.body.append(popup);
+  popup.showModal();
+  const url = new URL(this.dataset.video, document.baseURI);
+  const host = url.hostname.replace(/^(www|m|music)\./, '');
+  let id;
+  if (host === 'youtu.be') {
+    id = url.pathname.slice(1);
+  } else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = url.pathname === '/watch' ? url.searchParams.get('v')
+      : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+  }
+  if (id && /^[\w-]{11}$/.test(id)) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Why FSSAI Matters?';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    popup.append(frame);
+    return;
+  }
+  const player = document.createElement('video');
+  player.controls = true;
+  player.playsInline = true;
+  player.setAttribute('aria-label', 'Why FSSAI Matters?');
+  player.poster = this.querySelector('img').src;
+  player.src = this.dataset.video;
+  popup.append(player);
+  player.play().catch(() => { /* Native controls remain available. */ });
+});
+
+// A decorative mouse follower. The native pointer remains the click target.
+(() => {
+  if (!document.querySelector('.hero')) return;
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const ring = document.createElement('span');
+  ring.className = 'ng-cursor';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.hidden = true;
+  let x, y, targetX, targetY, frame, lastTime;
+
+  function hide() {
+    ring.hidden = true;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function follow(time) {
+    const ease = 1 - Math.exp(-Math.max(1, time - lastTime) / 55);
+    lastTime = time;
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    const settled = Math.hypot(targetX - x, targetY - y) < 0.3;
+    if (settled) {
+      x = targetX;
+      y = targetY;
+    }
+    ring.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    frame = settled ? 0 : requestAnimationFrame(follow);
+  }
+
+  function move(event) {
+    if (event.pointerType !== 'mouse' || event.buttons ||
+        event.target.closest('input,textarea,select,[contenteditable],iframe,dialog')) return hide();
+    targetX = event.clientX;
+    targetY = event.clientY;
+    ring.classList.toggle('is-link', !!event.target.closest('a[href],button:enabled,summary,[role="button"]'));
+    if (ring.hidden) {
+      x = targetX;
+      y = targetY;
+      ring.hidden = false;
+    }
+    if (!frame) {
+      lastTime = performance.now() - 12;
+      frame = requestAnimationFrame(follow);
+    }
+  }
+
+  function sync() {
+    hide();
+    if (enabled.matches) document.body.append(ring);
+    else ring.remove();
+    const method = enabled.matches ? 'addEventListener' : 'removeEventListener';
+    document[method]('pointermove', move);
+    document.documentElement[method]('pointerleave', hide);
+    document[method]('pointerdown', hide, true);
+    document[method]('keydown', hide, true);
+    window[method]('blur', hide);
+  }
+  enabled.addEventListener('change', sync);
+  sync();
 })();

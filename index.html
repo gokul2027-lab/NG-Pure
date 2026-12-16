@@ -28,11 +28,21 @@
     </nav>
     <a class="brand" href="#top"><img src="assets/logo.svg" width="71" height="72" alt="NG Pure"></a>
     <div class="nav-actions">
-      <a class="button red has-arrow contact-button" href="#contact">Contact</a>
-      <a class="cart-link" href="#shop" aria-label="Cart">
-        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h3l2.5 12h11.8l2.2-8h-16M10 20h.01M18 20h.01" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <details class="nav-search">
+        <summary aria-label="Search products">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg>
+        </summary>
+        <div class="nav-search-panel" role="search">
+          <input type="search" aria-label="Search products" placeholder="Search products" autocomplete="off">
+          <div class="nav-results"></div>
+          <span role="status"></span>
+        </div>
+      </details>
+      <a class="cart-link" href="#preview-cart" aria-label="Shopping bag">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 6h15L21.5 22h-19zM8.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg>
         <span class="cart-count" data-cart-count hidden>0</span>
       </a>
+      <a class="button red has-arrow contact-button" href="#contact">Contact</a>
     </div>
   </div>
 </header>
@@ -47,12 +57,12 @@
       <img class="hero-pouch" src="assets/hero-pouch.svg" width="494" height="591" alt="NG Pure Wayanadan black pepper pouch with whole peppercorns" fetchpriority="high">
     </div>
   </section>
-  <div class="quality-ticker">
+  <div class="quality-ticker" id="benefits">
     <div class="quality-window">
       <div class="quality-track">
         <ul class="quality-strip" aria-label="What makes NG Pure spices different">
           <li>Carefully Sourced</li><li>Quality Selected</li>
-          <li>Naturally Rich Aroma</li><li>Freshness-Sealed Packs</li>
+          <li>Naturally Rich Aroma</li><li>Freshness-Sealed</li>
         </ul>
       </div>
     </div>
@@ -83,13 +93,11 @@
               <div><h3>Food Safety &amp; Standards of India</h3><p class="seal-license">Licence No. 11326010001234</p></div>
             </div>
           </article>
-          <article class="safety-card">
-            <div class="safety-photo-frame">
-              <img class="safety-photo" src="assets/safety-video.svg" width="516" height="252" loading="lazy" alt="">
-            </div>
+          <article class="safety-card safety-video">
+            <button type="button" class="safety-photo-frame" data-video="https://youtu.be/Rx-J92ukrZ8" aria-label="Play Why FSSAI Matters?"><img class="safety-photo" src="assets/safety-video.svg" width="516" height="252" loading="lazy" alt=""></button>
             <div class="safety-detail">
               <h3>Why FSSAI Matters?</h3>
-              <p>A little knowledge about food safety goes a long way. Learn what FSSAI means and why it matters.</p>
+              <p>A little knowledge about food safety goes a long way. Watch us explain what FSSAI means and why it matters.</p>
             </div>
           </article>
           <span></span>
@@ -115,7 +123,7 @@
         <div class="feature-copy">
           <h3>Wayanadan Black Pepper</h3>
           <p>Sourced From The Lush Hills Of Wayanad, Our Black Pepper Is Carefully Selected For Its Bold Aroma, Natural Warmth, And Rich Flavour. Grown In Kerala's Renowned Pepper-Growing Region, It Brings Authentic Wayanadan Goodness To Every Dish.</p>
-          <div class="feature-buy"><a class="button yellow has-arrow" href="#shop">Browse Spices</a> </div>
+          <div class="feature-buy"><span class="feature-pricing"><span class="feature-price">₹199/-</span> <span class="feature-delivery">Free Delivery</span></span> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
         </div>
       </article>
     </section>
@@ -129,20 +137,20 @@
     </div>
     <div class="catalog-grid">
       <article class="product" data-spice="pepper">
-        <a class="product-visual" href="#pepper" aria-label="Black Pepper"><img src="assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
+        <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
       </article>
       <article class="product" data-spice="cardamom">
-        <a class="product-visual"  aria-label="Cardamom"><img class="spice" src="assets/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
+        <a class="product-visual" href="#preview-product" aria-label="Cardamom"><img class="spice" src="assets/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="cardamom">Add To Cart</button></div>
       </article>
       <article class="product" data-spice="cloves">
-        <a class="product-visual"  aria-label="Cloves"><img class="spice" src="assets/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
+        <a class="product-visual" href="#preview-product" aria-label="Cloves"><img class="spice" src="assets/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="cloves">Add To Cart</button></div>
       </article>
       <article class="product" data-spice="bay-leaves">
-        <a class="product-visual"  aria-label="Bay Leaves"><img class="spice" src="assets/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p> <button type="button" class="button yellow" disabled>Coming soon</button></div>
+        <a class="product-visual" href="#preview-product" aria-label="Bay Leaves"><img class="spice" src="assets/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="bay-leaves">Add To Cart</button></div>
       </article>
     </div>
   </section>
@@ -264,5 +272,103 @@
   </div>
   <div class="footer-bottom"><div class="shell"><span><img src="assets/fssai.svg" width="60" height="29" loading="lazy" alt="FSSAI">Lic. no. 11326010001234</span><small>&copy;2026 NG Pure. All Rights Reserved</small></div></div>
 </footer>
+
+<dialog id="preview-product" class="dialog" aria-labelledby="preview-name">
+  <form method="dialog" class="gallery-close"><button class="icon-button" aria-label="Close product" autofocus>&times;</button></form>
+  <img width="190" height="190" style="object-fit:contain;margin:0 auto 16px" alt="">
+  <h2 id="preview-name"></h2><p></p>
+  <button class="button yellow has-arrow" data-add="">Add To Cart</button>
+</dialog>
+<dialog id="preview-cart" class="dialog" aria-labelledby="cart-title">
+  <form method="dialog" class="gallery-close"><button class="icon-button" aria-label="Close cart" autofocus>&times;</button></form>
+  <h2 id="cart-title">Your Cart</h2>
+  <p class="cart-added" data-cart-added hidden>Added to cart</p>
+  <div data-lines></div>
+  <p data-status aria-live="polite"></p>
+  <p>Preview only. Prices are illustrative.</p>
+  <form method="dialog"><button class="button red">Continue Browsing</button></form>
+</dialog>
+<script>
+const cart = document.querySelector('#preview-cart');
+const itemCount = document.querySelector('[data-cart-count]');
+const detail = document.querySelector('#preview-product');
+const lines = cart.querySelector('[data-lines]');
+const addedNotice = cart.querySelector('[data-cart-added]');
+const products = new Map();
+const storageKey = 'ngPurePreviewCart';
+const quantities = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+const money = amount => '\u20B9' + amount.toLocaleString('en-IN');
+
+document.querySelectorAll('[data-spice]').forEach(card => {
+  const key = card.dataset.spice;
+  const name = card.querySelector('h3').textContent;
+  const price = Number(card.querySelector('.price').textContent.replace(/[^0-9.]/g, ''));
+  const row = document.createElement('div');
+  row.className = 'cart-controls';
+  const label = document.createElement('strong');
+  label.style.marginRight = 'auto';
+  const count = document.createElement('span');
+  function step(delta) {
+    const button = document.createElement('button');
+    button.textContent = delta > 0 ? '+' : '\u2212';
+    button.setAttribute('aria-label', (delta > 0 ? 'Add one ' : 'Remove one ') + name);
+    button.onclick = () => {
+      quantities[key] = Math.max(0, quantities[key] + delta);
+      addedNotice.hidden = true;
+      updateCart();
+      if (row.hidden) cart.querySelector('button').focus();
+    };
+    return button;
+  }
+  row.append(label, step(-1), count, step(1));
+  lines.append(row);
+  products.set(key, {name, price, row, count, label});
+  card.querySelector('.product-visual').onclick = event => {
+    event.preventDefault();
+    detail.querySelector('img').src = card.querySelector('img').src;
+    detail.querySelector('h2').textContent = name;
+    detail.querySelector('p').textContent = card.querySelector('p').textContent + ' \u00b7 ' + money(price);
+    detail.querySelector('[data-add]').dataset.add = key;
+    detail.showModal();
+  };
+});
+
+function updateCart() {
+  let total = 0, units = 0;
+  products.forEach(({name, price, row, count, label}, key) => {
+    const qty = quantities[key] || 0;
+    row.hidden = !qty;
+    label.textContent = name + ' \u00b7 ' + money(price * qty);
+    count.textContent = qty;
+    total += price * qty;
+    units += qty;
+  });
+  sessionStorage.setItem(storageKey, JSON.stringify(quantities));
+  itemCount.hidden = !units;
+  itemCount.textContent = units;
+  cart.querySelector('[data-status]').textContent = units ? 'Subtotal ' + money(total) : 'Your cart is empty.';
+}
+
+document.querySelectorAll('[data-add]').forEach(button => {
+  button.addEventListener('click', () => {
+    const key = button.dataset.add;
+    if (detail.open) detail.close();
+    quantities[key] = (quantities[key] || 0) + 1;
+    updateCart();
+    addedNotice.textContent = products.get(key).name + ' added to cart';
+    addedNotice.hidden = false;
+    itemCount.classList.add('is-updated');
+    cart.showModal();
+  });
+});
+document.querySelector('.cart-link').addEventListener('click', event => {
+  event.preventDefault();
+  addedNotice.hidden = true;
+  cart.showModal();
+});
+cart.addEventListener('close', () => itemCount.classList.remove('is-updated'));
+
+updateCart();
+</script>
 </body>
 </html>

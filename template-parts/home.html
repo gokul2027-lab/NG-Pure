@@ -13,11 +13,21 @@
     </nav>
     <a class="brand" href="{{home}}"><img src="{{assets}}/logo.svg" width="71" height="72" alt="NG Pure"></a>
     <div class="nav-actions">
-      <a class="button red has-arrow contact-button" href="{{contact}}">Contact</a>
-      <a class="cart-link" href="{{cart}}" aria-label="Cart">
-        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h3l2.5 12h11.8l2.2-8h-16M10 20h.01M18 20h.01" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <details class="nav-search">
+        <summary aria-label="Search products">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg>
+        </summary>
+        <div class="nav-search-panel" role="search">
+          <input type="search" aria-label="Search products" placeholder="Search products" autocomplete="off">
+          <div class="nav-results"></div>
+          <span role="status"></span>
+        </div>
+      </details>
+      <a class="cart-link" href="{{cart}}" aria-label="Shopping bag">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 6h15L21.5 22h-19zM8.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg>
         <span class="cart-count" data-cart-count hidden>0</span>
       </a>
+      <a class="button red has-arrow contact-button" href="{{contact}}">Contact</a>
     </div>
   </div>
 </header>
@@ -32,12 +42,12 @@
       <img class="hero-pouch" src="{{assets}}/hero-pouch.svg" width="494" height="591" alt="NG Pure Wayanadan black pepper pouch with whole peppercorns" fetchpriority="high">
     </div>
   </section>
-  <div class="quality-ticker">
+  <div class="quality-ticker" id="benefits">
     <div class="quality-window">
       <div class="quality-track">
         <ul class="quality-strip" aria-label="What makes NG Pure spices different">
           <li>Carefully Sourced</li><li>Quality Selected</li>
-          <li>Naturally Rich Aroma</li><li>Freshness-Sealed Packs</li>
+          <li>Naturally Rich Aroma</li><li>Freshness-Sealed</li>
         </ul>
       </div>
     </div>
@@ -68,13 +78,11 @@
               <div><h3>Food Safety &amp; Standards of India</h3>{{license}}</div>
             </div>
           </article>
-          <article class="safety-card">
-            <div class="safety-photo-frame">
-              <img class="safety-photo" src="{{assets}}/safety-video.svg" width="516" height="252" loading="lazy" alt="">
-            </div>
+          <article class="safety-card safety-video">
+            {{safety-video}}
             <div class="safety-detail">
               <h3>Why FSSAI Matters?</h3>
-              <p>A little knowledge about food safety goes a long way. Learn what FSSAI means and why it matters.</p>
+              <p>A little knowledge about food safety goes a long way. Watch us explain what FSSAI means and why it matters.</p>
             </div>
           </article>
           {{document}}
@@ -100,7 +108,7 @@
         <div class="feature-copy">
           <h3>Wayanadan Black Pepper</h3>
           <p>Sourced From The Lush Hills Of Wayanad, Our Black Pepper Is Carefully Selected For Its Bold Aroma, Natural Warmth, And Rich Flavour. Grown In Kerala's Renowned Pepper-Growing Region, It Brings Authentic Wayanadan Goodness To Every Dish.</p>
-          <div class="feature-buy">{{buy}} {{feature-price}}</div>
+          <div class="feature-buy">{{feature-price}} {{buy}}</div>
         </div>
       </article>
     </section>
@@ -114,19 +122,19 @@
     </div>
     <div class="catalog-grid">
       <article class="product" data-spice="pepper">
-        <a class="product-visual" {{pepper-link}} aria-label="Black Pepper"><img src="{{assets}}/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
+        <a class="product-visual" {{pepper-link}} aria-label="Black Pepper"><img src="{{assets}}/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch">{{pepper-hover}}</a>
         <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p>{{pepper-price}} {{pepper-buy}}</div>
       </article>
       <article class="product" data-spice="cardamom">
-        <a class="product-visual" {{cardamom-link}} aria-label="Cardamom"><img class="spice" src="{{assets}}/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <a class="product-visual" {{cardamom-link}} aria-label="Cardamom"><img class="spice" src="{{assets}}/cardamom.jpg" width="627" height="627" loading="lazy" alt="">{{cardamom-hover}}</a>
         <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p>{{cardamom-price}} {{cardamom-buy}}</div>
       </article>
       <article class="product" data-spice="cloves">
-        <a class="product-visual" {{cloves-link}} aria-label="Cloves"><img class="spice" src="{{assets}}/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <a class="product-visual" {{cloves-link}} aria-label="Cloves"><img class="spice" src="{{assets}}/cloves.jpg" width="627" height="627" loading="lazy" alt="">{{cloves-hover}}</a>
         <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p>{{cloves-price}} {{cloves-buy}}</div>
       </article>
       <article class="product" data-spice="bay-leaves">
-        <a class="product-visual" {{bay-leaves-link}} aria-label="Bay Leaves"><img class="spice" src="{{assets}}/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <a class="product-visual" {{bay-leaves-link}} aria-label="Bay Leaves"><img class="spice" src="{{assets}}/bay-leaves.jpg" width="627" height="627" loading="lazy" alt="">{{bay-leaves-hover}}</a>
         <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p>{{bay-leaves-price}} {{bay-leaves-buy}}</div>
       </article>
     </div>

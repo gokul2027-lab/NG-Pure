@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**16 December 2026 · Theme 1.3.3 · Homepage built locally · GitHub repository connected**
+**16 December 2026 · Theme 1.3.25 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -14,8 +14,8 @@ If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP i
 
 ## Resume here
 
-1. Check the current user request and any uncommitted edits before changing files. The latest change adds the rolling button labels from buttonreference1.mp4.
-2. Start future work from the private GitHub main branch. The original Windows checkout has separate local commit history. Fetch and compare both histories before pushing from that checkout. Never force-push.
+1. Check the current user request and any uncommitted edits before changing files. The theme now includes product hover images, heading animations and supporting text reveals.
+2. Compare the latest main branch with the local checkout before pushing. Keep index.html in sync with template-parts/home.html.
 3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
 
 ## Where to work
@@ -34,11 +34,11 @@ In a fresh clone the repository root is the theme directory. The two work/ paths
 
 ### Source map
 
-- front-page.php and functions.php render homepage.html, replace its double-brace slots, register Customizer options and connect WooCommerce. Keep demo slot values in the preview server aligned with template changes.
+- front-page.php and functions.php render template-parts/home.html, replace its double-brace slots, register Customizer options and connect WooCommerce. Keep demo slot values in the preview server aligned with template changes.
 - style.css contains the theme version, responsive layout and design colours. WordPress uses the version for asset caching. Bump it when changing shipped styles or scripts.
 - motion.css and motion.js handle section reveals, sliders, hover and keyboard feedback, and reduced motion.
 - assets/ contains the brand artwork, spice photography, icons and reel covers. Keep the exact logo, packet artwork, text and proportions.
-- header.php, footer.php, index.php and woocommerce.php provide the WordPress wrappers. The custom homepage footer markup is in homepage.html.
+- header.php, footer.php, index.php and woocommerce.php provide the WordPress wrappers. The custom homepage footer markup is in template-parts/home.html.
 
 ## Preview and verify
 
@@ -50,7 +50,7 @@ If stopped, run the following in PowerShell from the workspace containing work/ 
 powershell.exe -NoProfile -File .\work\serve-preview.ps1
 ~~~
 
-Restart the preview server after changing homepage.html or the server's sample data. Refresh for CSS, JS and asset changes. The preview uses ₹199 sample prices, a demo cart, a sample delivery note and repeated testimonials. It cannot validate PHP, payments or order processing.
+Restart the preview server after changing template-parts/home.html or the server's sample data. Refresh for CSS, JS and asset changes. The preview uses ₹199 sample prices, a demo cart, a sample delivery note and repeated testimonials. It cannot validate PHP, payments or order processing.
 
 For a fresh clone or staging site, install the theme under wp-content/themes/ng-pure/ or upload the theme ZIP via Appearance > Themes > Add New > Upload Theme. Activate WooCommerce and the theme. Configure the store pages and Appearance > Customize > NG Pure homepage.
 
@@ -90,11 +90,109 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 16 December 2026 — Updated GitHub Pages preview
+
+The root index.html now shows the 1.3.25 homepage with sample prices and a demo cart. WordPress loads template-parts/home.html for dynamic WooCommerce values.
+
 ### 16 December 2026 — GitHub Pages homepage preview
 
 Restored `homepage.html` for the WordPress theme, whose PHP renderer loads that template. Rebuilt root `index.html` as a standalone static preview with theme styles, motion, local artwork and anchor navigation. GitHub Pages can display this preview, but does not run PHP or WooCommerce; product actions are marked “Coming soon.” The live store remains intended for WordPress hosting.
 
 Checked that the preview has no unresolved template tokens, all 30 local references resolve, `motion.js` passes `node --check`, and `git diff --check` passes. `origin/main` is the configured source; verify Pages publication after syncing. No production store or checkout was changed.
+
+### 2026-12-16 · Theme 1.3.25 GitHub update
+
+This commit consolidates 1.3.21 through 1.3.25 on design/fssai-video-card from 426c4a3. Changes cover the delivery label, alternate product gallery photos, landscape hover backgrounds and heading and subtext animations in style.css, functions.php, homepage.html, motion.css and motion.js. Node syntax passed and the local preview served the current CSS and JavaScript. The main branch and live store are unchanged. WordPress and WooCommerce staging checks remain pending.
+
+### 2026-12-16 · Supporting text animation
+
+Updated motion.js, motion.css and the style.css version. Hero and main section subtexts fade up 10px over 580ms in sync with heading length. Story paragraphs follow 85ms apart. Reduced motion skips the effect. Checked script syntax and verified the hero and safety text in the browser on port 8769, including final opacity. Packaged locally. GitHub sync and WordPress staging remain pending.
+
+### 2026-12-16 · Homepage heading animation
+
+Updated motion.js and style.css version. Main h1 and h2 headings reveal once on entry with a staggered scale bounce inspired by Vibe Bevvy. A whole-heading wipe handles tight wraps. Original nodes are restored after motion. Reduced motion skips the effect. Verified hero and section headings in the local browser at 8769 and checked script syntax. Packaged locally. GitHub sync and WordPress staging remain pending.
+
+### 2026-12-16 · Black pepper card
+
+Updated style.css to keep the original pouch visible as the same landscape used by the other spices fades in over a peach base. Verified the white resting state and hover in the local browser on 8769. WooCommerce gallery photos still take precedence. Packaged locally, GitHub sync remains pending.
+
+### 2026-12-16 · Product card hover photos
+
+Changed style.css, motion.css, homepage.html and functions.php. The first WooCommerce gallery photo acts as the alternate image on hover and keyboard focus. Without a gallery image, pepper uses its existing styled shot and the other three products use the Kerala landscape. Verified white resting images, hover scenes and return transitions for all four cards at localhost port 8769. WooCommerce staging remains untested. Saved locally and packaged. GitHub sync was not retried following the earlier approval rejection.
+
+### 2026-12-16 · Delivery label size
+
+Updated style.css to set Free Delivery to 16px and retain the existing opacity of each text element. Browser checks on port 8769 confirmed all four slides use 80% opacity for delivery and description and 100% for heading and price. Prepared from 426c4a3 on design/fssai-video-card for connector sync and ZIP refresh.
+
+### 2026-12-16 · Featured card purchase order
+
+Updated homepage.html and style.css. The description leads into the price and delivery row, followed by the left-aligned purchase button. Verified the vertical order and aligned left edges on all four slides in the browser at port 8769. Prepared from 562fd54 for connector sync on design/fssai-video-card and ZIP refresh. WordPress staging remains pending.
+
+### 2026-12-16 · Repeat the featured pepper card
+
+Updated motion.js and style.css. All four carousel positions use the original rendered pepper image, copy, price, delivery and purchase control. The separate catalog remains unchanged. Compared all four slides and both wraparound directions in the browser on 8769. Prepared from 1176aea for connector sync on design/fssai-video-card and ZIP refresh. Live checkout remains untested.
+
+### 2026-12-16 · Featured product arrows
+
+Updated motion.js and style.css. Added cream and yellow edge controls cycling from black pepper through the three other homepage products. Each uses its catalog image, description, price and purchase control. Native buttons and overlapping copy panels keep arrow positions stable. Verified navigation in both directions, wraparound and narrow-screen alignment in the browser at port 8769. Prepared for connector sync from cdb3cfb on design/fssai-video-card and ZIP refresh. Live WooCommerce checkout remains untested.
+
+### 2026-12-16 · Restore Instagram hover
+
+Restored motion.css from 1.3.15 and bumped style.css for cache refresh. Reverted the Instagram badge and dark overlay from f5d4b12 while retaining lift and zoom. Prepared for connector sync on design/fssai-video-card and ZIP refresh. Check preview on 8769. WordPress staging remains pending.
+
+### 2026-12-16 · Instagram reel hover
+
+Updated motion.css and the style.css version. Hover and keyboard focus show a centered Instagram badge over a 16% black overlay. Kept the existing zoom, lift and reel links. Verified the hovered card in the browser on port 8769 and confirmed zero opacity on adjacent cards. Prepared from b309575 on design/fssai-video-card for connector sync and ZIP refresh. WordPress staging remains pending.
+
+### 2026-12-16 · Scrolling benefits below the banner
+
+Updated homepage.html, style.css and motion.css to match the four reference labels, gold leaf pairs, maroon text and cream strip. Illustrated the leaf as an inline SVG from the screenshot. Desktop check measured 86px height and a 24px separator, including the loop boundary. Checked narrow preview as well. Pause is available on hover or keyboard focus. Local preview on port 8769 depends on 8765. Prepared from 471084c on design/fssai-video-card for connector sync and ZIP refresh. WordPress staging remains pending.
+
+### 2026-12-16 · Homepage navigation
+
+Updated homepage.html, style.css and motion.js. Kept the centered logo and rolling menu labels, added search across the homepage catalog and placed the outline bag before Contact. Desktop preview on 8768 confirmed header alignment, four search results filtering to one and Escape dismissal. Tightened Contact padding after inspection. Mobile and WordPress staging still need visual review. Prepared for connector sync from 978e0f1 on design/fssai-video-card and ZIP refresh.
+
+### 2026-12-16 · Restore previous homepage banner
+
+Restored style.css and assets/hero-landscape.svg from 54de35c after the 640px revision in 206121d. The original responsive height, landscape crop, copy spacing and pouch placement return. Retained the other homepage features. Prepared for connector sync on design/fssai-video-card. Verify preview assets against 1.3.11 and refresh the ZIP.
+
+### 2026-12-16 · 640px homepage banner
+
+Updated style.css and the viewport and image mapping in assets/hero-landscape.svg. The 1440 × 640 desktop banner uses the full embedded landscape, centered copy and a proportionally smaller pouch. Mobile remains content-sized. The desktop minimum allows expansion for enlarged text. Prepared on design/fssai-video-card from 54de35c. Check the served artwork, CSS and ZIP on port 8767. WordPress staging and visual review remain pending.
+
+### 2026-12-16 · Shared wave opacity
+
+Updated style.css to use a single 15% wave pattern for Safety and Instagram, estimated from the supplied reference. No content changes. Prepared from ea79add on design/fssai-video-card for connector sync and ZIP refresh. Verify the shared CSS on port 8767. Exact Figma opacity and visual review remain pending.
+
+### 2026-12-16 · Homepage mouse follower
+
+Added a decorative red ring in motion.js and style.css that expands to gold over controls. Preserved the native pointer and disabled the effect for touch and reduced motion. Preview on port 8767 passed simulated mouse, hover, settling, pointer leave, touch and motion preference checks. Prepared for connector sync from 44a7b74 on design/fssai-video-card and ZIP refresh. Browser visual review and WordPress staging remain pending.
+
+### 2026-12-16 · Subtle banner parallax
+
+Updated style.css with a scroll-driven landscape layer. Desktop drift is 6% of banner height and mobile drift is 3%. The pouch, copy and calls to action retain their original placement. Reduced motion and unsupported browsers keep the static landscape. Prepared on design/fssai-video-card from f57707e for connector sync and ZIP refresh. Check served CSS and asset availability on 8767. Browser motion review and WordPress staging remain pending.
+
+### 2026-12-16 · Header links without underlines
+
+Removed the desktop navigation underline in motion.css and disabled menu text decoration in style.css. The style override also covers the older motion stylesheet on the local preview. Preserved keyboard outlines, active weight and letter animation. Prepared from 2df3330 on design/fssai-video-card for connector sync and ZIP refresh. Check the served CSS on port 8767. WordPress staging remains pending.
+
+### 2026-12-16 · Header menu animation
+
+Updated motion.js and style.css to share the button letter roll with desktop and mobile header links. Original link text keeps the layout stable during animation. Prepared on design/fssai-video-card from 8cefb21 for connector sync and ZIP refresh. Preview on port 8767 uses assets from 8765. Node syntax and simulated hover, focus, cleanup, reduced motion and touch checks passed across nine header links. Visual review and WordPress staging remain pending.
+
+### 2026-12-16 · Video popup
+
+Updated motion.js and style.css on design/fssai-video-card from 14ce42e. The FSSAI button opens a responsive native dialog. Closing it removes the player and restores focus. Local homepage preview runs on port 8767 with the original preview on 8765 as its asset source. Simulated button, backdrop, native close and reopen checks passed. Browser playback, WordPress staging and ZIP refresh remain pending.
+
+### 2026-12-16 · Temporary YouTube video
+
+Updated functions.php, motion.js and style.css on design/fssai-video-card. The FSSAI poster loads YouTube video Rx-J92ukrZ8 on click. Replace the temporary URL under Appearance → Customize → NG Pure homepage. Clear it to disable the button. Node simulated click checks passed for short, watch and Shorts links and direct MP4. Prepared for GitHub sync from c71585d. Live playback, WordPress preview and ZIP refresh remain pending.
+
+### 2026-12-16 · FSSAI video card
+
+Updated homepage.html, style.css, functions.php and motion.js. The poster stays disabled until an MP4 URL is entered under Customize → NG Pure homepage. The original poster and existing theme fonts are retained. Text metrics are estimated from the reference. JS syntax and a simulated player activation passed. Prepared against main 4324509 for connector sync. Localhost, packaging, WordPress rendering and actual media playback remain unverified in this workspace.
+
+
 
 ### 16 December 2026 — Rolling button labels · 1.3.3
 

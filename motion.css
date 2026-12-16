@@ -22,22 +22,6 @@
   position: relative;
 }
 
-.desktop-nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: -3px;
-  left: 0;
-  height: 1px;
-  background: var(--red);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--hover-time) var(--motion-ease);
-}
-
-.desktop-nav a[aria-current]::after,
-.desktop-nav a:focus-visible::after { transform: scaleX(1); }
-
 .button,
 .icon-button,
 .cart-link {
@@ -60,6 +44,8 @@
 .catalog-grid .product:has(:focus-visible) {
   --product-bg: var(--peach);
   --product-edge: var(--maroon);
+    --show-scene: 1;
+    --show-plain: 0;
   translate: 0 -3px;
 }
 
@@ -73,7 +59,7 @@
 .product-visual,
 .gallery-tile { overflow: hidden; }
 
-.product-visual img,
+.product-visual img { transition: scale 430ms var(--motion-ease), opacity 350ms ease; }
 .safety-photo,
 .gallery-tile img { transition: scale 430ms var(--motion-ease); }
 
@@ -104,7 +90,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .desktop-nav a:hover::after { transform: scaleX(1); }
   .cart-link:hover { background: var(--peach); }
   .icon-button:not(:disabled):hover {
     translate: 0 -2px;
@@ -116,6 +101,8 @@
   .catalog-grid .product:hover {
     --product-bg: var(--peach);
     --product-edge: var(--maroon);
+    --show-scene: 1;
+    --show-plain: 0;
     translate: 0 -3px;
   }
   .gallery-tile:hover {
@@ -274,7 +261,6 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 @media screen and (prefers-reduced-motion: no-preference) {
   .quality-ticker.is-looping {
     position: relative;
-    padding-inline-end: 45px;
   }
 
   .is-looping .quality-window { overflow: hidden; }
@@ -289,15 +275,27 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
     display: flex;
     flex: 0 0 auto;
     min-width: 100vw;
-    justify-content: space-around;
-    padding-inline: 18px;
-    gap: clamp(28px, 4vw, 68px);
+    padding-block: 0;
+    position: relative;
+    padding-inline: max(44px, 6.67vw);
+    gap: clamp(36px, 4.75vw, 72px);
     white-space: nowrap;
   }
+
+  .is-looping .quality-strip:not(.quality-repeat)::after {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .is-looping .quality-strip li { display: contents; }
+  .is-looping .quality-strip li+li::before { display: block; }
 
   .is-looping .quality-toggle:not([hidden]) {
     position: absolute;
     inset: 50% 9px auto auto;
+    opacity: 0;
+    transition: opacity .16s ease;
     display: grid;
     width: 30px;
     height: 30px;
@@ -311,6 +309,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
     cursor: pointer;
   }
 
+  .is-looping .quality-toggle:not([hidden]):is(:hover,:focus-visible), .is-looping.is-paused .quality-toggle:not([hidden]) { opacity: 1; }
   .quality-toggle:hover { background: var(--peach); }
   .quality-ticker.is-paused .quality-track { animation-play-state: paused; }
   .quality-play-icon, .is-paused .quality-pause-icon { display: none; }
@@ -326,7 +325,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .desktop-nav a::after, .button,
+  .site-header, .button,
   .icon-button, .cart-link, .catalog-grid .product, .product-visual, .safety-card, .values-grid article,
   .gallery-tile, .product-visual img, .safety-photo, .gallery-tile img, .gallery-expand {
     transition: none;
@@ -336,4 +335,17 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 
   .mobile-nav[open] nav, .gallery-dialog[open], #preview-cart[open],
   #preview-information[open], .cart-count.is-updated { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .product-visual::before, .product-visual img.product-hover-photo { transition: none; } }
+
+/* Only the starting frame is specified so each paragraph keeps its authored opacity. */
+@keyframes ng-copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ng-copy-in {
+    animation: ng-copy-in 580ms cubic-bezier(.22,.75,.25,1) var(--copy-delay, 360ms) backwards;
+  }
+  .hero-copy > .button[data-motion] { --ng-delay: 620ms !important; }
 }
