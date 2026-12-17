@@ -41,7 +41,7 @@
       toggle.focus();
     }
   });
-  panel.addEventListener('reset', () => queueMicrotask(filter));
+  panel.addEventListener('reset', () => queueMicrotask(() => { filter(); sort(); }));
   pack.addEventListener('change', filter);
   query.addEventListener('input', filter);
   order.addEventListener('change', sort);

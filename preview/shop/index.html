@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../style.css?v=1.3.35">
 <link rel="stylesheet" href="../../motion.css?v=1.3.35">
 <script src="../../motion.js?v=1.3.35" defer></script>
-<link rel="stylesheet" href="shop.css?v=2">
+<link rel="stylesheet" href="shop.css?v=3">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -52,40 +52,41 @@
   <section class="hero shop-heading" aria-labelledby="shop-title">
     <div class="shell">
       <nav aria-label="Breadcrumb"><a href="../../index.html">Home</a> / <span aria-current="page">Shop</span></nav>
-      <h1 id="shop-title">Shop Our <em>Products</em></h1>
+      <h1 id="shop-title">Shop Our Products</h1>
       <p>Discover carefully sourced, meticulously cleaned spices that bring authentic flavour and natural goodness to your everyday cooking.</p>
     </div>
   </section>
   <section class="shell catalog" id="shop" aria-label="Spices">
     <div class="shop-tools">
       <button class="shop-filter" aria-expanded="false" aria-controls="filters" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 7h20M6 12h12M9.5 17h5"/></svg>
         Filter
       </button>
       <span role="status" id="shop-count">3 Products</span>
-      <select id="shop-order" aria-label="Sort products">
-        <option value="featured">Recommended</option>
-        <option value="asc">Name A–Z</option>
-        <option value="desc">Name Z–A</option>
-      </select>
+      <span class="shop-note">More Goodness Coming Soon.</span>
     </div>
     <form id="filters" hidden>
       <label>Search <input id="shop-query" type="search" placeholder="Find a spice"></label>
       <label><input id="pack" type="checkbox"> 100 g packs</label>
+      <label>Sort by <select id="shop-order" aria-label="Sort products">
+        <option value="featured">Recommended</option>
+        <option value="asc">Name A–Z</option>
+        <option value="desc">Name Z–A</option>
+      </select></label>
       <button type="reset">Clear filters</button>
     </form>
     <div class="catalog-grid">
       <article class="product" data-spice="pepper">
         <a class="product-visual" href="#preview-product" aria-label="Black Pepper (100g)"><img src="../../assets/pepper-pouch.svg" width="394" height="591" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper (100g)</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add to Cart</button></div>
+        <div class="product-copy"><h3>Black Pepper (100g)</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
       </article>
       <article class="product" data-spice="pepper">
         <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="../../assets/pepper-pouch.svg" width="394" height="591" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add to Cart</button></div>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
       </article>
       <article class="product" data-spice="pepper">
         <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="../../assets/pepper-pouch.svg" width="394" height="591" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add to Cart</button></div>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
       </article>
     </div>
     <button type="button" class="button red" id="shop-reset" hidden>Show all spices</button>
@@ -151,7 +152,7 @@
     </div>
   </section>
 </main>
-<script src="shop.js?v=2" defer></script>
+<script src="shop.js?v=3" defer></script>
 <footer class="site-footer" id="contact">
   <div class="footer-banner" aria-hidden="true"><div class="footer-track"><span>Native Goodness, Pure By Origin</span><span>Native Goodness, Pure By Origin</span></div></div>
   <div class="shell footer-content">
