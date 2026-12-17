@@ -689,3 +689,19 @@ ngVideoTrigger?.addEventListener('click', function () {
   controls.hidden = false;
   show(0);
 })();
+
+/* About page story navigation. */
+document.querySelectorAll('.origin').forEach(root => {
+  const slides = root.querySelectorAll('.origin-slide');
+  const ticks = root.querySelectorAll('.origin-track span');
+  let active = 0;
+  root.querySelectorAll('.origin-controls button').forEach((button, i) => {
+    button.addEventListener('click', () => {
+      slides[active].hidden = true;
+      ticks[active].classList.remove('current');
+      active = (active + (i ? 1 : -1) + slides.length) % slides.length;
+      slides[active].hidden = false;
+      ticks[active].classList.add('current');
+    });
+  });
+});

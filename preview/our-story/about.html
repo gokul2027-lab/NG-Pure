@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;family=Prociono&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css?v=1.4.0">
 <link rel="stylesheet" href="../../motion.css?v=1.4.0">
-<script src="motion.js?v=1.4.0" defer></script>
-<link rel="stylesheet" href="about.css?v=1.4.2">
+<script src="motion.js?v=1.4.3" defer></script>
+<link rel="stylesheet" href="about.css?v=1.4.3">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -71,11 +71,36 @@
   <section class="shell about-story" id="beginning" aria-labelledby="beginnings-title">
     <div class="section-intro">
       <span class="eyebrow">Our Story · Our Beginning</span>
-      <h2 id="beginnings-title">Two designers. One idea. A <em>promise of pure goodness.</em></h2>
+      <h2 id="beginnings-title">Two Designers. One Idea. A<br> Promise Of <em>Pure Goodness.</em></h2>
     </div>
-    <div class="about-columns">
-      <h3>Two designers.<br> One shared vision.<br> A passion for <br class="design-break"><em>purity.</em></h3>
-      <p>What began as a shared idea between two colleagues grew into a vision to build something of our own. With a deep appreciation for Kerala’s spice heritage and a belief in keeping things pure, we set out to create a brand that brings the goodness of spices in their truest form. NG Pure is our way of turning that intention into something real — rooted in our land, guided by care, and made with a purpose.</p>
+    <div class="origin" role="group" aria-roledescription="carousel" aria-label="Our story">
+      <div class="origin-track" aria-hidden="true"><span class="current"></span><span></span><span></span><span></span></div>
+      <div class="origin-body">
+        <div class="origin-copy" aria-live="polite" aria-atomic="true">
+          <div class="origin-slide" role="group" aria-label="1 of 4">
+            <h3>Two Designers.<br> One Shared Vision.<br> A Passion For<br> <em>Purity.</em></h3>
+            <p>What Began As A Shared Idea Between Two Colleagues Grew Into A Vision To Build Something Of Our Own. With A Deep Appreciation For Kerala’s Spice Heritage And A Belief In Keeping Things Pure, We Set Out To Create A Brand That Brings The Goodness Of Spices In Their Truest Form. NG Pure Is Our Way Of Turning That Intention Into Something Real — Rooted In Our Land, Guided By Care, And Made With A Purpose.</p>
+          </div>
+          <div class="origin-slide" role="group" aria-label="2 of 4" hidden>
+            <h3>Every Spice<br> Deserves A Little<br> <em>More Care.</em></h3>
+            <p>From the farms where they begin to the moment they are carefully packed, every spice passes through our hands with care. We follow a thoughtful four-step process to remove impurities, preserve their natural goodness, and bring them to you in their purest form.</p>
+          </div>
+          <div class="origin-slide" role="group" aria-label="3 of 4" hidden>
+            <h3>Our Mission.<br> The Warmth<br> Of <em>Home.</em></h3>
+            <p>To preserve the authentic flavours and natural goodness of traditional spices, bringing the warmth of home-cooked food to every kitchen.</p>
+          </div>
+          <div class="origin-slide" role="group" aria-label="4 of 4" hidden>
+            <h3>Our Vision.<br> Pure Flavours<br> <em>Worldwide.</em></h3>
+            <p>To become a leading international spice brand, known for delivering spices in their purest form—true to their origin and nature.</p>
+          </div>
+        </div>
+        <img class="origin-landscape" src="../../assets/about-harvest.jpg" width="1448" height="1086" alt="A farmer harvesting pepper from a vine in Kerala">
+        <img class="origin-portrait" src="../../assets/about-harvest.jpg" width="1448" height="1086" alt="">
+        <div class="origin-controls">
+          <button type="button" class="feature-arrow" aria-label="Previous story"></button>
+          <button type="button" class="feature-arrow" aria-label="Next story"></button>
+        </div>
+      </div>
     </div>
   </section>
   <section class="about-founders" aria-label="Founders">
