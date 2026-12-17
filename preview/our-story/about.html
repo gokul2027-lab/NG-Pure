@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../style.css?v=1.4.0">
 <link rel="stylesheet" href="../../motion.css?v=1.4.0">
 <script src="motion.js?v=1.4.0" defer></script>
-<link rel="stylesheet" href="about.css?v=1.4.1">
+<link rel="stylesheet" href="about.css?v=1.4.2">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -50,6 +50,9 @@
 </header>
 <main id="main" class="about-page">
   <section class="about-hero peach" aria-labelledby="about-title">
+    <div class="about-art" aria-hidden="true">
+      <img src="../../assets/Background-(3).webp" width="2048" height="822" fetchpriority="high" alt="" onload="this.closest('section').classList.add('has-art')">
+    </div>
     <div class="shell about-intro">
       <div>
         <nav aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Our Story</span></nav>
@@ -60,7 +63,7 @@
         </div>
       </div>
       <div class="about-still" aria-hidden="true">
-        <img class="about-spices" src="assets/about-spices.png" width="1536" height="1024" alt="" fetchpriority="high">
+        <img class="about-spices" src="assets/about-spices.png" width="1536" height="1024" alt="" fetchpriority="low">
         <img class="about-mark" src="../../assets/logo.svg" width="92" height="94" alt="">
       </div>
     </div>
