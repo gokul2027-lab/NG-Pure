@@ -58,4 +58,5 @@
   });
   filter();
   sort();
+  if (new URLSearchParams(location.search).has('search')) toggle.click();
 })();

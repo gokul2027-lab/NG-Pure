@@ -90,6 +90,12 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 18 December 2026 — [Black Pepper product detail preview](https://gokul2027-lab.github.io/NG-Pure/preview/shop/black-pepper.html)
+
+The design/product-details branch and main Pages preview share the preview/shop directory. The pepper card in index.html links to black-pepper.html. pepper.css and pepper.js provide the responsive gallery, quantity and total. bag.js shares the static cart across both pages. shop.js opens search from the detail page. The homepage navigation, values, review carousel, Instagram and footer are reused. The four views crop one official artwork and the repeated sample review is for layout testing.
+
+Checked local HTTP responses, HTML structure, anchors, gallery selection and quantity calculations. This is a demo. Replace samples and test live pricing, stock, taxes and checkout on WooCommerce staging before launch.
+
 ### 18 December 2026 — Four-product shop grid
 
 preview/shop/index.html uses the homepage’s four products in the same order. preview/shop/shop.css now inherits the homepage grid at all widths. preview/shop/shop.js checks both the title and description for the 100 g filter. Verified matching markup, four initial products, pack filtering, search and alphabetical sorting. This commit updates the GitHub Pages preview. WooCommerce staging remains separate from the demo cart.
