@@ -2,7 +2,7 @@
 
 Open `about.html` beside `index.html` on a static server. Both pages use the same theme assets. In WordPress publish an Our Story page with the slug `our-story` or `about-us`. The theme selects the matching page template automatically. The homepage links retain their original section targets until a page is published.
 
-WordPress shares the header, footer, value cards and Instagram partials between Home and About. The static previews mirror those partials. Copy and section order follow About page.pdf. The founder section is typographic and the hero and process scenes use temporary theme artwork pending original exports. Verify at desktop and phone widths and test WordPress on staging before release.
+WordPress shares the header, footer, value cards and Instagram partials between Home and About. The static previews mirror those partials. Copy and section order follow About page.pdf. The hero still life and four process photographs are AI-generated illustrations pending original exports. The brand mark comes from assets/logo.svg. The founder section shows names until an About page featured image is set in WordPress. The static preview uses names only. Verify at desktop and phone widths and test WordPress on staging before release.
 
 # NG Pure | WordPress theme and project handoff
 

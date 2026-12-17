@@ -162,6 +162,9 @@ function ng_pure_render_homepage( $is_story = false ) {
     $instagram = get_theme_mod( 'ng_pure_instagram', NG_PURE_INSTAGRAM );
     $slots = $cards + array(
         'testimonials'  => $is_story ? '' : ng_pure_testimonials(),
+        'founders-photo' => $is_story && has_post_thumbnail()
+            ? get_the_post_thumbnail( get_queried_object_id(), 'full', array( 'class' => 'founders-photo', 'loading' => 'lazy' ) )
+            : '',
         'home-active'   => $is_story ? '' : ' aria-current="page"',
         'story-active'  => $is_story ? ' aria-current="page"' : '',
         'assets'        => esc_url( get_theme_file_uri( '/assets' ) ),
