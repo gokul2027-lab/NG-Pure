@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 18 December 2026 — Four-product shop grid
+
+shop.html uses the homepage’s four products in the same order. shop.css now inherits the homepage grid at all widths. shop.js checks both the title and description for the 100 g filter. Verified matching markup, four initial products, pack filtering, search and alphabetical sorting. This commit updates the design/product-listing draft. WooCommerce staging remains separate from the demo cart.
+
 ### 18 December 2026 — Shop cards
 
 shop.html and shop.css now use the homepage pepper card markup and shared responsive styles, including the hover landscape. The shop retains three desktop columns and its own labels, prices and filters. Compared all three card structures with the homepage. This commit updates the product listing branch. Browser review and WooCommerce staging checks remain open.

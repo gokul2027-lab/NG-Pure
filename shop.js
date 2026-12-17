@@ -14,7 +14,7 @@
     let total = 0;
     for (const card of cards) {
       const text = name(card) + ' ' + card.querySelector('p').textContent;
-      card.hidden = !text.toLowerCase().includes(term) || (pack.checked && !name(card).includes('100g'));
+      card.hidden = !text.toLowerCase().includes(term) || (pack.checked && !/\b100\s*g\b/i.test(text));
       if (!card.hidden) total++;
     }
     count.textContent = total ? total + (total === 1 ? ' Product' : ' Products') : 'No matching spices';
