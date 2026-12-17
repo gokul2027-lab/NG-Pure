@@ -479,7 +479,7 @@
   }
 
   stage('.hero-copy > .button', 'rise');
-  stage('.about-still, .about-steps > li', 'art', 65);
+  stage('.about-still', 'art', 65);
   stage('.hero-pouch', 'art');
   stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 85);
@@ -705,3 +705,25 @@ document.querySelectorAll('.origin').forEach(root => {
     });
   });
 });
+
+/* Pin each step below the navigation only when the whole card fits. */
+(() => {
+  const list = document.querySelector('.about-steps');
+  if (!list || !('ResizeObserver' in window)) return;
+  const header = document.querySelector('.site-header');
+  const cards = Array.from(list.children);
+  const measure = () => {
+    const style = header && getComputedStyle(header);
+    const inset = style?.position === 'sticky'
+      ? header.offsetHeight + (parseFloat(style.top) || 0) : 0;
+    const height = Math.max(...cards.map(card => card.offsetHeight));
+    const top = inset + 16;
+    list.style.setProperty('--step-top', top + 'px');
+    list.classList.toggle('can-stack', top + height + 16 <= window.innerHeight);
+  };
+  const observer = new ResizeObserver(measure);
+  if (header) observer.observe(header);
+  cards.forEach(card => observer.observe(card));
+  window.addEventListener('resize', measure);
+  measure();
+})();
