@@ -620,28 +620,33 @@ ngVideoTrigger?.addEventListener('click', function () {
   sync();
 })();
 
-// Homepage carousel. The leaf and slide share one eight-second clock.
-(() => {
-  const root = document.querySelector('.hero-carousel');
-  if (!root) return;
-  const slides = [...root.querySelectorAll('.hero')];
-  const controls = root.querySelector('.hero-controls');
+// Banner and story indicators use the same eight-second animation clock.
+document.querySelectorAll('.hero-carousel, .origin').forEach(root => {
+  const story = root.matches('.origin');
+  const slides = [...root.querySelectorAll(story ? '.origin-slide' : '.hero')];
+  const controls = story ? root : root.querySelector('.hero-controls');
   const tracks = [...controls.querySelectorAll('[data-track]')];
+  if (!slides.length || slides.length !== tracks.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reduced.matches, visible = true, current = 0, clock, start;
   function schedule() {
+    if (story) root.querySelector('.origin-copy').setAttribute('aria-live', running ? 'off' : 'polite');
+    if (!clock) return;
     if (running && visible && !document.hidden) clock.play();
     else clock.pause();
   }
   function show(index) {
     clock?.cancel();
+    clock = null;
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
+      if (story) slide.hidden = i !== current;
       slide.inert = i !== current;
       slide.classList.toggle('is-current', i === current);
       if (i === current) tracks[i].setAttribute('aria-current', 'true');
       else tracks[i].removeAttribute('aria-current');
     });
+    if (story && (reduced.matches || !tracks[current].animate)) { schedule(); return; }
     clock = tracks[current].querySelector('i').animate([
       {transform:'translateX(12%)'}, {transform:'translateX(100%)'}
     ], {duration:8000, fill:'both'});
@@ -649,8 +654,8 @@ ngVideoTrigger?.addEventListener('click', function () {
     schedule();
   }
   tracks.forEach((track, i) => { track.onclick = () => show(i); });
-  controls.querySelector('.feature-prev').onclick = () => show(current - 1);
-  controls.querySelector('.feature-next').onclick = () => show(current + 1);
+  controls.querySelector(story ? '.origin-controls button:first-child' : '.feature-prev').onclick = () => show(current - 1);
+  controls.querySelector(story ? '.origin-controls button:last-child' : '.feature-next').onclick = () => show(current + 1);
   root.addEventListener('focusin', event => {
     if (event.target.closest('.hero') || event.target.matches(':focus-visible')) {
       running = false;
@@ -685,26 +690,15 @@ ngVideoTrigger?.addEventListener('click', function () {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(root);
   }
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', () => { running = false; schedule(); });
+  reduced.addEventListener('change', () => {
+    running = story && !reduced.matches && !root.matches(':focus-within');
+    if (story) show(current);
+    else schedule();
+  });
   controls.hidden = false;
   show(0);
-})();
-
-/* About page story navigation. */
-document.querySelectorAll('.origin').forEach(root => {
-  const slides = root.querySelectorAll('.origin-slide');
-  const ticks = root.querySelectorAll('.origin-track span');
-  let active = 0;
-  root.querySelectorAll('.origin-controls button').forEach((button, i) => {
-    button.addEventListener('click', () => {
-      slides[active].hidden = true;
-      ticks[active].classList.remove('current');
-      active = (active + (i ? 1 : -1) + slides.length) % slides.length;
-      slides[active].hidden = false;
-      ticks[active].classList.add('current');
-    });
-  });
 });
+
 
 /* Pin each step below the navigation only when the whole card fits. */
 (() => {
