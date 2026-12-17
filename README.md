@@ -90,6 +90,12 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Recipes preview
+
+Staged on design/recipes from main d4aecd5. Added preview/recipes/ (index.html, recipes.css, recipes.js and fan, chicken and rasam WebP assets from Recipes.png). Linked desktop and mobile Recipes menus in index.html, preview/our-story/about.html, preview/shop/index.html and preview/shop/black-pepper.html. Static preview only, no WordPress changes. Uses the shared motion, navigation, footer and shop bag. Rasam copy corrected. All four recipe methods are drafts. The repeated rasam image follows the mockup.
+
+Local HTTP 200, asset paths, four dialog IDs, JavaScript syntax and simulated open/close tests passed. Browser layout checks pending because Chromium was unavailable. Review draft recipes and replace low-resolution imagery before production. Branch only, no main merge.
+
 ### 18 December 2026 — [Black Pepper product detail preview](https://gokul2027-lab.github.io/NG-Pure/preview/shop/black-pepper.html)
 
 The design/product-details branch and main Pages preview share the preview/shop directory. The pepper card in index.html links to black-pepper.html. pepper.css and pepper.js provide the responsive gallery, quantity and total. bag.js shares the static cart across both pages. shop.js opens search from the detail page. The homepage navigation, values, review carousel, Instagram and footer are reused. The four views crop one official artwork and the repeated sample review is for layout testing.
