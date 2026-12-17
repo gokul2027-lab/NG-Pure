@@ -18,63 +18,25 @@
 .about-story{scroll-margin-top:16px}
 .about-story,.about-process,.about-purpose{padding-block:var(--section-gap)}
 .about-page :is(.about-story,.about-purpose) .section-intro{max-width:720px;margin-bottom:48px}
-.process-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-
-
-.process-intro>div{grid-column:1/8}
-.process-intro p{grid-column:8/-1;max-width:44ch;justify-self:end}
-
-
-.process-intro p,.about-steps p{margin:0;line-height:1.6;font-size:clamp(17px,1.35vw,20px)}
 .about-founders{color:var(--paper);background:var(--maroon) url("assets/pepper-decoration.svg") center/cover no-repeat}
 .about-founders .shell{min-height:clamp(240px,29vw,440px);display:grid;place-items:center;text-align:center}
 .about-founders h2{font-size:clamp(48px,6vw,84px);text-transform:uppercase;letter-spacing:.05em;margin:0}
-.process-intro{align-items:center;margin-bottom:48px}
-.process-intro h2{margin:0}
-.about-steps{display:grid;gap:20px;padding:0;margin:0;list-style:none}
-.about-steps li{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,38%) minmax(0,30%);justify-content:space-between;align-items:center;min-height:clamp(310px,37vw,445px);padding:72px clamp(28px,3.5vw,50px) 42px;border-radius:20px;overflow:hidden;color:white;background:#23170e}
-/* Four equal 1024 x 384 scenes. Crop 1% at each seam to avoid bleed. */
-.about-steps li::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,#160e05de,transparent 47%,#160e05e6 76%),
-  linear-gradient(#160e0590,transparent 33%),
-  url("assets/about-process.png") center var(--scene-y)/auto 408% no-repeat}
-.about-steps li:nth-child(1){--scene-y:.325%}
-.about-steps li:nth-child(2){--scene-y:33.442%}
-.about-steps li:nth-child(3){--scene-y:66.558%}
-.about-steps li:nth-child(4){--scene-y:99.675%}
-.about-steps span{position:absolute;top:28px;left:0;width:100%;text-align:center;font:600 17px var(--heading);letter-spacing:.08em;text-transform:uppercase}
-.about-steps h3{font-size:clamp(34px,3.8vw,54px);line-height:1.08;margin:0;text-shadow:0 1px 18px #26190066}
-.about-steps h3 em{font-weight:400}
-.design-break{display:none}
 @media(min-width:1001px){
-  .design-break{display:inline}
 
-  .process-intro p{font-size:clamp(17px,1.45vw,21px)}
-  .about-steps li{grid-template-columns:minmax(0,42%) minmax(0,30%)}
-  .process-intro h2 em,.about-steps li:not(:nth-child(3)) h3 em{display:block}
-  .about-steps p{max-width:32ch;justify-self:end}
   .about-intro h1{line-height:.95}
   .about-actions .button{min-height:55px;font:400 17px/24px Prociono,Georgia,serif}
 }
 @media(max-width:900px){
-  .about-steps li{grid-template-columns:42% 43%}
-  .about-steps li::before{background:linear-gradient(90deg,#160e05c9,#160e0577,#160e05df),url("assets/about-process.png") center var(--scene-y)/auto 408% no-repeat}
   .about-actions .button{padding-inline:15px;font-size:16px}
 }
 @media(max-width:720px){
-  .about-intro,.process-intro,.about-steps li{grid-template-columns:1fr}
+  .about-intro{grid-template-columns:1fr}
   .about-intro{padding-top:24px;text-align:center}
   .about-intro h1{font-size:clamp(36px,11.4vw,56px)}
   .about-intro nav{margin-bottom:24px}
   .about-actions{justify-content:center;margin-top:24px;gap:10px}
   .about-still{width:min(96%,400px);margin-inline:auto}
-  .process-intro{gap:18px}
-  .process-intro>div,.process-intro p{grid-column:1;justify-self:start}
-  .process-intro p{max-width:none}
-  .about-page :is(.about-story,.about-purpose) .section-intro,.process-intro{margin-bottom:30px}
-  .about-steps li{align-content:end;gap:14px;padding:156px 22px 28px}
-  .about-steps li::before{background:linear-gradient(#10070088,transparent 20%,#100700d9 48%,#100700ed),url("assets/about-process.png") center var(--scene-y)/auto 408% no-repeat}
-  .about-steps span{top:20px}
+  .about-page :is(.about-story,.about-purpose) .section-intro{margin-bottom:30px}
 }
 
 /* Original artwork includes its own NG Pure mark. */
@@ -146,6 +108,43 @@
   .about-story h2{text-wrap:balance}
 }
 
+/* Four Steps to Purity uses the homepage section heading and feature type scale. */
+.process-intro{display:grid;grid-template-columns:1fr 34%;align-items:end;gap:20px;margin-bottom:clamp(36px,4.45vw,64px)}
+.process-intro h2{margin:0}
+.process-intro p{margin:0;font:400 16.3818px/1.6667 var(--body);opacity:.8;text-transform:capitalize}
+.about-steps{display:grid;gap:clamp(24px,2.78vw,40px);padding:0;margin:0;list-style:none}
+.about-steps li{
+  position:relative;isolation:isolate;display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) 12% minmax(0,1fr);
+  min-height:clamp(360px,37.7vw,445px);padding:70px 4.75% 60px;
+  border-radius:20px;overflow:hidden;color:white;background:#18200c
+}
+/* The source image contains four vertical panels. Reuse the canopy on I, III and IV. */
+.about-steps li::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,#0009,#0006 50%,#0009),
+  url("assets/about-process.png") center var(--scene-y,.325%)/auto 408% no-repeat}
+.about-steps li:nth-child(2){--scene-y:33.442%}
+.about-steps .step-number{position:absolute;top:10%;left:50%;transform:translateX(-50%);font:400 14px/1.35 var(--body);text-transform:uppercase;border-bottom:1px solid #ffffff80;padding:0 4px 2px}
+.about-steps h3{font-size:clamp(32px,4vw,50px);line-height:1.09;margin:0;text-shadow:0 2px 15px #0005}
+.about-steps svg{width:min(100%,96px);height:auto;justify-self:center}
+.about-steps p{width:clamp(245px,21vw,250px);max-width:100%;justify-self:end;font:400 16px/1.7 var(--body);color:#fffc;text-transform:capitalize;margin:0}
+@media(min-width:721px) and (max-width:1000px){
+  .process-intro{grid-template-columns:1fr 42%;align-items:center}
+  .about-steps p{line-height:1.5}
+}
+@media(max-width:720px){
+  .process-intro{grid-template-columns:1fr;gap:18px;margin-bottom:30px}
+  .process-intro h2 br,.about-steps h3 br{display:none}
+  .about-steps li{grid-template-columns:1fr;align-content:center;gap:18px;padding:52px 24px 32px;text-align:center}
+  .about-steps .step-number{top:20px}
+  .about-steps svg{grid-row:1;width:72px}
+  .about-steps h3{font-size:clamp(26px,7.5vw,34px);text-wrap:balance}
+  .about-steps p{justify-self:center;width:min(100%,42ch);line-height:1.55;text-wrap:pretty}
+}
+@media(min-width:560px) and (max-width:720px){
+  .about-steps h3{font-size:27px}
+  .about-steps p{font-size:15px}
+}
 /* Equal rows let the next card cover the previous one completely.
    The list's bottom edge releases all four cards together. */
 @media screen and (prefers-reduced-motion:no-preference){
