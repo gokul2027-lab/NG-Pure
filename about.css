@@ -63,7 +63,7 @@
 .about-story h2{font-size:4.07cqw;line-height:1.28;margin:0;text-shadow:0 12px 27px #48200625}
 .origin{touch-action:pan-y pinch-zoom}
 .origin-track{display:flex;justify-content:center;margin:-22px 0 calc(5.15cqw - 22px)}
-.origin-track [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;height:44px;cursor:pointer;border-radius:5px;filter:drop-shadow(0 1px 3px #170a02)}
+.origin-track [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;height:44px;cursor:pointer;border-radius:5px}
 .origin-track [data-track]{width:clamp(62px,6vw,84px)}
 .origin-track span{position:relative;width:calc(100% - 12px);height:2px;background:#fff7e789;border-radius:2px}
 .origin-track [data-track]:hover span{background:#fff7e7}
