@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 18 December 2026 — Shop cards
+
+shop.html and shop.css now use the homepage pepper card markup and shared responsive styles, including the hover landscape. The shop retains three desktop columns and its own labels, prices and filters. Compared all three card structures with the homepage. This commit updates the product listing branch. Browser review and WooCommerce staging checks remain open.
+
 ### 16 December 2026 — Footer social icons 1.3.35
 
 Show the three original 50px icons with 12px gaps even when a profile URL is empty. Instagram is linked. Facebook and YouTube remain unlinked until configured in WordPress or added to the preview.
