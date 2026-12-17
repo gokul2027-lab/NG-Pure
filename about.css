@@ -81,3 +81,26 @@
   .about-steps span{top:20px}
   .about-purpose article{padding:28px 22px}
 }
+
+/* Original artwork includes its own NG Pure mark. */
+.about-hero{position:relative;isolation:isolate}
+.about-art{position:absolute;inset:0;overflow:hidden;visibility:hidden;z-index:-1}
+.about-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:80% center}
+.about-hero.has-art{background:#fceada}
+.has-art .about-art{visibility:visible}
+.has-art .about-still{display:none}
+.has-art .about-intro{min-height:40.13672vw;grid-template-columns:50% 1fr;padding-block:clamp(24px,3vw,48px)}
+.has-art .about-intro h1{font-size:clamp(38px,5.28vw,76px)}
+.has-art .about-intro nav{margin-bottom:clamp(20px,2.64vw,38px)}
+.has-art .about-actions{margin-top:clamp(18px,2.36vw,34px)}
+@media(min-width:721px) and (max-width:1000px){
+  .has-art .about-actions{gap:8px}
+  .has-art .about-actions .button{padding-inline:12px;font-size:15px;min-height:44px}
+}
+@media(max-width:720px){
+  .about-hero.has-art{display:flex;flex-direction:column}
+  .has-art .about-intro{grid-template-columns:1fr;min-height:0;padding:28px 0 0}
+  .has-art .about-intro h1{font-size:clamp(36px,11.4vw,56px)}
+  .has-art .about-art{position:relative;order:2;aspect-ratio:1.4;z-index:0;mask-image:linear-gradient(transparent,#000 23%)}
+  .about-art img{position:absolute;inset:0;object-position:right center}
+}
