@@ -69,9 +69,9 @@
 })();
 
 (() => {
-  if (!document.querySelector('.hero')) return;
+  if (!document.querySelector('.hero, .about-hero')) return;
   const header = document.querySelector('.site-header');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero, .about-hero');
 
   if (header && 'IntersectionObserver' in window) {
     const headerObserver = new IntersectionObserver(([entry]) => {
@@ -157,9 +157,22 @@
     const results = search.querySelector('.nav-results');
     const status = search.querySelector('[role="status"]');
     const products = Array.from(document.querySelectorAll('.catalog-grid .product'));
+    // The Our Story page links back to the same catalogue cards.
+    const home = document.querySelector('.about-page') && document.querySelector('.brand')?.href;
+    const spices = {pepper: 'Black Pepper', cardamom: 'Cardamom', cloves: 'Cloves', 'bay-leaves': 'Bay Leaves'};
     function renderMatches() {
       const query = input.value.trim().toLowerCase();
       results.replaceChildren();
+      if (home) {
+        for (const [slug, label] of Object.entries(spices)) {
+          if (!label.toLowerCase().includes(query)) continue;
+          const result = document.createElement('button');
+          result.type = 'button';
+          result.textContent = label;
+          result.onclick = () => { location.href = home + '#spice-' + slug; };
+          results.append(result);
+        }
+      }
       for (const product of products) {
         const name = product.querySelector('h3').textContent;
         const description = product.querySelector('p')?.textContent || '';
@@ -466,6 +479,7 @@
   }
 
   stage('.hero-copy > .button', 'rise');
+  stage('.about-still, .about-steps > li', 'art', 65);
   stage('.hero-pouch', 'art');
   stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 85);
@@ -546,7 +560,7 @@ ngVideoTrigger?.addEventListener('click', function () {
 
 // A decorative mouse follower. The native pointer remains the click target.
 (() => {
-  if (!document.querySelector('.hero')) return;
+  if (!document.querySelector('.hero, .about-hero')) return;
   const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const ring = document.createElement('span');
   ring.className = 'ng-cursor';

@@ -16,7 +16,11 @@ function ng_pure_styles() {
     $version = wp_get_theme()->get( 'Version' );
     wp_enqueue_style( 'ng-pure-fonts', 'https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Prociono&display=swap', array(), null );
     wp_enqueue_style( 'ng-pure', get_stylesheet_uri(), array( 'ng-pure-fonts' ), $version );
-    if ( is_front_page() ) {
+    $is_story = is_page_template( 'page-our-story.php' ) || is_page( array( 'our-story', 'about-us' ) );
+    if ( $is_story ) {
+        wp_enqueue_style( 'ng-pure-about', get_theme_file_uri( '/about.css' ), array( 'ng-pure' ), $version );
+    }
+    if ( is_front_page() || $is_story ) {
         wp_enqueue_style( 'ng-pure-motion', get_theme_file_uri( '/motion.css' ), array( 'ng-pure' ), $version );
     }
     wp_enqueue_script( 'ng-pure-motion', get_theme_file_uri( '/motion.js' ), array(), $version, true );
@@ -92,7 +96,11 @@ function ng_pure_testimonials() {
     return $cards;
 }
 
-function ng_pure_render_homepage() {
+function ng_pure_render_homepage( $is_story = false ) {
+    $story_url = ng_pure_page_url( 'our-story', ng_pure_page_url( 'about-us', '' ) );
+    if ( $is_story ) {
+        $story_url = get_permalink();
+    }
     $home = home_url( '/' );
     $shop = $home . '#shop';
     $cart = $shop;
@@ -153,11 +161,13 @@ function ng_pure_render_homepage() {
     $document = esc_url( get_theme_mod( 'ng_pure_food_document', get_theme_file_uri( '/assets/fssai-redacted.pdf' ) ), array( 'http', 'https' ) );
     $instagram = get_theme_mod( 'ng_pure_instagram', NG_PURE_INSTAGRAM );
     $slots = $cards + array(
-        'testimonials'  => ng_pure_testimonials(),
+        'testimonials'  => $is_story ? '' : ng_pure_testimonials(),
+        'home-active'   => $is_story ? '' : ' aria-current="page"',
+        'story-active'  => $is_story ? ' aria-current="page"' : '',
         'assets'        => esc_url( get_theme_file_uri( '/assets' ) ),
         'home'          => esc_url( $home ),
-        'story'         => esc_url( ng_pure_page_url( 'our-story', $home . '#story' ) ),
-        'learn'         => esc_url( ng_pure_page_url( 'our-story', $home . '#values' ) ),
+        'story'         => esc_url( $story_url ?: $home . '#story' ),
+        'learn'         => esc_url( $story_url ?: $home . '#values' ),
         'recipes'       => esc_url( ng_pure_page_url( 'recipes', ng_pure_page_url( 'recipe', $home . '#journey' ) ) ),
         'contact'       => esc_url( ng_pure_page_url( 'contact', $home . '#contact' ) ),
         'shop'          => esc_url( $shop ),
@@ -182,5 +192,11 @@ function ng_pure_render_homepage() {
         $replacements[ '{{' . $key . '}}' ] = $value;
     }
     // The bundled template is trusted markup. Values are escaped at their point of insertion above.
-    echo strtr( file_get_contents( get_theme_file_path( '/template-parts/home.html' ) ), $replacements );
+    $file = $is_story ? 'about' : 'home';
+    $markup = file_get_contents( get_theme_file_path( "/template-parts/$file.html" ) );
+    foreach ( array( 'site-header', 'site-footer', 'values-section', 'social-section' ) as $part ) {
+        $partial = file_get_contents( get_theme_file_path( "/template-parts/$part.html" ) );
+        $markup = str_replace( '{{' . $part . '}}', $partial, $markup );
+    }
+    echo strtr( $markup, $replacements );
 }

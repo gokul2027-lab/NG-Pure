@@ -1,3 +1,9 @@
+## About page draft · 17 December 2026
+
+Open `about.html` beside `index.html` on a static server. Both pages use the same theme assets. In WordPress publish an Our Story page with the slug `our-story` or `about-us`. The theme selects the matching page template automatically. The homepage links retain their original section targets until a page is published.
+
+WordPress shares the header, footer, value cards and Instagram partials between Home and About. The static previews mirror those partials. Copy and section order follow About page.pdf. The founder section is typographic and the hero and process scenes use temporary theme artwork pending original exports. Verify at desktop and phone widths and test WordPress on staging before release.
+
 # NG Pure | WordPress theme and project handoff
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)

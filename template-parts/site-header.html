@@ -1,0 +1,33 @@
+<header class="site-header" id="top">
+  <div class="shell nav-layout">
+    <details class="mobile-nav">
+      <summary aria-label="Open navigation">☰</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="{{home}}"{{home-active}}>Home</a><a href="{{story}}"{{story-active}}>Our Story</a>
+        <a href="{{shop}}">Shop</a><a href="{{recipes}}">Recipes</a><a href="{{contact}}">Contact</a>
+      </nav>
+    </details>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="{{home}}"{{home-active}}>Home</a><a href="{{story}}"{{story-active}}>Our Story</a>
+      <a href="{{shop}}">Shop</a><a href="{{recipes}}">Recipes</a>
+    </nav>
+    <a class="brand" href="{{home}}"><img src="{{assets}}/logo.svg" width="71" height="72" alt="NG Pure"></a>
+    <div class="nav-actions">
+      <details class="nav-search">
+        <summary aria-label="Search products">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg>
+        </summary>
+        <div class="nav-search-panel" role="search">
+          <input type="search" aria-label="Search products" placeholder="Search products" autocomplete="off">
+          <div class="nav-results"></div>
+          <span role="status"></span>
+        </div>
+      </details>
+      <a class="cart-link" href="{{cart}}" aria-label="Shopping bag">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 6h15L21.5 22h-19zM8.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </a>
+      <a class="button red has-arrow contact-button" href="{{contact}}">Contact</a>
+    </div>
+  </div>
+</header>
