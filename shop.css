@@ -1,17 +1,47 @@
-.shop-heading{background:var(--peach);color:var(--ink);padding:clamp(36px,5vw,72px) 0;text-align:center}
-.shop-heading h1{margin:16px 0 0;font-size:clamp(38px,4.2vw,60px);text-shadow:none}
-.shop-heading h1 em,.shop-heading a{color:var(--red)}
-.shop-heading a{text-decoration:none}
-.catalog{padding-top:clamp(28px,3.4vw,48px)}
-.shop-tools,.shop-tools label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.shop-tools{justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #2a200c26}
-.shop-tools input,.shop-tools select{background:var(--card);border:1px solid #2a200c38;border-radius:22px;font:inherit;color:inherit;min-height:44px;padding:6px 16px;max-width:100%}
-.shop-tools select{cursor:pointer}
+/* Shop layout. Typography, card hover, buttons and gallery come from the homepage. */
+.hero.shop-heading{background:var(--peach) url("assets/hero-harvest.jpg") 72% 50%/cover no-repeat;color:var(--ink)}
+.hero.shop-heading::before{background:linear-gradient(90deg,#f6e1ce 4%,#f6e1cef7 30%,#f6e1cecf 46%,#f6e1ce00 69%)}
+.shop-heading .shell{padding:clamp(30px,3.6vw,52px) 0 clamp(56px,7vw,100px)}
+.shop-heading nav{margin-bottom:clamp(46px,5.6vw,80px);font-size:15px}
+.shop-heading a{color:var(--red);text-decoration:none}
+.shop-heading a:hover{text-decoration:underline}
+.hero.shop-heading h1{font-size:clamp(40px,5vw,72px);line-height:1.1;color:var(--ink);margin:0 0 20px;text-shadow:none}
+.hero.shop-heading h1 em{color:var(--red)}
+.hero.shop-heading p{font:400 clamp(16px,1.3vw,18px)/1.65 var(--body);max-width:min(48%,540px);margin:0;color:#2a200cda}
+.catalog{padding-top:clamp(32px,4.2vw,60px)}
+.shop-tools,.shop-filter,#filters:not([hidden]),#filters label{display:flex;align-items:center;gap:12px}
+.shop-tools{gap:24px}
+.shop-filter,#shop-order,#filters input[type=search]{border:1px solid #2a200c42;border-radius:32px;background:var(--card);color:var(--ink);font:inherit;padding:9px 22px;min-height:46px;cursor:pointer}
+.shop-filter[aria-expanded=true],.shop-filter:hover{background:var(--yellow);border-color:transparent}
+#shop-order{margin-left:auto;padding-right:34px;appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%232a200c' stroke-width='1.5'/%3E%3C/svg%3E") right 14px center/16px no-repeat}
+#filters:not([hidden]){flex-wrap:wrap;gap:18px 28px;padding:24px 0 0}
+#filters input[type=search]{max-width:100%;min-width:0;cursor:text}
+#filters input[type=checkbox]{accent-color:var(--red);width:18px;height:18px}
+#filters button{background:none;border:none;text-decoration:underline;color:var(--red);font:inherit;cursor:pointer}
+.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .catalog-grid .product[hidden],#shop-reset[hidden]{display:none}
-#shop-reset{margin:0 auto 24px}
-@media(max-width:720px){
-  .shop-tools{gap:14px;font-size:15px}
-  .shop-tools label:first-child{width:100%}
-  .shop-tools input{flex:1;min-width:0}
-  .shop-tools select{padding-inline:10px}
+#shop-reset{display:flex;margin:auto}
+@media(max-width:1000px){
+  .hero.shop-heading::before{background:linear-gradient(90deg,#f6e1ce 5%,#f6e1cef5 38%,#f6e1cecd 54%,transparent 80%)}
+  .hero.shop-heading p{max-width:54%}
+  .catalog-grid{gap:14px}
+}
+@media(max-width:760px){
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero.shop-heading{background-size:100% auto;background-position:center bottom}
+  .hero.shop-heading::before{background:linear-gradient(var(--peach) calc(100% - 45vw),transparent calc(100% - 21vw))}
+  .shop-heading .shell{padding:24px 0 39vw}
+  .shop-heading nav{margin-bottom:30px}
+  .hero.shop-heading p{max-width:540px}
+  .shop-tools{gap:12px;font-size:15px;flex-wrap:wrap}
+  .shop-filter,#shop-order{padding-left:14px}
+  .shop-filter{padding-right:14px;gap:7px}
+}
+@media(max-width:520px){
+  .catalog-grid{grid-template-columns:1fr;gap:26px;margin-top:20px}
+  .shop-tools{justify-content:space-between}
+  #shop-count{order:3;width:100%}
+  .product-copy h3{font-size:23px}
+  .product-copy .button{font-size:17px}
+  #filters label:first-child{width:100%}
 }

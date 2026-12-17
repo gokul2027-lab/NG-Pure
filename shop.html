@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shop NG Pure black pepper, cardamom, cloves and bay leaves.">
+<meta name="description" content="Shop premium Wayanadan black pepper from NG Pure.">
 <title>Shop Spices | NG Pure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css?v=1.3.35">
 <link rel="stylesheet" href="motion.css?v=1.3.35">
 <script src="motion.js?v=1.3.35" defer></script>
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="shop.css?v=2">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -51,41 +51,106 @@
   <section class="hero shop-heading" aria-labelledby="shop-title">
     <div class="shell">
       <nav aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Shop</span></nav>
-      <h1 id="shop-title">Shop Our <em>Spices</em></h1>
+      <h1 id="shop-title">Shop Our <em>Products</em></h1>
+      <p>Discover carefully sourced, meticulously cleaned spices that bring authentic flavour and natural goodness to your everyday cooking.</p>
     </div>
   </section>
   <section class="shell catalog" id="shop" aria-label="Spices">
     <div class="shop-tools">
-      <label>Search <input type="search" id="shop-query" placeholder="Find a spice"></label>
-      <span role="status" id="shop-count">4 products</span>
-      <label>Sort by <select id="shop-order">
-        <option value="featured">Featured</option>
+      <button class="shop-filter" aria-expanded="false" aria-controls="filters" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        Filter
+      </button>
+      <span role="status" id="shop-count">3 Products</span>
+      <select id="shop-order" aria-label="Sort products">
+        <option value="featured">Recommended</option>
         <option value="asc">Name A–Z</option>
         <option value="desc">Name Z–A</option>
-      </select></label>
+      </select>
     </div>
+    <form id="filters" hidden>
+      <label>Search <input id="shop-query" type="search" placeholder="Find a spice"></label>
+      <label><input id="pack" type="checkbox"> 100 g packs</label>
+      <button type="reset">Clear filters</button>
+    </form>
     <div class="catalog-grid">
       <article class="product" data-spice="pepper">
-        <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
+        <a class="product-visual" href="#preview-product" aria-label="Black Pepper (100g)"><img src="assets/pepper-pouch.svg" width="394" height="591" alt="NG Pure black pepper pouch"></a>
+        <div class="product-copy"><h3>Black Pepper (100g)</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add to Cart</button></div>
       </article>
-      <article class="product" data-spice="cardamom">
-        <a class="product-visual" href="#preview-product" aria-label="Cardamom"><img class="spice" src="assets/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="cardamom">Add To Cart</button></div>
+      <article class="product" data-spice="pepper">
+        <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="assets/pepper-pouch.svg" width="394" height="591" alt="NG Pure black pepper pouch"></a>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add to Cart</button></div>
       </article>
-      <article class="product" data-spice="cloves">
-        <a class="product-visual" href="#preview-product" aria-label="Cloves"><img class="spice" src="assets/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="cloves">Add To Cart</button></div>
-      </article>
-      <article class="product" data-spice="bay-leaves">
-        <a class="product-visual" href="#preview-product" aria-label="Bay Leaves"><img class="spice" src="assets/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
-        <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="bay-leaves">Add To Cart</button></div>
+      <article class="product" data-spice="pepper">
+        <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="assets/pepper-pouch.svg" width="394" height="591" alt="NG Pure black pepper pouch"></a>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add to Cart</button></div>
       </article>
     </div>
     <button type="button" class="button red" id="shop-reset" hidden>Show all spices</button>
   </section>
+  <section class="grain social" id="journey" aria-labelledby="journey-title">
+    <div class="shell">
+      <div class="section-intro">
+        <span class="eyebrow">Follow Our Journey</span>
+        <h2 id="journey-title">Join Us On <em>Instagram</em></h2>
+        <p>From a simple idea to building a brand from scratch, we’re documenting every step, challenge, and milestone along the way.</p>
+      </div>
+      <div class="social-grid" aria-label="Behind the scenes at NG Pure">
+        <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/Dg4YNkgKhgz/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/reel-1.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 12 December 2026">
+          <span class="gallery-expand" aria-hidden="true">
+            <span class="reel-action">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#b92418"/>
+                <path transform="translate(1 -1)" d="M14 13.5Q14 12 15.5 12.8L24 18Q25.5 19 24 20L15.5 25.2Q14 26 14 24.5Z" fill="#fff9ed"/>
+              </svg>
+              Watch Reel
+            </span>
+          </span>
+        </a>
+        <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/Dgh0pRkJlqP/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/reel-2.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 4 December 2026">
+          <span class="gallery-expand" aria-hidden="true">
+            <span class="reel-action">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#b92418"/>
+                <path transform="translate(1 -1)" d="M14 13.5Q14 12 15.5 12.8L24 18Q25.5 19 24 20L15.5 25.2Q14 26 14 24.5Z" fill="#fff9ed"/>
+              </svg>
+              Watch Reel
+            </span>
+          </span>
+        </a>
+        <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/DgU9d0eqJ1t/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/reel-3.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 29 November 2026">
+          <span class="gallery-expand" aria-hidden="true">
+            <span class="reel-action">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#b92418"/>
+                <path transform="translate(1 -1)" d="M14 13.5Q14 12 15.5 12.8L24 18Q25.5 19 24 20L15.5 25.2Q14 26 14 24.5Z" fill="#fff9ed"/>
+              </svg>
+              Watch Reel
+            </span>
+          </span>
+        </a>
+        <a class="gallery-tile" href="https://www.instagram.com/ngpure.food/reel/DfuQo7MoeQA/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/reel-4.jpg" width="280" height="498" loading="lazy" alt="Watch the NG Pure Instagram reel from 14 November 2026">
+          <span class="gallery-expand" aria-hidden="true">
+            <span class="reel-action">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#b92418"/>
+                <path transform="translate(1 -1)" d="M14 13.5Q14 12 15.5 12.8L24 18Q25.5 19 24 20L15.5 25.2Q14 26 14 24.5Z" fill="#fff9ed"/>
+              </svg>
+              Watch Reel
+            </span>
+          </span>
+        </a>
+      </div>
+      <a class="button red has-arrow" href="https://www.instagram.com/ngpure.food/" target="_blank" rel="noopener noreferrer">See More On Instagram</a>
+    </div>
+  </section>
 </main>
-<script src="shop.js" defer></script>
+<script src="shop.js?v=2" defer></script>
 <footer class="site-footer" id="contact">
   <div class="footer-banner" aria-hidden="true"><div class="footer-track"><span>Native Goodness, Pure By Origin</span><span>Native Goodness, Pure By Origin</span></div></div>
   <div class="shell footer-content">
@@ -143,12 +208,14 @@ const addedNotice = cart.querySelector('[data-cart-added]');
 const products = new Map();
 const storageKey = 'ngPurePreviewCart';
 const quantities = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
-const money = amount => '\u20B9' + amount.toLocaleString('en-IN');
+const money = amount => '\u20B9' + amount.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
 
-document.querySelectorAll('[data-spice]').forEach(card => {
-  const key = card.dataset.spice;
-  const name = card.querySelector('h3').textContent;
-  const price = Number(card.querySelector('.price').textContent.replace(/[^0-9.]/g, ''));
+// Keep the homepage bag intact even when the listing only displays pepper.
+const catalog = [
+  ['pepper', 'Black Pepper', 199], ['cardamom', 'Cardamom', 199],
+  ['cloves', 'Cloves', 199], ['bay-leaves', 'Bay Leaves', 199]
+];
+catalog.forEach(([key, name, price]) => {
   const row = document.createElement('div');
   row.className = 'cart-controls';
   const label = document.createElement('strong');
@@ -169,6 +236,11 @@ document.querySelectorAll('[data-spice]').forEach(card => {
   row.append(label, step(-1), count, step(1));
   lines.append(row);
   products.set(key, {name, price, row, count, label});
+});
+document.querySelectorAll('[data-spice]').forEach(card => {
+  const key = card.dataset.spice;
+  const name = card.querySelector('h3').textContent;
+  const {price} = products.get(key);
   card.querySelector('.product-visual').onclick = event => {
     event.preventDefault();
     detail.querySelector('img').src = card.querySelector('img').src;

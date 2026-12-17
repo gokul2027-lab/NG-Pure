@@ -2,6 +2,9 @@
   const grid = document.querySelector('.catalog-grid');
   const cards = Array.from(grid.querySelectorAll('.product'));
   const query = document.getElementById('shop-query');
+  const toggle = document.querySelector('.shop-filter');
+  const panel = document.getElementById('filters');
+  const pack = document.getElementById('pack');
   const order = document.getElementById('shop-order');
   const count = document.getElementById('shop-count');
   const reset = document.getElementById('shop-reset');
@@ -11,10 +14,10 @@
     let total = 0;
     for (const card of cards) {
       const text = name(card) + ' ' + card.querySelector('p').textContent;
-      card.hidden = !text.toLowerCase().includes(term);
+      card.hidden = !text.toLowerCase().includes(term) || (pack.checked && !name(card).includes('100g'));
       if (!card.hidden) total++;
     }
-    count.textContent = total ? total + (total === 1 ? ' product' : ' products') : 'No matching spices';
+    count.textContent = total ? total + (total === 1 ? ' Product' : ' Products') : 'No matching spices';
     reset.hidden = total > 0;
   }
   function sort() {
@@ -25,15 +28,30 @@
     }
     grid.append(...result);
   }
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) query.focus();
+  });
+  panel.addEventListener('submit', event => event.preventDefault());
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+  panel.addEventListener('reset', () => queueMicrotask(filter));
+  pack.addEventListener('change', filter);
   query.addEventListener('input', filter);
   order.addEventListener('change', sort);
   reset.addEventListener('click', () => {
-    query.value = '';
-    filter();
-    query.focus();
+    panel.reset();
+    toggle.focus();
   });
   document.querySelector('.nav-search').addEventListener('toggle', event => {
     if (event.currentTarget.open) {
+      pack.checked = false;
       query.value = '';
       filter();
     }
