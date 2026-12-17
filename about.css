@@ -19,7 +19,7 @@
 .about-story,.about-process,.about-purpose{padding-block:var(--section-gap)}
 .about-page :is(.about-story,.about-purpose) .section-intro{max-width:720px;margin-bottom:48px}
 .about-founders{color:var(--paper);background:var(--maroon) url("assets/pepper-decoration.svg") center/cover no-repeat}
-.about-founders .shell{min-height:clamp(240px,29vw,440px);display:grid;place-items:center;text-align:center}
+.about-founders .shell{height:728px;display:grid;place-items:center;text-align:center}
 .about-founders h2{font-size:clamp(48px,6vw,84px);text-transform:uppercase;letter-spacing:.05em;margin:0}
 @media(min-width:1001px){
 
