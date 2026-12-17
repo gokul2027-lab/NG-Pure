@@ -62,21 +62,18 @@
 .about-story .eyebrow{min-width:0;min-height:0;padding:1.35cqw 1.7cqw;font-size:1.16cqw;margin-bottom:1.25cqw}
 .about-story h2{font-size:4.07cqw;line-height:1.28;margin:0;text-shadow:0 12px 27px #48200625}
 .origin{touch-action:pan-y pinch-zoom}
-.origin-track{display:flex;justify-content:center;margin:-22px 0 calc(5.15cqw - 22px)}
+.origin-track{display:flex;gap:6px;width:100%;margin:-22px 0 calc(5.15cqw - 22px)}
 .origin-track [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;height:44px;cursor:pointer;border-radius:5px}
-.origin-track [data-track]{width:clamp(62px,6vw,84px)}
-.origin-track span{position:relative;width:calc(100% - 12px);height:2px;background:#fff7e789;border-radius:2px}
-.origin-track [data-track]:hover span{background:#fff7e7}
-.origin-track [aria-current] span{background:#ffda8077}
+.origin-track [data-track]{flex:1 1 0;min-width:0}
+.origin-track span{position:relative;width:100%;height:1px;background:#2a200c26}
+.origin-track [data-track]:hover span{background:#7a140c55}
 .origin-track i{display:none}
-.origin-track [aria-current] i{display:block;position:absolute;left:-100%;width:100%;height:100%;color:#ffcd47;transform:translateX(100%)}
+.origin-track [aria-current] i{display:block;position:absolute;left:-100%;width:100%;height:100%;color:var(--red);transform:translateX(100%)}
 .origin-track [aria-current] span{clip-path:inset(-18px -8px -5px 0)}
 .origin-track i::before{content:"";position:absolute;inset:0;background:currentColor}
 .origin-track i::after{content:"";position:absolute;right:-7px;bottom:1px;width:16px;height:16px;background:currentColor;clip-path:path("M8 16 C8 7 2 5 0 5 Q0 13 7 14 L7 16 Z M8 16 Q7 6 16 2 Q16 12 9 14 L9 16 Z")}
 .origin-track button:focus-visible{outline:2px solid var(--maroon);outline-offset:-3px}
-@media(max-width:1000px),(max-height:500px){
-  .origin-track [data-track]{width:clamp(44px,18vw,76px)}
-}
+
 @media(prefers-reduced-motion:reduce){.origin-track [aria-current] i::after{display:none}}
 .origin-body{display:grid;grid-template-columns:32.3% 42.5% 25.2%;grid-template-rows:auto 1fr auto;padding-inline:2.54cqw;min-height:33.3cqw}
 .origin-copy,.origin-slide:not([hidden]){display:contents}
