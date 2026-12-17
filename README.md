@@ -1,8 +1,15 @@
-## About page draft · 17 December 2026
+## About page · 17 December 2026 · Theme 1.4.12
 
-Open `about.html` beside `index.html` on a static server. Both pages use the same theme assets. In WordPress publish an Our Story page with the slug `our-story` or `about-us`. The theme selects the matching page template automatically. The homepage links retain their original section targets until a page is published.
+[Preview Our Story on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/preview/our-story/about.html?v=21552d5)
 
-WordPress shares the header, footer, value cards and Instagram partials between Home and About. The static previews mirror those partials. Copy and section order follow About page.pdf. The hero still life and four process photographs are AI-generated illustrations pending original exports. The brand mark comes from assets/logo.svg. The 728px founders section uses the About featured image in WordPress and assets/founders.webp on the static site. Both show the harvest backdrop until the photo is available. Our Beginning uses the homepage eight-second leaf timer with arrows, track selection, and swiping. Verify at desktop and phone widths and test WordPress on staging before release.
+Continue About page work on `design/about-us`. The standalone preview lives under `preview/our-story/` on `main`. The homepage still uses its original navigation.
+
+- **Our Beginning** rotates through four slides every eight seconds. The active line stays red while the leaf moves. Arrows, track selection and swiping are available. The last three slides use draft copy.
+- **Founders** reserves 728px for the photo. Set the About featured image in WordPress or add `assets/founders.webp` for the static page. The harvest image is temporary.
+- **Four Steps to Purity** stacks the cards below the navbar when they fit on screen. Reduced motion and shorter screens use normal scrolling.
+- **Mission and Vision** use the original line art with temporary photos. The banner and process photos are also pending final assets. The static banner expects `assets/Background-(3).webp`.
+
+Open `about.html` beside `index.html` on a static server. In WordPress, publish an Our Story page with the slug `our-story` or `about-us` to load the template. Check desktop and mobile layouts and test WordPress on staging before release.
 
 # NG Pure | WordPress theme and project handoff
 
