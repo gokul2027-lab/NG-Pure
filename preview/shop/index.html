@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shop premium Wayanadan black pepper from NG Pure.">
+<meta name="description" content="Shop NG Pure black pepper, cardamom, cloves and bay leaves.">
 <title>Shop Spices | NG Pure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../style.css?v=1.3.35">
 <link rel="stylesheet" href="../../motion.css?v=1.3.35">
 <script src="../../motion.js?v=1.3.35" defer></script>
-<link rel="stylesheet" href="shop.css?v=4">
+<link rel="stylesheet" href="shop.css?v=5">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -62,7 +62,7 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 7h20M6 12h12M9.5 17h5"/></svg>
         Filter
       </button>
-      <span role="status" id="shop-count">3 Products</span>
+      <span role="status" id="shop-count">4 Products</span>
       <span class="shop-note">More Goodness Coming Soon.</span>
     </div>
     <form id="filters" hidden>
@@ -77,16 +77,20 @@
     </form>
     <div class="catalog-grid">
       <article class="product" data-spice="pepper">
-        <a class="product-visual" href="#preview-product" aria-label="Black Pepper (100g)"><img src="../../assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper (100g)</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
-      </article>
-      <article class="product" data-spice="pepper">
         <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="../../assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
+        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan black pepper · 100 g</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
       </article>
-      <article class="product" data-spice="pepper">
-        <a class="product-visual" href="#preview-product" aria-label="Black Pepper"><img src="../../assets/pepper-pouch.svg" width="394" height="591" loading="lazy" alt="NG Pure black pepper pouch"></a>
-        <div class="product-copy"><h3>Black Pepper</h3><p>Premium Wayanadan Black Pepper</p><p class="price">₹199.00</p> <button type="button" class="button yellow has-arrow" data-add="pepper">Add To Cart</button></div>
+      <article class="product" data-spice="cardamom">
+        <a class="product-visual" href="#preview-product" aria-label="Cardamom"><img class="spice" src="../../assets/cardamom.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Cardamom</h3><p>Whole green cardamom pods</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="cardamom">Add To Cart</button></div>
+      </article>
+      <article class="product" data-spice="cloves">
+        <a class="product-visual" href="#preview-product" aria-label="Cloves"><img class="spice" src="../../assets/cloves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Cloves</h3><p>Whole dried cloves</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="cloves">Add To Cart</button></div>
+      </article>
+      <article class="product" data-spice="bay-leaves">
+        <a class="product-visual" href="#preview-product" aria-label="Bay Leaves"><img class="spice" src="../../assets/bay-leaves.jpg" width="627" height="627" loading="lazy" alt=""></a>
+        <div class="product-copy"><h3>Bay Leaves</h3><p>Dried Indian bay leaves</p><p class="price">₹199</p> <button type="button" class="button yellow has-arrow" data-add="bay-leaves">Add To Cart</button></div>
       </article>
     </div>
     <button type="button" class="button red" id="shop-reset" hidden>Show all spices</button>
@@ -152,7 +156,7 @@
     </div>
   </section>
 </main>
-<script src="shop.js?v=3" defer></script>
+<script src="shop.js?v=5" defer></script>
 <footer class="site-footer" id="contact">
   <div class="footer-banner" aria-hidden="true"><div class="footer-track"><span>Native Goodness, Pure By Origin</span><span>Native Goodness, Pure By Origin</span></div></div>
   <div class="shell footer-content">
@@ -212,7 +216,6 @@ const storageKey = 'ngPurePreviewCart';
 const quantities = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
 const money = amount => '\u20B9' + amount.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
 
-// Keep the homepage bag intact even when the listing only displays pepper.
 const catalog = [
   ['pepper', 'Black Pepper', 199], ['cardamom', 'Cardamom', 199],
   ['cloves', 'Cloves', 199], ['bay-leaves', 'Bay Leaves', 199]

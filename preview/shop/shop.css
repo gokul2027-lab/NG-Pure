@@ -19,7 +19,6 @@
 #shop-order,#filters input[type=search]{border:1px solid #2a200c42;border-radius:32px;background:var(--card);color:var(--ink);font:inherit;padding:8px 16px;min-height:44px;max-width:100%;min-width:0}
 #filters input[type=checkbox]{accent-color:var(--red);width:18px;height:18px}
 #filters button{background:none;border:none;text-decoration:underline;color:var(--red);font:inherit;cursor:pointer}
-@media(min-width:901px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .catalog-grid .product[hidden],#shop-reset[hidden]{display:none}
 #shop-reset{display:flex;margin:auto}
 @media(max-width:760px){
