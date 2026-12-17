@@ -26,7 +26,7 @@
 
 
 .process-intro p,.about-steps p{margin:0;line-height:1.6;font-size:clamp(17px,1.35vw,20px)}
-.about-founders,.about-purpose article{color:var(--paper);background:var(--maroon) url("assets/pepper-decoration.svg") center/cover no-repeat}
+.about-founders{color:var(--paper);background:var(--maroon) url("assets/pepper-decoration.svg") center/cover no-repeat}
 .about-founders .shell{min-height:clamp(240px,29vw,440px);display:grid;place-items:center;text-align:center}
 .about-founders h2{font-size:clamp(48px,6vw,84px);text-transform:uppercase;letter-spacing:.05em;margin:0}
 .process-intro{align-items:center;margin-bottom:48px}
@@ -45,17 +45,13 @@
 .about-steps span{position:absolute;top:28px;left:0;width:100%;text-align:center;font:600 17px var(--heading);letter-spacing:.08em;text-transform:uppercase}
 .about-steps h3{font-size:clamp(34px,3.8vw,54px);line-height:1.08;margin:0;text-shadow:0 1px 18px #26190066}
 .about-steps h3 em{font-weight:400}
-.about-purpose article{padding:clamp(32px,5vw,72px);border-radius:20px}
-.about-purpose article+article{margin-top:20px}
-.about-purpose h3{font:700 16px var(--body);letter-spacing:.05em;text-transform:uppercase;margin-bottom:26px;color:var(--yellow)}
-.about-purpose article p{font:500 clamp(24px,2.5vw,36px)/1.32 var(--heading);max-width:850px;margin:0}
 .design-break{display:none}
 @media(min-width:1001px){
   .design-break{display:inline}
 
   .process-intro p{font-size:clamp(17px,1.45vw,21px)}
   .about-steps li{grid-template-columns:minmax(0,42%) minmax(0,30%)}
-  .about-purpose h2 em,.process-intro h2 em,.about-steps li:not(:nth-child(3)) h3 em{display:block}
+  .process-intro h2 em,.about-steps li:not(:nth-child(3)) h3 em{display:block}
   .about-steps p{max-width:32ch;justify-self:end}
   .about-intro h1{line-height:.95}
   .about-actions .button{min-height:55px;font:400 17px/24px Prociono,Georgia,serif}
@@ -79,7 +75,6 @@
   .about-steps li{align-content:end;gap:14px;padding:156px 22px 28px}
   .about-steps li::before{background:linear-gradient(#10070088,transparent 20%,#100700d9 48%,#100700ed),url("assets/about-process.png") center var(--scene-y)/auto 408% no-repeat}
   .about-steps span{top:20px}
-  .about-purpose article{padding:28px 22px}
 }
 
 /* Original artwork includes its own NG Pure mark. */
@@ -156,4 +151,32 @@
 @media screen and (prefers-reduced-motion:no-preference){
   .about-steps{grid-auto-rows:1fr;isolation:isolate}
   .about-steps.can-stack > li{position:sticky;top:var(--step-top)}
+}
+
+/* What we believe: 1180px shell, 28px photo inset, 56px copy inset. */
+.about-purpose .shell{container-type:inline-size}
+.about-page .about-purpose .section-intro{margin-bottom:clamp(28px,4cqw,48px)}
+.about-purpose .eyebrow{min-width:0;min-height:0;padding:clamp(12px,1.36cqw,16px) clamp(16px,1.7cqw,20px);font-size:clamp(12px,1.15cqw,13.6px);margin-bottom:clamp(12px,1.25cqw,15px)}
+.about-purpose #purpose-title{font-size:clamp(30px,4.07cqw,48px);line-height:1.27;margin:0;text-wrap:balance}
+.about-purpose #purpose-title em{display:block}
+.about-purpose article{
+  display:grid;grid-template-columns:minmax(0,1fr) 47cqw;
+  gap:3cqw;padding:2.37cqw 2.37cqw 2.37cqw 4.75cqw;
+  background:var(--maroon);color:var(--paper);border-radius:clamp(14px,1.36cqw,16px)
+}
+.about-purpose article+article{margin-top:clamp(22px,3.55cqw,42px)}
+.purpose-copy{display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding-block:2.37cqw;gap:12px}
+.about-purpose h3{font:400 clamp(22px,2.71cqw,32px)/1.2 var(--body);text-transform:uppercase;margin:0}
+.about-purpose article p{font:400 clamp(16px,1.53cqw,18px)/1.6 var(--body);color:rgb(245 238 227 / 80%);margin:0;max-width:37cqw}
+.purpose-art{display:block;width:35cqw;aspect-ratio:2.45;background:var(--paper);opacity:.16;mask:url("assets/purpose-art.png") 5% 20%/204% auto no-repeat}
+.purpose-vision .purpose-art{width:27cqw;aspect-ratio:1.74;mask-position:2.5% 98%;mask-size:266% auto}
+.about-purpose article img{width:100%;height:100%;min-height:34.5cqw;object-fit:cover;border-radius:10px;object-position:78% center}
+.about-purpose .purpose-vision img{object-position:50% 85%}
+@container(max-width:760px){
+  .about-purpose article{grid-template-columns:1fr;padding:16px;gap:22px}
+  .purpose-copy{padding:12px 8px 0;gap:16px}
+  .about-purpose article p{max-width:46ch}
+  .purpose-art{width:min(72%,330px)}
+  .purpose-vision .purpose-art{width:min(55%,254px)}
+  .about-purpose article img{height:auto;aspect-ratio:554/407}
 }
