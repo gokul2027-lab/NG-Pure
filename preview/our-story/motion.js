@@ -1,0 +1,691 @@
+// Shared by the homepage, dialogs and dynamically added WooCommerce controls.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(any-hover: hover)');
+  const segmenter = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+
+  function roll(event) {
+    const button = event.target.closest('.site-header nav a, .button, .wp-element-button, .wc-block-components-button');
+    if (!button || reduced.matches || !Element.prototype.animate ||
+        button.matches(':disabled, .disabled, .loading, [aria-disabled="true"]')) return;
+    if (event.type === 'pointerover') {
+      if (!hover.matches || event.pointerType === 'touch' || button.contains(event.relatedTarget)) return;
+    } else if (!button.matches(':focus-visible')) return;
+
+    const label = button.querySelector('.wc-block-components-button__text') || button;
+    const original = label.firstChild;
+    if (label.childNodes.length !== 1 || original.nodeType !== Node.TEXT_NODE) return;
+    const text = original.data.trim();
+    if (!text || label.scrollHeight > label.clientHeight + 1) return;
+    const letters = segmenter ? Array.from(segmenter.segment(text), part => part.segment) : Array.from(text);
+    const strip = document.createElement('span');
+    strip.className = 'ng-roll';
+    const glyphs = [];
+    let word;
+    for (const letter of letters) {
+      if (/\s/.test(letter)) {
+        word = null;
+        strip.append(letter);
+        continue;
+      }
+      if (!word) {
+        word = document.createElement('span');
+        strip.append(word);
+      }
+      const cell = document.createElement('span');
+      const glyph = document.createElement('span');
+      glyph.textContent = letter;
+      cell.append(glyph);
+      word.append(cell);
+      glyphs.push(glyph);
+    }
+    // Keep the real menu text in flow so kerning changes cannot shift nearby links.
+    const menuLink = button.matches('.site-header nav a');
+    if (menuLink) {
+      strip.setAttribute('aria-hidden', 'true');
+      label.classList.add('ng-rolling');
+      label.append(strip);
+    } else {
+      original.replaceWith(strip);
+    }
+    const step = Math.min(24, 240 / Math.max(1, glyphs.length - 1));
+    const animations = glyphs.map((glyph, index) => glyph.animate(
+      [{transform: 'translateY(0)'}, {transform: 'translateY(-100%)'}],
+      {duration: 205, delay: index * step, easing: 'cubic-bezier(.45,0,.25,1)'}
+    ));
+    const restore = () => {
+      if (menuLink) {
+        strip.remove();
+        label.classList.remove('ng-rolling');
+      } else {
+        strip.replaceWith(original);
+      }
+    };
+    animations.at(-1).onfinish = restore;
+    animations.at(-1).oncancel = restore;
+  }
+  document.addEventListener('pointerover', roll);
+  document.addEventListener('focusin', roll);
+})();
+
+(() => {
+  if (!document.querySelector('.hero, .about-hero')) return;
+  const header = document.querySelector('.site-header');
+  const hero = document.querySelector('.hero, .about-hero');
+
+  if (header && 'IntersectionObserver' in window) {
+    const headerObserver = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }, { threshold: 0.8 });
+    if (hero) headerObserver.observe(hero);
+  }
+
+  // The links and disclosures continue to work before the script loads.
+  const menu = document.querySelector('.mobile-nav');
+  if (menu) {
+    matchMedia('(max-width: 720px)').addEventListener('change', () => { menu.open = false; });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false;
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+
+  // All four positions share the original, server-rendered pepper offer.
+  const feature = document.querySelector('.harvest .feature');
+  if (feature) {
+    const original = [feature.querySelector('.feature-photo'), feature.querySelector('.feature-copy')];
+    const slides = [original];
+    for (let i = 1; i < 4; i++) {
+      const slide = original.map(node => node.cloneNode(true));
+      const button = slide[1].querySelector('button:not(:disabled)');
+      if (button) button.addEventListener('click', () => original[1].querySelector('button').click());
+      slides.push(slide);
+    }
+    let current = 0;
+    feature.setAttribute('aria-roledescription', 'carousel');
+    feature.setAttribute('aria-label', 'Featured products');
+    feature.setAttribute('aria-live', 'polite');
+    feature.dataset.slide = '1';
+    function showSlide(step) {
+      const previous = slides[current];
+      current = (current + step + slides.length) % slides.length;
+      feature.dataset.slide = String(current + 1);
+      previous.forEach((node, i) => {
+        const next = slides[current][i];
+        node.replaceWith(next);
+        if (!reducedMotion.matches && next.animate) {
+          next.animate([{ opacity: .5, transform: 'translateX(' + step * 12 + 'px)' },
+            { opacity: 1, transform: 'translateX(0)' }], { duration: 260, easing: 'ease-out' });
+        }
+      });
+    }
+    // Let vertical scrolling and pinch zoom stay native.
+    let swipe = null;
+    feature.addEventListener('pointerdown', event => {
+      swipe = event.isPrimary && event.pointerType === 'touch' && !event.target.closest('a,button')
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+    });
+    feature.addEventListener('pointercancel', () => { swipe = null; });
+    feature.addEventListener('pointerup', event => {
+      if (!swipe || swipe.id !== event.pointerId) return;
+      const dx = event.clientX - swipe.x;
+      const dy = event.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) showSlide(dx < 0 ? 1 : -1);
+    });
+    for (const [name, label, step] of [['prev', 'Previous product', -1], ['next', 'Next product', 1]]) {
+      const arrow = document.createElement('button');
+      arrow.type = 'button';
+      arrow.className = 'feature-arrow feature-' + name;
+      arrow.setAttribute('aria-label', label);
+      arrow.addEventListener('click', () => showSlide(step));
+      feature.append(arrow);
+    }
+  }
+
+  const search = document.querySelector('.nav-search');
+  if (search) {
+    const input = search.querySelector('input');
+    const results = search.querySelector('.nav-results');
+    const status = search.querySelector('[role="status"]');
+    const products = Array.from(document.querySelectorAll('.catalog-grid .product'));
+    // The Our Story page links back to the same catalogue cards.
+    const home = document.querySelector('.about-page') && document.querySelector('.brand')?.href;
+    const spices = {pepper: 'Black Pepper', cardamom: 'Cardamom', cloves: 'Cloves', 'bay-leaves': 'Bay Leaves'};
+    function renderMatches() {
+      const query = input.value.trim().toLowerCase();
+      results.replaceChildren();
+      if (home) {
+        for (const [slug, label] of Object.entries(spices)) {
+          if (!label.toLowerCase().includes(query)) continue;
+          const result = document.createElement('button');
+          result.type = 'button';
+          result.textContent = label;
+          result.onclick = () => { location.href = home + '#spice-' + slug; };
+          results.append(result);
+        }
+      }
+      for (const product of products) {
+        const name = product.querySelector('h3').textContent;
+        const description = product.querySelector('p')?.textContent || '';
+        if (!(name + ' ' + description).toLowerCase().includes(query)) continue;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.textContent = name;
+        item.addEventListener('click', () => {
+          search.open = false;
+          product.tabIndex = -1;
+          product.focus({ preventScroll: true });
+          product.scrollIntoView({ block: 'center' });
+        });
+        results.append(item);
+      }
+      status.textContent = results.childElementCount ? '' : 'No matching products';
+    }
+    search.addEventListener('toggle', () => {
+      if (search.open) {
+        renderMatches();
+        input.focus();
+      }
+    });
+    input.addEventListener('input', renderMatches);
+    search.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        search.open = false;
+        search.querySelector('summary').focus();
+      } else if (event.target === input && event.key === 'Enter') {
+        results.firstElementChild?.click();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!search.contains(event.target)) search.open = false;
+    });
+    search.addEventListener('focusout', event => {
+      if (event.relatedTarget && !search.contains(event.relatedTarget)) search.open = false;
+    });
+  }
+
+  const tiles = Array.from(document.querySelectorAll('[data-gallery]'));
+  const gallery = document.querySelector('.gallery-dialog');
+  if (tiles.length && typeof gallery?.showModal === 'function') {
+    const image = gallery.querySelector('figure img');
+    const caption = gallery.querySelector('figcaption');
+    const position = gallery.querySelector('.gallery-position');
+    let active = 0;
+    let touchStart = null;
+
+    function selectImage(index) {
+      active = (index + tiles.length) % tiles.length;
+      const tile = tiles[active];
+      const description = tile.querySelector('img').alt;
+      image.src = tile.href;
+      caption.textContent = description;
+      position.textContent = (active + 1) + ' of ' + tiles.length;
+    }
+
+    tiles.forEach((tile, index) => {
+      tile.setAttribute('aria-haspopup', 'dialog');
+      tile.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectImage(index);
+        gallery.showModal();
+      });
+    });
+
+    gallery.querySelector('[data-gallery-prev]').addEventListener('click', () => selectImage(active - 1));
+    gallery.querySelector('[data-gallery-next]').addEventListener('click', () => selectImage(active + 1));
+    gallery.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        selectImage(active + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+
+    image.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    image.addEventListener('touchcancel', () => { touchStart = null; });
+    image.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStart.clientX;
+      const deltaY = touch.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+        selectImage(active + (deltaX > 0 ? -1 : 1));
+      }
+    }, { passive: true });
+  }
+
+  const ticker = document.querySelector('.quality-ticker');
+  if (ticker) {
+    const track = ticker.querySelector('.quality-track');
+    const repeat = ticker.querySelector('.quality-strip').cloneNode(true);
+    const toggle = ticker.querySelector('.quality-toggle');
+    repeat.classList.add('quality-repeat');
+    repeat.removeAttribute('aria-label');
+    repeat.setAttribute('aria-hidden', 'true');
+    track.append(repeat);
+    ticker.classList.add('is-looping');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const paused = ticker.classList.toggle('is-paused');
+      toggle.setAttribute('aria-label', paused ? 'Resume benefits scroll' : 'Pause benefits scroll');
+    });
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reviews = document.querySelector('.reviews');
+  const track = reviews?.querySelector('.review-track');
+  if (track && track.children.length > 1) {
+    const controls = reviews.querySelector('.review-controls');
+    let timer, moving = false, reading = false, visible = false;
+    controls.hidden = false;
+    track.classList.add('ready');
+    function activate(active) {
+      for (const card of track.children) card.setAttribute('aria-hidden', String(card !== active));
+    }
+    activate(track.firstElementChild);
+    function schedule() {
+      clearTimeout(timer);
+      if (visible && !document.hidden && !moving && !reading &&
+          !reducedMotion.matches && !reviews.querySelector(':focus-visible')) {
+        timer = setTimeout(() => slide(1, true), 3000);
+      }
+    }
+    function slide(direction, automatic = false) {
+      if (moving) return;
+      clearTimeout(timer);
+      moving = true;
+      const first = track.firstElementChild;
+      const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+      const forward = direction > 0;
+      const active = forward ? first.nextElementSibling : track.lastElementChild;
+      // Keep the trailing preview filled even with just two reviews.
+      const extra = (forward ? first : active).cloneNode(true);
+      track.append(extra);
+      if (!forward) track.prepend(active);
+      activate(active);
+      const finish = () => {
+        if (forward) track.append(first);
+        extra.remove();
+        moving = false;
+        schedule();
+      };
+      if (reducedMotion.matches || !track.animate) return finish();
+      const frames = [{transform:'translateX(0)'}, {transform:'translateX(-' + step + 'px)'}];
+      const animation = track.animate(forward ? frames : frames.reverse(), {
+        duration: automatic ? 800 : 620,
+        easing: 'cubic-bezier(.42,0,.25,1)',
+        fill: 'forwards'
+      });
+      animation.oncancel = finish;
+      animation.onfinish = () => {
+        // Keep the last frame until the cards are reordered to avoid a flash.
+        animation.oncancel = null;
+        finish();
+        animation.cancel();
+      };
+    }
+    controls.querySelector('[data-review-prev]').onclick = () => slide(-1);
+    controls.querySelector('[data-review-next]').onclick = () => slide(1);
+    reviews.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        slide(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    let start;
+    track.addEventListener('pointerdown', event => {
+      start = event.clientX;
+      track.setPointerCapture(event.pointerId);
+      clearTimeout(timer);
+    });
+    track.addEventListener('pointerup', event => {
+      const delta = event.clientX - start;
+      if (Math.abs(delta) > 45) slide(delta < 0 ? 1 : -1);
+      else schedule();
+    });
+    track.addEventListener('pointercancel', schedule);
+    track.addEventListener('mouseenter', () => { reading = true; schedule(); });
+    track.addEventListener('mouseleave', () => { reading = false; schedule(); });
+    reviews.addEventListener('focusin', schedule);
+    reviews.addEventListener('focusout', () => setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      }).observe(track);
+    } else { visible = true; schedule(); }
+  }
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  // Animate a temporary copy so normal text shaping and emphasis return intact.
+  const activeTitles = new Map();
+  const titleSegments = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  function revealTitle(title) {
+    if (activeTitles.has(title) || reducedMotion.matches || !Element.prototype.animate) return;
+    const original = [...title.childNodes];
+    const copy = title.cloneNode(true);
+    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const letters = [];
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      for (const token of node.data.split(/(\s+)/)) {
+        if (!token.trim()) {
+          fragment.append(token);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.style.whiteSpace = 'nowrap';
+        const chars = titleSegments ? Array.from(titleSegments.segment(token), p => p.segment) : Array.from(token);
+        for (const char of chars) {
+          const glyph = document.createElement('span');
+          glyph.textContent = char;
+          glyph.style.display = 'inline-block';
+          word.append(glyph);
+          letters.push(glyph);
+        }
+        fragment.append(word);
+      }
+      node.replaceWith(fragment);
+    }
+    if (!letters.length) return;
+    const label = title.getAttribute('aria-label');
+    if (label === null) title.setAttribute('aria-label', title.textContent.trim());
+    const height = title.offsetHeight;
+    title.replaceChildren(...copy.childNodes);
+    const restore = () => {
+      title.replaceChildren(...original);
+      if (label === null) title.removeAttribute('aria-label');
+      activeTitles.delete(title);
+    };
+    // If a tight line would wrap differently, reveal the intact heading instead.
+    if (title.offsetHeight !== height || title.scrollWidth > title.clientWidth + 2) {
+      restore();
+      title.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+        {duration:650,easing:'ease-out'});
+      return;
+    }
+    const stagger = Math.min(30, 680 / Math.max(1, letters.length - 1));
+    const animations = letters.map((glyph, i) => glyph.animate(
+      [{transform:'scale(0)'}, {transform:'scale(1)'}],
+      {duration:400, delay:i * stagger, easing:'cubic-bezier(.175,.885,.32,1.6)', fill:'backwards'}
+    ));
+    activeTitles.set(title, () => animations.forEach(animation => animation.cancel()));
+    Promise.allSettled(animations.map(animation => animation.finished)).then(restore);
+  }
+
+  const titleObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      titleObserver.unobserve(entry.target);
+      const title = entry.target;
+      revealTitle(title);
+      // Start the copy just before the last letters settle.
+      const copy = title.nextElementSibling;
+      const paragraphs = copy?.matches('p') ? [copy] :
+        title.closest('.story')?.querySelectorAll('.story-copy > p') || [];
+      const delay = Math.min(540, title.textContent.replace(/\s/g, '').length * 20);
+      paragraphs.forEach((paragraph, index) => {
+        paragraph.style.setProperty('--copy-delay', (delay + index * 85) + 'ms');
+        paragraph.classList.add('ng-copy-in');
+      });
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('main h1, main h2').forEach(title => titleObserver.observe(title));
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const el = entry.target;
+      if (entry.isIntersecting) {
+        if (!el.hasAttribute('data-motion-pending')) return;
+        el.removeAttribute('data-motion-pending');
+        el.classList.add('motion-in');
+      } else if (entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) {
+        // Re-arm only below the viewport so scrolling back up stays readable.
+        el.classList.remove('motion-in');
+        el.setAttribute('data-motion-pending', '');
+      } else {
+        // A jump link or a fast scroll can skip the entire viewport.
+        el.removeAttribute('data-motion-pending');
+        el.classList.remove('motion-in');
+      }
+    });
+  }, { threshold: 0 });
+
+  function stage(selector, direction, step = 0) {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.dataset.motion = direction;
+      element.style.setProperty('--ng-delay', Math.min(index, 3) * step + 'ms');
+      const bounds = element.getBoundingClientRect();
+      if (bounds.top >= 0) element.setAttribute('data-motion-pending', '');
+      revealObserver.observe(element);
+    });
+  }
+
+  stage('.hero-copy > .button', 'rise');
+  stage('.about-still, .about-steps > li', 'art', 65);
+  stage('.hero-pouch', 'art');
+  stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
+  stage('.safety-card', 'rise', 85);
+  stage('.safety-grid > .button, .safety-note, .social > .shell > .button', 'rise');
+  stage('.feature', 'art');
+  stage('.story > div', 'rise', 90);
+  stage('.reviews > div', 'rise', 90);
+  stage('.catalog-grid > *', 'rise', 65);
+  stage('.values-grid > *', 'rise', 65);
+  stage('.gallery-tile', 'art', 65);
+  stage('.footer-content > *', 'rise', 55);
+
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      titleObserver.disconnect();
+      activeTitles.forEach(cancel => cancel());
+      revealObserver.disconnect();
+      document.querySelectorAll('[data-motion]').forEach(element => {
+        element.removeAttribute('data-motion-pending');
+        element.classList.remove('motion-in');
+      });
+    }
+  });
+})();
+
+// Keep the original poster and avoid third-party requests until playback.
+const ngVideoTrigger = document.querySelector('.safety-video button[data-video]');
+ngVideoTrigger?.setAttribute('aria-haspopup', 'dialog');
+ngVideoTrigger?.addEventListener('click', function () {
+  if (document.querySelector('.ng-video-popup')) return;
+  const popup = document.createElement('dialog');
+  popup.className = 'ng-video-popup';
+  popup.setAttribute('aria-label', 'Why FSSAI Matters?');
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', 'Close video');
+  dismiss.textContent = '\u00d7';
+  dismiss.addEventListener('click', () => popup.close());
+  popup.addEventListener('click', event => {
+    if (event.target === popup) popup.close();
+  });
+  popup.addEventListener('close', () => {
+    popup.querySelector('video')?.pause();
+    popup.remove();
+    this.focus({ preventScroll: true });
+  }, { once: true });
+  popup.append(dismiss);
+  document.body.append(popup);
+  popup.showModal();
+  const url = new URL(this.dataset.video, document.baseURI);
+  const host = url.hostname.replace(/^(www|m|music)\./, '');
+  let id;
+  if (host === 'youtu.be') {
+    id = url.pathname.slice(1);
+  } else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = url.pathname === '/watch' ? url.searchParams.get('v')
+      : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+  }
+  if (id && /^[\w-]{11}$/.test(id)) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Why FSSAI Matters?';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    popup.append(frame);
+    return;
+  }
+  const player = document.createElement('video');
+  player.controls = true;
+  player.playsInline = true;
+  player.setAttribute('aria-label', 'Why FSSAI Matters?');
+  player.poster = this.querySelector('img').src;
+  player.src = this.dataset.video;
+  popup.append(player);
+  player.play().catch(() => { /* Native controls remain available. */ });
+});
+
+// A decorative mouse follower. The native pointer remains the click target.
+(() => {
+  if (!document.querySelector('.hero, .about-hero')) return;
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const ring = document.createElement('span');
+  ring.className = 'ng-cursor';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.hidden = true;
+  let x, y, targetX, targetY, frame, lastTime;
+
+  function hide() {
+    ring.hidden = true;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function follow(time) {
+    const ease = 1 - Math.exp(-Math.max(1, time - lastTime) / 55);
+    lastTime = time;
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    const settled = Math.hypot(targetX - x, targetY - y) < 0.3;
+    if (settled) {
+      x = targetX;
+      y = targetY;
+    }
+    ring.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    frame = settled ? 0 : requestAnimationFrame(follow);
+  }
+
+  function move(event) {
+    if (event.pointerType !== 'mouse' || event.buttons ||
+        event.target.closest('input,textarea,select,[contenteditable],iframe,dialog')) return hide();
+    targetX = event.clientX;
+    targetY = event.clientY;
+    ring.classList.toggle('is-link', !!event.target.closest('a[href],button:enabled,summary,[role="button"]'));
+    if (ring.hidden) {
+      x = targetX;
+      y = targetY;
+      ring.hidden = false;
+    }
+    if (!frame) {
+      lastTime = performance.now() - 12;
+      frame = requestAnimationFrame(follow);
+    }
+  }
+
+  function sync() {
+    hide();
+    if (enabled.matches) document.body.append(ring);
+    else ring.remove();
+    const method = enabled.matches ? 'addEventListener' : 'removeEventListener';
+    document[method]('pointermove', move);
+    document.documentElement[method]('pointerleave', hide);
+    document[method]('pointerdown', hide, true);
+    document[method]('keydown', hide, true);
+    window[method]('blur', hide);
+  }
+  enabled.addEventListener('change', sync);
+  sync();
+})();
+
+// Homepage carousel. The leaf and slide share one eight-second clock.
+(() => {
+  const root = document.querySelector('.hero-carousel');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.hero')];
+  const controls = root.querySelector('.hero-controls');
+  const tracks = [...controls.querySelectorAll('[data-track]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let running = !reduced.matches, visible = true, current = 0, clock, start;
+  function schedule() {
+    if (running && visible && !document.hidden) clock.play();
+    else clock.pause();
+  }
+  function show(index) {
+    clock?.cancel();
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      slide.classList.toggle('is-current', i === current);
+      if (i === current) tracks[i].setAttribute('aria-current', 'true');
+      else tracks[i].removeAttribute('aria-current');
+    });
+    clock = tracks[current].querySelector('i').animate([
+      {transform:'translateX(12%)'}, {transform:'translateX(100%)'}
+    ], {duration:8000, fill:'both'});
+    clock.onfinish = () => show(current + 1);
+    schedule();
+  }
+  tracks.forEach((track, i) => { track.onclick = () => show(i); });
+  controls.querySelector('.feature-prev').onclick = () => show(current - 1);
+  controls.querySelector('.feature-next').onclick = () => show(current + 1);
+  root.addEventListener('focusin', event => {
+    if (event.target.closest('.hero') || event.target.matches(':focus-visible')) {
+      running = false;
+      schedule();
+    }
+  });
+  root.addEventListener('focusout', event => {
+    if (!root.contains(event.relatedTarget)) {
+      running = !reduced.matches;
+      schedule();
+    }
+  });
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      tracks[current].focus({preventScroll:true});
+    }
+  });
+  root.addEventListener('pointerdown', e => {
+    start = e.isPrimary && e.pointerType === 'touch' && !e.target.closest('button,a')
+      ? {id:e.pointerId, x:e.clientX, y:e.clientY} : null;
+  });
+  root.addEventListener('pointercancel', () => { start = null; });
+  root.addEventListener('pointerup', e => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > Math.max(42, 1.5 * Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(root);
+  }
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', () => { running = false; schedule(); });
+  controls.hidden = false;
+  show(0);
+})();
