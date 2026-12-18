@@ -1,12 +1,15 @@
 const enquiry = document.querySelector('#enquiry');
+const message = enquiry.elements.message;
+message.addEventListener('input', () => {
+  message.setCustomValidity(message.value.trim() ? '' : 'Please enter your message.');
+});
 enquiry.addEventListener('submit', event => {
   event.preventDefault();
   const fields = new FormData(enquiry);
-  const subject = 'NG Pure – ' + fields.get('topic');
   const body = [
     fields.get('message').trim(), '',
-    fields.get('name').trim(), fields.get('email').trim()
+    fields.get('first').trim() + ' ' + fields.get('last').trim(),
+    fields.get('email').trim(), fields.get('phone').trim()
   ].join('\r\n');
-  const recipient = document.querySelector('#email-link').href;
-  window.location.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.location.href = enquiry.action + '?subject=NG%20Pure%20enquiry&body=' + encodeURIComponent(body);
 });

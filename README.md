@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Contact design revision
+
+Revised preview/contact/index.html, contact.css and contact.js against Contact page.png, with flourish.webp and sprig.webp from that export. Added the homepage Instagram section and direct WhatsApp, phone and email cards. Kept the footer email spelling and the secondary phone from the design. Five required fields prepare a mailto draft. Static preview on design/contact only. Local HTTP links, assets, field count, script syntax and mock email encoding passed. Verify WhatsApp availability, visual layout and real email client handling before launch.
+
 ### 2026-12-18 · Contact Us preview
 
 Prepared design/contact from main a155e69. Added preview/contact/index.html, contact.css and contact.js. Updated desktop, mobile and footer Contact links in index.html, preview/our-story/about.html, preview/shop/index.html, preview/shop/black-pepper.html and preview/recipes/index.html. Reuses homepage styles, artwork, footer details and motion. Form opens a mailto draft and does not deliver messages directly. Local HTTP link and asset checks, JS syntax and simulated draft encoding passed. Visual review, mobile validation and real email app testing pending. No production or WordPress changes.
