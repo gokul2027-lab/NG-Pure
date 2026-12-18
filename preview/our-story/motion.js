@@ -157,19 +157,22 @@
     const results = search.querySelector('.nav-results');
     const status = search.querySelector('[role="status"]');
     const products = Array.from(document.querySelectorAll('.catalog-grid .product'));
-    // The Our Story page links back to the same catalogue cards.
-    const home = document.querySelector('.about-page') && document.querySelector('.brand')?.href;
+    // Search from the About page opens the real product or the shop catalogue.
+    const about = !!document.querySelector('.about-page');
     const spices = {pepper: 'Black Pepper', cardamom: 'Cardamom', cloves: 'Cloves', 'bay-leaves': 'Bay Leaves'};
     function renderMatches() {
       const query = input.value.trim().toLowerCase();
       results.replaceChildren();
-      if (home) {
+      if (about) {
         for (const [slug, label] of Object.entries(spices)) {
           if (!label.toLowerCase().includes(query)) continue;
           const result = document.createElement('button');
           result.type = 'button';
           result.textContent = label;
-          result.onclick = () => { location.href = home + '#spice-' + slug; };
+          result.onclick = () => {
+            search.open = false;
+            location.assign(slug === 'pepper' ? '../shop/black-pepper.html' : '../shop/index.html#spice-' + slug);
+          };
           results.append(result);
         }
       }

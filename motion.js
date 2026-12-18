@@ -169,6 +169,11 @@
         item.textContent = name;
         item.addEventListener('click', () => {
           search.open = false;
+          const destination = product.querySelector('.product-visual')?.getAttribute('href');
+          if (document.getElementById('ng-site-loader') && destination && !destination.startsWith('#')) {
+            location.assign(destination);
+            return;
+          }
           product.tabIndex = -1;
           product.focus({ preventScroll: true });
           product.scrollIntoView({ block: 'center' });

@@ -31,3 +31,6 @@
   .shop-note{width:100%;margin:0}
   #filters label:first-child{width:100%}
 }
+
+/* Allow deep links from the shared product search to clear the sticky header. */
+.catalog-grid .product[id^="spice-"]{scroll-margin-top:110px}
