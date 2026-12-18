@@ -50,7 +50,9 @@
 }
 
 .values-grid article { transition: translate 300ms var(--motion-ease), box-shadow 300ms var(--motion-ease); }
-.safety-card,
+.safety-card {
+  transition: translate 250ms var(--motion-ease), scale 250ms var(--motion-ease), box-shadow 250ms var(--motion-ease);
+}
 .gallery-tile {
   transition: translate 250ms var(--motion-ease), box-shadow 250ms ease,
     border-color 250ms ease, background-color 300ms ease;
@@ -60,12 +62,10 @@
 .gallery-tile { overflow: hidden; }
 
 .product-visual img { transition: scale 430ms var(--motion-ease), opacity 350ms ease; }
-.safety-photo,
 .gallery-tile img { transition: scale 430ms var(--motion-ease); }
 
 .gallery-tile:focus-visible { translate: 0 -4px; box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c1a; }
-.safety-card:has(:focus-visible) { translate: 0 -4px; background: var(--peach); box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c12; }
-.safety-card:has(:focus-visible) .safety-photo { scale: 1.04; }
+.safety-card:has(:focus-visible) { translate: 0 -4px; scale: 1.012; box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c12; }
 .button.has-arrow::after { transition: translate var(--hover-time) var(--motion-ease); }
 
 .catalog-grid .product:has(:focus-visible) .product-visual img,
@@ -120,12 +120,11 @@
   .catalog-grid .product:hover .product-visual img { scale: 1.055; }
   .safety-card:hover {
     translate: 0 -4px;
-    background: var(--peach);
+    scale: 1.012;
     box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c12;
   }
 
-  .gallery-tile:hover img,
-  .safety-card:hover .safety-photo { scale: 1.04; }
+  .gallery-tile:hover img { scale: 1.04; }
 
   .values-grid article:hover { translate: 0 -4px; box-shadow: 0 2.73px 0 var(--edge), 0 12px 24px #2a200c12; }
 }

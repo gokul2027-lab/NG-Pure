@@ -65,7 +65,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | --- | --- |
 | Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
 | Motion | Smooth downward section reveals and a continuous benefits ticker. Respect reduced motion. |
-| Food safety | Both cards lift, gain a dark lower shadow and zoom the image slightly on hover. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
+| Food safety | Both cards rest at #F5EEE3 without a shadow. Hover or keyboard focus adds a dark lower shadow, 4 px lift and subtle 1.012 scale to the entire card; the colour and individual image scale remain unchanged. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
 | Testimonials | Active card has a stroke. Show the next card partially, navigation arrows and smooth autoplay with a 3-second delay. No visible pause button here. WordPress displays up to eight approved reviews, stays still with one and hides the section with none. |
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-18 · FSSAI-only card colour and hover refinement
+
+At the owner's request, changed only the FSSAI component in `style.css` and `motion.css`. Both cards are #F5EEE3 with explicit neutral scale, position and no drop shadow at rest; no first-card special case. On fine-pointer hover or keyboard focus, the whole card gently lifts 4 px, scales to 1.012 and gains the existing shadow, with no fill change or independent image zoom. On exit the card returns to its neutral state. Reduced-motion visitors receive shadow feedback without movement. The rest of the shared card palette, popup, product cards, transitions, artwork and navigation are preserved. Bumped stylesheet versions on the six previews with a unique FSSAI cache suffix. Static selector and asset reference checks passed. GitHub Pages preview only; WordPress staging not tested. Base main c9d8cc9; sync via GitHub API.
+
 
 ### 2026-12-18 · Revert cream surfaces and shadow-only hover
 
