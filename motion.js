@@ -477,7 +477,7 @@
     if (pending) release(pending, false);
   });
 
-  stage('.hero-copy > .button', 'rise');
+  stage('.hero-copy > .button, .hero-copy > .hero-cta-badge', 'rise');
   stage('.hero-pouch', 'art');
   stage('.eyebrow, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 75);
@@ -653,7 +653,7 @@ ngVideoTrigger?.addEventListener('click', function () {
       <text textLength="135" lengthAdjust="spacing"><textPath href="#ng-reel-label-curve" startOffset="25%" text-anchor="middle">watch reel now.</textPath></text>
       <text textLength="135" lengthAdjust="spacing"><textPath href="#ng-reel-label-curve" startOffset="75%" text-anchor="middle">watch reel now.</textPath></text>
     </g>
-    <path class="ng-reel-badge-arrow" d="M48 64h30M66 52l12 12-12 12"/>
+    <path class="ng-reel-badge-arrow" d="M53 64h22M66 55l9 9-9 9"/>
   </svg></span>`;
   document.body.append(follower);
 

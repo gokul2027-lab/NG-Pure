@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.41 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.42 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Circular banner calls to action
+
+Reduced the center arrow of the floating Instagram Watch Reel badge from 30 to 22 SVG units and its stroke from 3.2 to 2.7. Replaced the three static homepage banner pill links with the same red circular badge finish and smaller arrow, with contextual curved text (get your pack now, discover our story, shop our spices) and slow rotation. Original CTA URLs, hero artwork, slide navigation, timer, progress indicators and other buttons remain unchanged. Use native accessible anchor labels and focus ring, smaller mobile badge, reduced-motion static text and forced-colors feedback. Updated index.html and template-parts/home.html, style.css, motion.css, root and About motion scripts, six cache references and theme version 1.3.42. Node syntax, SVG/curve IDs, exact CTA URLs, slide control structure and cache checks passed. Static GitHub Pages visual check follows publication; no WooCommerce or production deployment. Base main 686f090; GitHub API sync.
+
 
 ### 2026-12-19 · Floating Instagram reel action
 

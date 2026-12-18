@@ -138,7 +138,7 @@
   html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy p {
     animation: ng-banner-in 760ms var(--motion-ease) 110ms both;
   }
-  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy .button {
+  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy :is(.button,.hero-cta-badge) {
     animation: ng-banner-in 700ms var(--motion-ease) 210ms both;
   }
   html:not(.ng-loading) .hero-carousel .hero.is-current .hero-pouch {
