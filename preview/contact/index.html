@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ngLoaderStart=performance.now();document.documentElement.classList.add('ng-loading');setTimeout(()=>document.documentElement.classList.remove('ng-loading','ng-loader-ready','ng-loader-exit'),new URLSearchParams(location.search).get('loader')==='preview'?8500:3000);</script>
+<script>
+(() => {
+  const preview = new URLSearchParams(location.search).get('loader') === 'preview';
+  let firstVisit;
+  try {
+    firstVisit = sessionStorage.getItem('ngPureLoaderSeen') !== '1';
+    if (firstVisit) sessionStorage.setItem('ngPureLoaderSeen', '1');
+  } catch {
+    // If browser storage is unavailable, still skip internal navigations and refreshes.
+    const type = performance.getEntriesByType('navigation')[0]?.type;
+    firstVisit = type !== 'reload' && type !== 'back_forward'
+      && (!document.referrer || new URL(document.referrer).origin !== location.origin);
+  }
+  if (!firstVisit && !preview) return;
+  window.ngLoaderStart = performance.now();
+  document.documentElement.classList.add('ng-loading');
+  setTimeout(() => document.documentElement.classList.remove('ng-loading','ng-loader-ready','ng-loader-exit'), preview ? 8500 : 3000);
+})();
+</script>
 <link rel="stylesheet" href="../../assets/loader.css?v=1">
 <script src="../../assets/loader.js?v=1" defer></script>
 <meta name="robots" content="noindex,nofollow">
