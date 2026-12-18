@@ -63,10 +63,10 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 
 | Area | Expected behaviour |
 | --- | --- |
-| Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 is the shared default for white/near-white card, box, input and popup surfaces; peach #F6E1CE and intentional branded accent colours stay unchanged. |
+| Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
 | Motion | Smooth downward section reveals and a continuous benefits ticker. Respect reduced motion. |
-| Food safety | Both cards use #F5EEE3 at rest and on hover. Only the drop shadow animates on hover or keyboard focus; no colour change, movement or image zoom. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
-| First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #F5EEE3 (shared paper colour). Hover adds peach, a dark image edge, lift and zoom. |
+| Food safety | Both cards lift, gain a dark lower shadow and zoom the image slightly on hover. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
+| First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
 | Testimonials | Active card has a stroke. Show the next card partially, navigation arrows and smooth autoplay with a 3-second delay. No visible pause button here. WordPress displays up to eight approved reviews, stays still with one and hides the section with none. |
 | Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Keep the hover lift and shadow, without profile or volume overlays. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
@@ -90,9 +90,9 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
-### 2026-12-18 · Cream surfaces and shadow-only FSSAI hover
+### 2026-12-18 · Revert cream surfaces and shadow-only hover
 
-Set the global card token to the shared #F5EEE3 paper colour. Replaced white surface fills on product image boxes, search input, review arrows, cart controls, gallery tile/frame, reel-action badge and bag popup in `style.css`, `motion.css` and `preview/shop/bag.css`. Other pages inherit the shared cream colour, including recipe and contact cards. Both FSSAI cards now have identical #F5EEE3 resting/hover fills; hover or keyboard focus adds only the existing drop shadow, without movement or image scaling. Preserved contrast-critical white lettering/icons, artwork, intentionally coloured panels, other hover animations, the initial-only loader and connected routes. Bumped shared CSS versions on all six preview pages; bag stylesheet version 5. Static checks confirmed the single surface token, shadow-only FSSAI rules and version references. GitHub Pages preview only; WordPress staging not tested. Base main 4074fb9; sync via GitHub API.
+At the owner's request, reverted the entire preceding colour and hover change (0e92ffd), restoring all website files from 4074fb9 unchanged. Restored the earlier FSSAI resting fills, hover lift/zoom/colour and shadow, and the prior shared card and popup palette. Preserved all preceding homepage motion refinements, linked pages and initial-only loader. The revert uses the verified previous tree, with only this handoff entry added; existing history is retained. GitHub Pages preview only. Base main 0e92ffd; sync via GitHub API.
 
 
 
