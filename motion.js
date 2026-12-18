@@ -481,7 +481,7 @@
   stage('.hero-pouch', 'art');
   stage('.eyebrow, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 75);
-  stage('.safety-grid > .button, .safety-note, .social-profile > .button', 'rise');
+  stage('.safety-grid > .button, .safety-note, .social > .shell > .button', 'rise');
   stage('.feature', 'art');
   stage('.story-image', 'art');
   stage('.story-copy > .button', 'rise');

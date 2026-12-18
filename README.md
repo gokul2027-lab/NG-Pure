@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**18 December 2026 · Theme 1.3.39 · Homepage built locally · GitHub repository connected**
+**18 December 2026 · Theme 1.3.40 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -69,7 +69,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
 | Testimonials | Active card has a stroke. Show the next card partially, navigation arrows and smooth autoplay with a 3-second delay. No visible pause button here. WordPress displays up to eight approved reviews, stays still with one and hides the section with none. |
-| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Shared warm-gold journal layout, cream frames, editorial captions, hover lift and play affordance; no profile or volume overlays. Two-column touch layout. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
+| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Original centered green eyebrow, heading, yellow patterned background, four portrait covers and bottom CTA; cream image edge, small circular hover play icon, lift and shadow. No captions, profile or volume overlays. Small play icon stays visible on touch. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
 | Footer | Original icons and three-column desktop layout. “Native Goodness, Pure By Origin” loops right to left with one word space between repeats. |
 
 ## Git and progress routine
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-18 · Restore original Instagram layout and simplify cursor
+
+At the owner's request, restored the Instagram markup and original layout from c8dc1ff on Home, Our Story, Shop, Black Pepper detail, Contact and the WordPress homepage template. Kept the original section colors, centered heading and green eyebrow, full portrait covers, spacing and bottom CTA; removed the added editorial captions and split heading. The only refinements are warm cream image edges, a small cream/maroon circular play affordance, a gentler overlay and refined hover lift/shadow. Original reel URLs are unchanged. Replaced the custom arrow/hand with two small native circular cursor images (22 and 28 px canvases, exact center hotspots, cream halo with maroon and gold accents); no duplicate pointer, trailing follower, or cursor event listeners. Native text inputs, reduced-motion interactions, touch and forced-colors behavior remain supported. Updated shared styles, both motion scripts, six HTML asset versions and the homepage template; restored shared motion stylesheet from c8dc1ff. Node syntax, all six section structures, unique reel URLs, cache references and cursor SVG/hotspot checks passed. GitHub Pages preview only; live desktop verification follows publication. Base main 59a263b; GitHub API sync. No production or WooCommerce changes.
+
 
 ### 2026-12-18 · Branded cursor and Instagram journal
 
