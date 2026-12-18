@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Cart popup reference refinement
+
+Refined `preview/shop/bag.css` and `bag.js` against Cart pop up.png. Kept the centered modal, original pouch, homepage type and button treatment, plus-first quantity stepper and rounded dashed subtotal panel; sampled the subtotal background from the reference. Added an independently scrollable item list for larger bags, responsive short-screen layout, close-button feedback and robust shared triggers. Updated the asset version to v4 on the homepage, both story previews, both shop previews, Recipes and Contact so stale drawer CSS is not reused. Static preview only; the checkout button still shows an explicit demo notice, not a transaction. Node syntax, simulated open/close, quantity, totals, remove, empty and multi-product states, cross-page session persistence, detail quantity, and all seven pages' trigger/asset paths passed. Local browser rendering could not run because Chromium's executable is unavailable; verify the deployed Pages appearance. GitHub API sync to main (base 4f1f858); no production WordPress or ZIP update.
+
 ### 2026-12-18 · Cart positioning
 
 Corrected preview/shop/bag.css to override the full-height drawer inset and height in motion.css. Verified the cascade against the main styles after 85ffca3. Static preview sync to main, visual check pending.

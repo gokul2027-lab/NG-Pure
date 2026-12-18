@@ -8,19 +8,19 @@ cart.setAttribute('aria-labelledby', 'cart-title');
 cart.innerHTML = `
   <div class="bag-head">
     <h2 id="cart-title"></h2>
-    <button class="bag-close" aria-label="Close cart" autofocus>
+    <button type="button" class="bag-close" aria-label="Close cart" autofocus>
       <svg width="42%" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div data-lines></div>
   <div class="bag-blank">
     <p>Your bag is empty.</p>
-    <button class="button red has-arrow">Continue Browsing</button>
+    <button type="button" class="button red has-arrow">Continue Browsing</button>
   </div>
   <div class="bag-summary">
     <div class="bag-total" aria-live="polite">Subtotal <span data-status></span></div>
     <p class="bag-note">Shipping charges, applicable discounts and final order total will be calculated at checkout.</p>
-    <button class="button red has-arrow" data-checkout>Continue To Checkout</button>
+    <button type="button" class="button red has-arrow" data-checkout>Continue To Checkout</button>
     <p role="status" data-preview hidden>Checkout is unavailable in this preview. No order has been placed.</p>
   </div>`;
 cart.querySelector('.bag-close').onclick = cart.querySelector('.bag-blank button').onclick = () => cart.close();
@@ -36,7 +36,7 @@ cart.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom) cart.close();
 });
-const itemCount = document.querySelector('[data-cart-count]');
+const itemCounts = document.querySelectorAll('[data-cart-count]');
 const detail = document.querySelector('#preview-product');
 const lines = cart.querySelector('[data-lines]');
 const products = new Map();
@@ -97,6 +97,7 @@ catalog.forEach(([key, name, price]) => {
   }
   controls.append(step(1), count, step(-1));
   const remove = document.createElement('button');
+  remove.type = 'button';
   remove.className = 'bag-remove';
   remove.textContent = 'Remove';
   remove.setAttribute('aria-label', 'Remove ' + name);
@@ -115,9 +116,11 @@ catalog.forEach(([key, name, price]) => {
 document.querySelectorAll('[data-spice]').forEach(card => {
   const key = card.dataset.spice;
   const name = card.querySelector('h3').textContent;
-  const {price} = products.get(key);
+  const product = products.get(key);
+  if (!product) return;
+  const {price} = product;
   const link = card.querySelector('.product-visual');
-  if (link.getAttribute('href') !== '#preview-product') return;
+  if (!detail || link?.getAttribute('href') !== '#preview-product') return;
   link.onclick = event => {
     event.preventDefault();
     detail.querySelector('img').src = card.querySelector('img').src;
@@ -142,8 +145,10 @@ function updateCart() {
     sessionStorage.setItem(storageKey, JSON.stringify(quantities));
   } catch { /* The current page can still hold a cart when storage is disabled. */ }
   cart.classList.toggle('bag-empty', !units);
-  itemCount.hidden = !units;
-  itemCount.textContent = units;
+  itemCounts.forEach(count => {
+    count.hidden = !units;
+    count.textContent = units;
+  });
   preview.hidden = true;
   cart.querySelector('#cart-title').textContent = 'In Your Bag (' + String(units).padStart(2, '0') + (units === 1 ? ' Item)' : ' Items)');
   cart.querySelector('[data-status]').textContent = money(total);
@@ -152,24 +157,30 @@ function updateCart() {
 document.querySelectorAll('[data-add]').forEach(button => {
   button.addEventListener('click', () => {
     const key = button.dataset.add;
+    if (!products.has(key)) return;
     if (detail?.open) detail.close();
     const quantity = document.getElementById('pack-count');
     if (quantity && !quantity.reportValidity()) return;
     quantities[key] = (quantities[key] || 0) + (quantity ? quantity.valueAsNumber : 1);
     updateCart();
-    itemCount.classList.add('is-updated');
-    cart.showModal();
+    itemCounts.forEach(count => count.classList.add('is-updated'));
+    openBag();
   });
 });
-document.querySelector('.cart-link').addEventListener('click', event => {
-  event.preventDefault();
-  cart.showModal();
+function openBag() {
+  if (!cart.open) cart.showModal();
+}
+document.querySelectorAll('.cart-link').forEach(trigger => {
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    openBag();
+  });
 });
 cart.addEventListener('close', () => {
   preview.hidden = true;
-  itemCount.classList.remove('is-updated');
+  itemCounts.forEach(count => count.classList.remove('is-updated'));
 });
 
 updateCart();
-if (location.hash === '#preview-cart') cart.showModal();
+if (location.hash === '#preview-cart') openBag();
 })();
