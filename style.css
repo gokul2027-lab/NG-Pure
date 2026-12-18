@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.44
+Version: 1.3.45
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -635,4 +635,21 @@ html.ng-loading .ng-reel-follower,body:has(dialog[open]) .ng-reel-follower{displ
     content:"";position:absolute;inset:0;z-index:2;border-radius:0;background:transparent;
   }
   html .hero-carousel.has-floating-cta.is-hero-hovering .hero-cta-badge{cursor:none}
+}
+
+
+/* Desktop hover CTA: the hit area remains over the whole slide, but the
+   hidden circular link no longer counts towards the copy's vertical height. */
+@media(min-width:721px) and (min-height:501px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .hero-carousel.has-floating-cta .hero-layout{height:100%;align-items:center;padding-block:0}
+  .hero-carousel.has-floating-cta .hero-copy{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 0;
+    align-self:center;padding-block:0;
+  }
+  .hero-carousel.has-floating-cta .hero-copy p{margin-block-end:0}
+  .hero-carousel.has-floating-cta .hero-cta-badge{
+    align-self:start;justify-self:start;margin-block-start:12px;
+  }
+  /* Show a compact, in-place fallback on keyboard focus without moving the text. */
+  .hero-carousel.has-floating-cta .hero-cta-badge:focus-visible{width:clamp(72px,7vw,96px)}
 }

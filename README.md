@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.44 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.45 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -14,7 +14,7 @@ If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP i
 
 ## Resume here
 
-1. Check the current user request and any uncommitted edits before changing files. The theme now includes product hover images, heading animations and supporting text reveals.
+1. Check the current user request and any uncommitted edits before changing files. The theme includes product hover images and intentional slider, button and ticker motion. Scroll-triggered heading/section reveals are disabled.
 2. Compare the latest main branch with the local checkout before pushing. Keep index.html in sync with template-parts/home.html.
 3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
 
@@ -64,7 +64,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | Area | Expected behaviour |
 | --- | --- |
 | Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
-| Motion | Smooth downward section reveals and a continuous benefits ticker. Match slider navigation controls: mirrored rounded corners, cream/maroon surfaces, a gold edge, fine directional arrows and a short arrow glide. Respect reduced motion. |
+| Motion | Sections are immediately visible, without scroll-triggered reveals; keep the continuous benefits ticker and approved banner slider/hover motion. Match slider navigation controls: mirrored rounded corners, cream/maroon surfaces, a gold edge, fine directional arrows and a short arrow glide. Respect reduced motion. |
 | Food safety | Both cards rest at #F5EEE3 without a shadow. Hover or keyboard focus adds a dark lower shadow, 4 px lift and subtle 1.012 scale to the entire card; the colour and individual image scale remain unchanged. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Static section scrolling and centered banner copy
+
+At the owner's request, removed the automatic viewport-entry heading letter animations, paragraph fades, card/section rises and footer reveals in the shared root and About motion scripts and stylesheet. Sections are fully visible while scrolling; intentional hover, slider, ticker, safety cue, menu/dialog, loader and anchor navigation effects remain. Vertically centered the desktop homepage heading and description as one text group on all three slides, excluding the hidden floating CTA from the grid row's height and removing trailing paragraph spacing. Preserve the native full-slide link and the approved smooth floating button; keyboard focus gets a compact visible fallback without shifting copy. Touch, reduced-motion and compact layouts retain the in-flow CTA and existing product composition. Updated style.css, motion.css, both motion.js files and six preview asset cache versions; theme 1.3.45. Node syntax and markup/source checks passed; local Chromium executable unavailable, so rendered desktop center and click-area checks follow Pages publishing. No artwork, copy, product data or production WooCommerce changes. Base main 3cb554d; GitHub API sync.
+
 
 ### 2026-12-19 · Smooth badge and banner slider motion
 

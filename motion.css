@@ -129,7 +129,7 @@
   .values-grid article:hover { translate: 0 -4px; box-shadow: 0 2.73px 0 var(--edge), 0 12px 24px #2a200c12; }
 }
 
-/* Elements remain visible until the browser has registered a reveal observer. */
+/* Deliberate banner and safety cue animations; no scroll-triggered reveals. */
 @media (prefers-reduced-motion: no-preference) {
   /* Keep content and artwork in their original layout. Animate only the visible banner. */
   html:not(.ng-loading) .hero-carousel .hero:is(.is-current,.is-outgoing) .hero-copy :is(h1,h2) {
@@ -147,19 +147,7 @@
   }
   .safety-note-arrow { animation: ng-shop-pill-bob 3.8s ease-in-out infinite; }
   .safety-note:focus-visible .safety-note-arrow { animation: none; }
-  [data-motion-pending] {
-    opacity: var(--ng-opacity);
-    transform: translateY(var(--ng-rise)) scale(var(--ng-scale, 1));
-  }
-  [data-motion-pending]:focus-within { opacity: 1; transform: none; }
-  .motion-in {
-    animation: ng-reveal var(--ng-duration, 640ms) var(--motion-ease)
-      var(--ng-delay, 0ms) backwards;
-  }
-  .motion-in:focus-within { animation: none; }
-  [data-motion] { --ng-opacity: .25; --ng-rise: clamp(12px, 2.1vh, 24px); }
-  [data-motion="art"] { --ng-scale: .985; --ng-duration: 780ms; }
-  .footer-bottom[data-motion] { --ng-rise: 0px; }
+
 }
 
 @keyframes ng-banner-in {
@@ -378,8 +366,6 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 @media (max-width: 720px) {
   :root { scroll-padding-top: 84px; }
   .gallery-expand { width: 32px; height: 32px; font-size: 18px; }
-  [data-motion="left"],
-  [data-motion="right"] { --ng-shift: 0px; --ng-rise: 14px; }
 }
 
 @media (max-width: 600px) {
@@ -388,8 +374,6 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 
 @media print {
   .site-header { position: static; }
-  [data-motion-pending] { opacity: 1 !important; }
-  .motion-in { animation: none !important; }
 }
 
 .quality-repeat,
@@ -477,15 +461,6 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 
 @media (prefers-reduced-motion: reduce) { .product-visual::before, .product-visual img.product-hover-photo { transition: none; } }
 
-/* Only the starting frame is specified so each paragraph keeps its authored opacity. */
-@keyframes ng-copy-in {
-  from { opacity: 0; transform: translateY(10px); }
-}
-@media screen and (prefers-reduced-motion: no-preference) {
-  .ng-copy-in {
-    animation: ng-copy-in 560ms var(--motion-ease) var(--copy-delay, 220ms) backwards;
-  }
-}
 
 @media (max-width:720px) and (prefers-reduced-motion:no-preference){
   .is-looping .quality-strip{padding-inline:30px;gap:22px}
