@@ -6,7 +6,7 @@ body:has(#preview-cart[open]) .ng-cursor{display:none}
   --bag-radius:20px;
   inset:0;height:fit-content;width:min(554px,calc(100% - 24px));max-width:none;max-height:94dvh;
   margin:auto;padding:0;border:0;border-radius:var(--bag-radius);overflow:auto;
-  background:white;color:var(--ink);overscroll-behavior:contain;
+  background:var(--paper);color:var(--ink);overscroll-behavior:contain;
   box-shadow:0 22px 76px #24130842;text-align:left
 }
 /* Keep the reference header and subtotal visible while a long bag scrolls. */
