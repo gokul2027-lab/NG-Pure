@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.42 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.43 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Hover-following banner calls to action
+
+On desktop fine-mouse hover, the circular banner CTA is now a floating cursor badge, not a permanently visible button. The existing native link expands its transparent hit area across the active slide; the small centre arrow, rotating curved text, original three destinations, and banner layout are retained. The decorative follower never intercepts clicks, disappears outside the banner or over slide controls, and uses the active slide's wording. Autoplay pauses while the badge is visible so the click destination cannot unexpectedly change, and resumes when leaving. Touch, keyboard focus, reduced motion, forced colours and no-JS retain the in-flow circular CTA. Updated style.css, motion.css, motion.js and the shared cache references across six previews; theme 1.3.43. Node syntax, simulated follower lifecycle, hover pause/resume, slide navigation, link structure, SVG arrow and cache checks passed. Local Chromium launch failed because its executable is missing; deployed desktop interaction/visual check follows GitHub Pages publishing. No WooCommerce or production deployment. Base main cb17b19, GitHub API sync.
+
 
 ### 2026-12-19 · Circular banner calls to action
 

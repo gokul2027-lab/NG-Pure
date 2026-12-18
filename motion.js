@@ -566,12 +566,78 @@ ngVideoTrigger?.addEventListener('click', function () {
   const tracks = [...controls.querySelectorAll('[data-track]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reduced.matches, visible = true, current = 0, clock, start;
+  const fineHover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  const follower = document.createElement('span');
+  follower.className = 'ng-reel-follower ng-hero-follower';
+  follower.setAttribute('aria-hidden', 'true');
+  const badge = document.createElement('span');
+  badge.className = 'ng-reel-badge';
+  follower.append(badge);
+  document.body.append(follower);
+  let hovering = false, badgeLink = null, x = 0, y = 0;
+  function hideBadge() {
+    follower.classList.remove('is-visible');
+    root.classList.remove('is-hero-hovering');
+    if (hovering) {
+      hovering = false;
+      schedule();
+    }
+  }
+  function setHoverMode() {
+    root.classList.toggle('has-floating-cta', fineHover.matches);
+    hideBadge();
+  }
+  setHoverMode();
+  function moveBadge(event) {
+    if (!fineHover.matches || event.pointerType !== 'mouse') {
+      root.classList.remove('has-floating-cta');
+      return hideBadge();
+    }
+    root.classList.add('has-floating-cta');
+    if (document.hidden || document.documentElement.classList.contains('ng-loading') ||
+        document.querySelector('dialog[open]')) return hideBadge();
+    x = event.clientX;
+    y = event.clientY;
+    const link = document.elementFromPoint(x, y)?.closest('.hero.is-current .hero-cta-badge');
+    if (!link || !root.contains(link) || link.matches(':focus-visible')) return hideBadge();
+    if (badgeLink !== link) {
+      // Use the actual slide's wording; cloned text paths must have their own unique ID.
+      const svg = link.querySelector('svg').cloneNode(true);
+      const curve = svg.querySelector('defs path');
+      curve.id = 'ng-hero-floating-curve';
+      svg.querySelectorAll('textPath').forEach(path => path.setAttribute('href', '#' + curve.id));
+      badge.replaceChildren(svg);
+      badgeLink = link;
+    }
+    follower.style.setProperty('--reel-x', x + 'px');
+    follower.style.setProperty('--reel-y', y + 'px');
+    root.classList.add('is-hero-hovering');
+    follower.classList.add('is-visible');
+    if (!hovering) {
+      hovering = true;
+      schedule();
+    }
+  }
+  root.addEventListener('pointerover', moveBadge);
+  root.addEventListener('pointermove', moveBadge);
+  root.addEventListener('pointerleave', hideBadge);
+  root.addEventListener('pointercancel', hideBadge);
+  document.addEventListener('scroll', () => {
+    if (hovering && document.elementFromPoint(x, y)?.closest('.hero.is-current .hero-cta-badge') !== badgeLink) hideBadge();
+  }, {passive:true,capture:true});
+  document.addEventListener('keydown', hideBadge, true);
+  document.addEventListener('visibilitychange', hideBadge);
+  window.addEventListener('blur', hideBadge);
+  window.addEventListener('resize', hideBadge);
+  window.addEventListener('pageshow', hideBadge);
+  fineHover.addEventListener('change', setHoverMode);
   function schedule() {
     if (!clock) return;
-    if (running && visible && !document.hidden && !document.documentElement.classList.contains('ng-loading')) clock.play();
+    if (running && visible && !hovering && !document.hidden && !document.documentElement.classList.contains('ng-loading')) clock.play();
     else clock.pause();
   }
   function show(index) {
+    hideBadge();
     clock?.cancel();
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
@@ -609,6 +675,7 @@ ngVideoTrigger?.addEventListener('click', function () {
     }
   });
   root.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') { root.classList.remove('has-floating-cta'); hideBadge(); }
     start = e.isPrimary && e.pointerType === 'touch' && !e.target.closest('button,a')
       ? {id:e.pointerId, x:e.clientX, y:e.clientY} : null;
   });
