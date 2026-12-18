@@ -207,6 +207,111 @@
   line-height: 1;
 }
 
+
+/* NG Pure custom slider navigation: mirrored soft corners, warm paper and
+   maroon surfaces, a fine gold edge and a hand-drawn two-part arrow. */
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next]) {
+  --ng-arrow-dir: 1;
+  --ng-arrow-turn: 45deg;
+  --ng-arrow-glide: 0px;
+  --ng-arrow-fill: var(--paper);
+  --ng-arrow-hover: #f2d9a7;
+  --ng-arrow-ink: var(--maroon);
+  --ng-arrow-shape: 17px 17px 17px 7px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #cfa763;
+  border-radius: var(--ng-arrow-shape);
+  background: var(--ng-arrow-fill);
+  color: var(--ng-arrow-ink);
+  box-shadow: inset 0 1px 0 #fff4, 0 4px 14px #2a200c26;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 220ms var(--motion-ease), border-color 220ms ease,
+    color 220ms ease, box-shadow 240ms ease, scale 240ms var(--motion-ease);
+}
+:is(.feature-arrow.feature-prev, [data-review-prev], .icon-button[data-gallery-prev], .origin-controls button:first-child) {
+  --ng-arrow-dir: -1;
+  --ng-arrow-turn: 225deg;
+}
+:is(.feature-arrow.feature-next, [data-review-next], .icon-button[data-gallery-next], .origin-controls button:last-child) {
+  --ng-arrow-fill: var(--maroon);
+  --ng-arrow-hover: var(--red);
+  --ng-arrow-ink: var(--paper);
+  --ng-arrow-shape: 17px 17px 7px 17px;
+}
+/* Draw the shaft and head in CSS, without changing any button labels or actions. */
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next])::before,
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next])::after {
+  content: "";
+  display: block;
+  grid-area: 1 / 1;
+  pointer-events: none;
+  translate: var(--ng-arrow-glide) 0;
+  transition: translate 260ms var(--motion-ease);
+}
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next])::before {
+  width: 20px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateX(calc(var(--ng-arrow-dir) * -1.5px));
+}
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next])::after {
+  width: 9px;
+  height: 9px;
+  border-top: 1.6px solid currentColor;
+  border-right: 1.6px solid currentColor;
+  border-radius: 0 1.2px 0 0;
+  transform: translateX(calc(var(--ng-arrow-dir) * 3px)) rotate(var(--ng-arrow-turn));
+}
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next]):focus-visible {
+  outline: 2px solid #be8b31;
+  outline-offset: 3px;
+  background: var(--ng-arrow-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next]):not(:disabled):hover {
+    background: var(--ng-arrow-hover);
+    border-color: #d4a350;
+    box-shadow: inset 0 1px 0 #fff3, 0 7px 18px #2a200c33;
+    --ng-arrow-glide: calc(var(--ng-arrow-dir) * 2px);
+    scale: 1.045;
+  }
+}
+:is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next]):not(:disabled):active {
+  scale: .96;
+  box-shadow: 0 2px 6px #2a200c26;
+}
+.gallery-controls .icon-button:is(:hover,:active) { translate: none; }
+@media (max-width: 720px) {
+  :is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next]) {
+    width: 44px;
+    height: 44px;
+    --ng-arrow-shape: 15px 15px 15px 6px;
+  }
+  :is(.feature-arrow.feature-next, [data-review-next], .icon-button[data-gallery-next], .origin-controls button:last-child) {
+    --ng-arrow-shape: 15px 15px 6px 15px;
+  }
+}
+@media (max-width: 1000px), (max-height: 500px) {
+  .hero-controls .feature-arrow { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next]) {
+    transition: none;
+    scale: 1 !important;
+    --ng-arrow-glide: 0px !important;
+  }
+  :is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next])::before,
+  :is(.feature-arrow, [data-review-prev], [data-review-next], .icon-button[data-gallery-prev], .icon-button[data-gallery-next])::after { transition: none; }
+}
+
 .gallery-dialog {
   width: min(390px, calc(100% - 24px));
   max-height: calc(100dvh - 24px);

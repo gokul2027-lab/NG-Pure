@@ -83,9 +83,7 @@
 .origin-landscape{grid-area:2/1/4/2;width:23.15cqw;height:17.36cqw;margin:2.25cqw 0 0 .6cqw;transform:rotate(-5deg)}
 .origin-portrait{grid-area:1/3/4/4;justify-self:end;width:15.1cqw;height:25.1cqw;margin:1.3cqw 1cqw 0 0;object-position:56% center;transform:rotate(5deg)}
 .origin-controls{grid-area:3/2;justify-self:end;display:flex;gap:1.35cqw}
-.origin-controls .feature-arrow{position:static;transform:none;grid-area:auto;width:clamp(40px,3.9cqw,46px);height:auto;aspect-ratio:1}
-.origin-controls button:first-child::before{transform:rotate(180deg)}
-.origin-controls button:last-child{background:var(--yellow)}
+.origin-controls .feature-arrow{position:static;transform:none;grid-area:auto;width:clamp(44px,4.4cqw,52px);height:48px}
 @media(prefers-reduced-motion:no-preference){
   .origin-slide:not([hidden])>*{animation:origin-in .35s ease-out}
   @keyframes origin-in{from{opacity:0;translate:0 6px}}
@@ -104,7 +102,7 @@
   .origin-landscape{grid-area:2/1;width:43cqw;height:32.25cqw}
   .origin-portrait{grid-area:1/2/3/3;align-self:center;width:32cqw;height:53cqw;margin-right:3cqw}
   .origin-controls{grid-area:4/1/5/-1;gap:14px}
-  .origin-controls .feature-arrow{width:44px}
+  .origin-controls .feature-arrow{width:44px;height:44px}
   .origin-body img{border-radius:12px}
 }
 @container(max-width:410px){

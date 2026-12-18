@@ -64,7 +64,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | Area | Expected behaviour |
 | --- | --- |
 | Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
-| Motion | Smooth downward section reveals and a continuous benefits ticker. Respect reduced motion. |
+| Motion | Smooth downward section reveals and a continuous benefits ticker. Match slider navigation controls: mirrored rounded corners, cream/maroon surfaces, a gold edge, fine directional arrows and a short arrow glide. Respect reduced motion. |
 | Food safety | Both cards rest at #F5EEE3 without a shadow. Hover or keyboard focus adds a dark lower shadow, 4 px lift and subtle 1.012 scale to the entire card; the colour and individual image scale remain unchanged. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-18 · Custom NG Pure carousel navigation
+
+Replaced the old circular previous/next controls in the homepage hero and featured product, review controls, gallery navigation and Our Story origin slider with a shared custom CSS design: mirrored soft corners, cream previous and maroon next surfaces, a fine gold edge, slimmer two-part CSS arrow, subtle scale and directional glide on fine-pointer hover. Keyboard focus remains visible; reduced motion disables the scale and glide. Controls retain 44 px minimum touch dimensions and the existing desktop/mobile placement, accessible labels and JS behaviour. The CTA arrows, progress tracks, initial-only loader, FSSAI hover, website palette and other layouts remain unchanged. Updated `style.css`, `motion.css`, `preview/our-story/about.css` and CSS references on six previews; no JS changes. Source checks passed; live visual and interaction review follows deployment. Base main af6093b; sync via GitHub API. No WordPress production deployment.
+
 
 ### 2026-12-18 · FSSAI-only card colour and hover refinement
 
