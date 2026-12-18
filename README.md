@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · In Your Bag design
+
+Updated preview/shop/bag.css and bag.js for the supplied cart reference. Bumped both asset versions in index.html and preview/{our-story/{index,about},shop/{index,black-pepper},contact/index,recipes/index}.html. Added the item count, weight for pepper, plus-first stepper, full-line removal and dashed subtotal panel. Checkout displays a preview notice pending integration. Static Pages update for main only. Checked localhost asset delivery, Node syntax and simulated quantity, removal and subtotal changes. Verify rendering on Pages after sync.
+
 ### 2026-12-18 · Shared cart popup
 
 GitHub Pages preview on main. Consolidated cart markup, session state, quantity controls and product thumbnails in preview/shop/bag.js and bag.css. Updated index.html, preview/our-story/{about,index}.html, preview/shop/{index,black-pepper}.html, preview/recipes/index.html and preview/contact/index.html to use in-page bag buttons. No cart route, real orders or WooCommerce changes. Verified script syntax, matching triggers and relative asset paths. Browser interaction and session continuity to be checked on deployment.

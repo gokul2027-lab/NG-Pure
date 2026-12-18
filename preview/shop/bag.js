@@ -6,15 +6,29 @@ cart.id = 'preview-cart';
 cart.className = 'dialog';
 cart.setAttribute('aria-labelledby', 'cart-title');
 cart.innerHTML = `
-  <form method="dialog">
-    <button class="bag-close" aria-label="Close cart" autofocus>&times;</button>
-    <h2 id="cart-title">Your Cart</h2>
-    <p data-cart-added hidden role="status"></p>
-    <div data-lines></div>
-    <p data-status aria-live="polite"></p>
-    <p class="bag-note">Preview only. Prices are illustrative.</p>
+  <div class="bag-head">
+    <h2 id="cart-title"></h2>
+    <button class="bag-close" aria-label="Close cart" autofocus>
+      <svg width="42%" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div data-lines></div>
+  <div class="bag-blank">
+    <p>Your bag is empty.</p>
     <button class="button red has-arrow">Continue Browsing</button>
-  </form>`;
+  </div>
+  <div class="bag-summary">
+    <div class="bag-total" aria-live="polite">Subtotal <span data-status></span></div>
+    <p class="bag-note">Shipping charges, applicable discounts and final order total will be calculated at checkout.</p>
+    <button class="button red has-arrow" data-checkout>Continue To Checkout</button>
+    <p role="status" data-preview hidden>Checkout is unavailable in this preview. No order has been placed.</p>
+  </div>`;
+cart.querySelector('.bag-close').onclick = cart.querySelector('.bag-blank button').onclick = () => cart.close();
+const preview = cart.querySelector('[data-preview]');
+cart.querySelector('[data-checkout]').onclick = () => {
+  preview.hidden = false;
+  preview.scrollIntoView({ block: 'nearest' });
+};
 document.body.append(cart);
 cart.addEventListener('click', event => {
   if (event.target !== cart) return;
@@ -25,7 +39,6 @@ cart.addEventListener('click', event => {
 const itemCount = document.querySelector('[data-cart-count]');
 const detail = document.querySelector('#preview-product');
 const lines = cart.querySelector('[data-lines]');
-const addedNotice = cart.querySelector('[data-cart-added]');
 const products = new Map();
 const storageKey = 'ngPurePreviewCart';
 function readBag(fallback = {}) {
@@ -52,8 +65,18 @@ const catalog = [
 ];
 catalog.forEach(([key, name, price]) => {
   const row = document.createElement('div');
-  row.className = 'cart-controls';
+  row.className = 'bag-row';
   const label = document.createElement('strong');
+  const info = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = key === 'pepper' ? 'Black pepper (100g) : Essential spice for Indian cooking' : name;
+  info.append(title);
+  if (key === 'pepper') {
+    const weight = document.createElement('span');
+    weight.textContent = '100 g';
+    info.append(weight);
+  }
+  info.append(label);
   const photo = document.createElement('img');
   photo.alt = '';
   photo.src = new URL(key === 'pepper' ? 'pepper-pouch.svg' : key + '.jpg', assetBase);
@@ -67,14 +90,25 @@ catalog.forEach(([key, name, price]) => {
     button.setAttribute('aria-label', (delta > 0 ? 'Add one ' : 'Remove one ') + name);
     button.onclick = () => {
       quantities[key] = Math.max(0, quantities[key] + delta);
-      addedNotice.hidden = true;
       updateCart();
       if (row.hidden) cart.querySelector('button').focus();
     };
     return button;
   }
-  controls.append(step(-1), count, step(1));
-  row.append(photo, label, controls);
+  controls.append(step(1), count, step(-1));
+  const remove = document.createElement('button');
+  remove.className = 'bag-remove';
+  remove.textContent = 'Remove';
+  remove.setAttribute('aria-label', 'Remove ' + name);
+  remove.onclick = () => {
+    delete quantities[key];
+    updateCart();
+    cart.querySelector('.bag-close').focus();
+  };
+  const actions = document.createElement('div');
+  actions.className = 'bag-actions';
+  actions.append(controls, remove);
+  row.append(photo, info, actions);
   lines.append(row);
   products.set(key, {name, price, row, count, label});
 });
@@ -99,7 +133,7 @@ function updateCart() {
   products.forEach(({name, price, row, count, label}, key) => {
     const qty = quantities[key] || 0;
     row.hidden = !qty;
-    label.textContent = name + ' \u00b7 ' + money(price * qty);
+    label.textContent = money(price * qty);
     count.textContent = qty;
     total += price * qty;
     units += qty;
@@ -110,7 +144,9 @@ function updateCart() {
   cart.classList.toggle('bag-empty', !units);
   itemCount.hidden = !units;
   itemCount.textContent = units;
-  cart.querySelector('[data-status]').textContent = units ? 'Subtotal ' + money(total) : 'Your cart is empty.';
+  preview.hidden = true;
+  cart.querySelector('#cart-title').textContent = 'In Your Bag (' + String(units).padStart(2, '0') + (units === 1 ? ' Item)' : ' Items)');
+  cart.querySelector('[data-status]').textContent = money(total);
 }
 
 document.querySelectorAll('[data-add]').forEach(button => {
@@ -121,18 +157,18 @@ document.querySelectorAll('[data-add]').forEach(button => {
     if (quantity && !quantity.reportValidity()) return;
     quantities[key] = (quantities[key] || 0) + (quantity ? quantity.valueAsNumber : 1);
     updateCart();
-    addedNotice.textContent = products.get(key).name + ' added to cart';
-    addedNotice.hidden = false;
     itemCount.classList.add('is-updated');
     cart.showModal();
   });
 });
 document.querySelector('.cart-link').addEventListener('click', event => {
   event.preventDefault();
-  addedNotice.hidden = true;
   cart.showModal();
 });
-cart.addEventListener('close', () => itemCount.classList.remove('is-updated'));
+cart.addEventListener('close', () => {
+  preview.hidden = true;
+  itemCount.classList.remove('is-updated');
+});
 
 updateCart();
 if (location.hash === '#preview-cart') cart.showModal();
