@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Contact layout fidelity
+
+Updated preview/contact/index.html and contact.css on the main GitHub Pages preview. Corrected the shared heading selector conflict, matched the 1440px design proportions, form and icon colours, regular Playfair type and contact card spacing. The email card uses the dotted address shown in the supplied design, with the footer and form retaining their existing spelling. Kept the homepage navigation, motion, reel behaviour and footer. Local HTTP assets and links, field count and reel count passed. No production theme changes. Mailto still requires the visitor to send the draft.
+
 ### 2026-12-18 · Contact design revision
 
 Revised preview/contact/index.html, contact.css and contact.js against Contact page.png, with flourish.webp and sprig.webp from that export. Added the homepage Instagram section and direct WhatsApp, phone and email cards. Kept the footer email spelling and the secondary phone from the design. Five required fields prepare a mailto draft. Static preview on design/contact only. Local HTTP links, assets, field count, script syntax and mock email encoding passed. Verify WhatsApp availability, visual layout and real email client handling before launch.
