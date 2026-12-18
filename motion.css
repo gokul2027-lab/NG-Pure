@@ -1,7 +1,7 @@
 /* Homepage interactions share the storefront's existing palette and typography. */
 :root {
-  --motion-ease: cubic-bezier(.22, .75, .25, 1);
-  --hover-time: 190ms;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --hover-time: 240ms;
   scroll-padding-top: 105px;
   scrollbar-gutter: stable;
 }
@@ -15,7 +15,7 @@
 }
 
 .admin-bar .site-header { top: 32px; }
-.site-header.is-scrolled { box-shadow: 0 6px 22px #2a200c15; }
+.site-header.is-scrolled { box-shadow: 0 8px 30px #2a200c12; }
 
 .desktop-nav a {
   display: inline-block;
@@ -49,11 +49,11 @@
   translate: 0 -3px;
 }
 
-.values-grid article { transition: translate 250ms var(--motion-ease); }
+.values-grid article { transition: translate 300ms var(--motion-ease), box-shadow 300ms var(--motion-ease); }
 .safety-card,
 .gallery-tile {
   transition: translate 250ms var(--motion-ease), box-shadow 250ms ease,
-    border-color 250ms ease;
+    border-color 250ms ease, background-color 300ms ease;
 }
 
 .product-visual,
@@ -63,7 +63,10 @@
 .safety-photo,
 .gallery-tile img { transition: scale 430ms var(--motion-ease); }
 
-.gallery-tile:focus-visible { translate: 0 -4px; box-shadow: 0 4px 0 var(--maroon); }
+.gallery-tile:focus-visible { translate: 0 -4px; box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c1a; }
+.safety-card:has(:focus-visible) { translate: 0 -4px; background: var(--peach); box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c12; }
+.safety-card:has(:focus-visible) .safety-photo { scale: 1.04; }
+.button.has-arrow::after { transition: translate var(--hover-time) var(--motion-ease); }
 
 .catalog-grid .product:has(:focus-visible) .product-visual img,
 .gallery-tile:focus-visible img { scale: 1.04; }
@@ -91,6 +94,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cart-link:hover { background: var(--peach); }
+  .button:not(:disabled):not([aria-disabled="true"]):hover {
+    translate: 0 -2px;
+    box-shadow: 0 5px 14px #2a200c26;
+  }
+  .button.has-arrow:not(:disabled):hover::after { translate: 3px 0; }
   .icon-button:not(:disabled):hover {
     translate: 0 -2px;
     box-shadow: 0 6px 12px #2a200c29;
@@ -107,22 +115,36 @@
   }
   .gallery-tile:hover {
     translate: 0 -4px;
-    box-shadow: 0 4px 0 var(--maroon);
+    box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c1a;
   }
   .catalog-grid .product:hover .product-visual img { scale: 1.055; }
   .safety-card:hover {
     translate: 0 -4px;
-    box-shadow: 0 3px 0 var(--maroon);
+    background: var(--peach);
+    box-shadow: 0 3px 0 var(--maroon), 0 12px 26px #2a200c12;
   }
 
   .gallery-tile:hover img,
   .safety-card:hover .safety-photo { scale: 1.04; }
 
-  .values-grid article:hover { translate: 0 -5px; }
+  .values-grid article:hover { translate: 0 -4px; box-shadow: 0 2.73px 0 var(--edge), 0 12px 24px #2a200c12; }
 }
 
 /* Elements remain visible until the browser has registered a reveal observer. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep content and artwork in their original layout. Animate only the visible banner. */
+  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy :is(h1,h2) {
+    animation: ng-banner-in 780ms var(--motion-ease) both;
+  }
+  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy p {
+    animation: ng-banner-in 760ms var(--motion-ease) 110ms both;
+  }
+  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy .button {
+    animation: ng-banner-in 700ms var(--motion-ease) 210ms both;
+  }
+  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-pouch {
+    animation: ng-banner-art 950ms var(--motion-ease) 50ms both;
+  }
   .safety-note-arrow { animation: ng-shop-pill-bob 3.8s ease-in-out infinite; }
   .safety-note:focus-visible .safety-note-arrow { animation: none; }
   [data-motion-pending] {
@@ -131,13 +153,23 @@
   }
   [data-motion-pending]:focus-within { opacity: 1; transform: none; }
   .motion-in {
-    animation: ng-reveal var(--ng-duration, 780ms) var(--motion-ease)
+    animation: ng-reveal var(--ng-duration, 640ms) var(--motion-ease)
       var(--ng-delay, 0ms) backwards;
   }
   .motion-in:focus-within { animation: none; }
-  [data-motion] { --ng-opacity: .12; --ng-rise: clamp(18px, 3vh, 32px); }
-  [data-motion="art"] { --ng-scale: .98; --ng-duration: 850ms; }
+  [data-motion] { --ng-opacity: .25; --ng-rise: clamp(12px, 2.1vh, 24px); }
+  [data-motion="art"] { --ng-scale: .985; --ng-duration: 780ms; }
   .footer-bottom[data-motion] { --ng-rise: 0px; }
+}
+
+@keyframes ng-banner-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { transform: none; }
+}
+
+@keyframes ng-banner-art {
+  from { opacity: 0; transform: translateY(12px) scale(.975); }
+  to { transform: none; }
 }
 
 @keyframes ng-shop-pill-bob {
@@ -263,7 +295,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
     position: relative;
   }
 
-  .is-looping .quality-window { overflow: hidden; }
+  .is-looping .quality-window { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent); }
 
   .is-looping .quality-track {
     display: flex;
@@ -333,6 +365,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
     scale: 1 !important;
   }
 
+  .button.has-arrow::after { transition: none; translate: none !important; }
   .mobile-nav[open] nav, .gallery-dialog[open], #preview-cart[open],
   #preview-information[open], .cart-count.is-updated { animation: none; }
 }
@@ -345,9 +378,8 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .ng-copy-in {
-    animation: ng-copy-in 580ms cubic-bezier(.22,.75,.25,1) var(--copy-delay, 360ms) backwards;
+    animation: ng-copy-in 560ms var(--motion-ease) var(--copy-delay, 220ms) backwards;
   }
-  .hero-copy > .button[data-motion] { --ng-delay: 620ms !important; }
 }
 
 @media (max-width:720px) and (prefers-reduced-motion:no-preference){

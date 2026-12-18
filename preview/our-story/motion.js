@@ -420,14 +420,14 @@
     // If a tight line would wrap differently, reveal the intact heading instead.
     if (title.offsetHeight !== height || title.scrollWidth > title.clientWidth + 2) {
       restore();
-      title.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
-        {duration:650,easing:'ease-out'});
+      title.animate([{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'none'}],
+        {duration:620,easing:'cubic-bezier(.22,1,.36,1)'});
       return;
     }
-    const stagger = Math.min(30, 680 / Math.max(1, letters.length - 1));
+    const stagger = Math.min(18, 330 / Math.max(1, letters.length - 1));
     const animations = letters.map((glyph, i) => glyph.animate(
-      [{transform:'scale(0)'}, {transform:'scale(1)'}],
-      {duration:400, delay:i * stagger, easing:'cubic-bezier(.175,.885,.32,1.6)', fill:'backwards'}
+      [{opacity:0, transform:'translateY(.28em)'}, {opacity:1, transform:'none'}],
+      {duration:530, delay:i * stagger, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}
     ));
     activeTitles.set(title, () => animations.forEach(animation => animation.cancel()));
     Promise.allSettled(animations.map(animation => animation.finished)).then(restore);
@@ -443,57 +443,65 @@
       const copy = title.nextElementSibling;
       const paragraphs = copy?.matches('p') ? [copy] :
         title.closest('.story')?.querySelectorAll('.story-copy > p') || [];
-      const delay = Math.min(540, title.textContent.replace(/\s/g, '').length * 20);
+      const delay = Math.min(280, 100 + title.textContent.replace(/\s/g, '').length * 7);
       paragraphs.forEach((paragraph, index) => {
-        paragraph.style.setProperty('--copy-delay', (delay + index * 85) + 'ms');
+        paragraph.style.setProperty('--copy-delay', (delay + index * 65) + 'ms');
         paragraph.classList.add('ng-copy-in');
       });
     }
   }, { threshold: 0.12 });
-  document.querySelectorAll('main h1, main h2').forEach(title => titleObserver.observe(title));
+  document.querySelectorAll('main h1, main h2').forEach(title => {
+    if (!title.closest('.hero-carousel')) titleObserver.observe(title);
+  });
 
+  // Reveal each element just once. Scrolling back or jumping to a section
+  // keeps already-viewed content in its fully visible state.
+  function release(element, animate = true) {
+    element.removeAttribute('data-motion-pending');
+    if (animate) element.classList.add('motion-in');
+    revealObserver.unobserve(element);
+  }
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      const el = entry.target;
-      if (entry.isIntersecting) {
-        if (!el.hasAttribute('data-motion-pending')) return;
-        el.removeAttribute('data-motion-pending');
-        el.classList.add('motion-in');
-      } else if (entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) {
-        // Re-arm only below the viewport so scrolling back up stays readable.
-        el.classList.remove('motion-in');
-        el.setAttribute('data-motion-pending', '');
-      } else {
-        // A jump link or a fast scroll can skip the entire viewport.
-        el.removeAttribute('data-motion-pending');
-        el.classList.remove('motion-in');
+      if (entry.isIntersecting) release(entry.target, entry.target.hasAttribute('data-motion-pending'));
+      else if (entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0)) {
+        release(entry.target, false);
       }
     });
-  }, { threshold: 0 });
+  }, { threshold: 0.01 });
 
   function stage(selector, direction, step = 0) {
     document.querySelectorAll(selector).forEach((element, index) => {
+      if (element.closest('.hero-carousel')) return;
       element.dataset.motion = direction;
       element.style.setProperty('--ng-delay', Math.min(index, 3) * step + 'ms');
       const bounds = element.getBoundingClientRect();
-      if (bounds.top >= 0) element.setAttribute('data-motion-pending', '');
-      revealObserver.observe(element);
+      if (bounds.bottom > 0) {
+        // Avoid flashing already-visible elements when JS loads or history is restored.
+        if (bounds.top >= window.innerHeight) element.setAttribute('data-motion-pending', '');
+        revealObserver.observe(element);
+      }
     });
   }
+  document.addEventListener('focusin', event => {
+    const pending = event.target.closest('[data-motion-pending]');
+    if (pending) release(pending, false);
+  });
 
   stage('.hero-copy > .button', 'rise');
-  stage('.about-still', 'art', 65);
   stage('.hero-pouch', 'art');
-  stage('.quality-ticker, .section-intro, .footer-banner, .footer-bottom', 'rise');
-  stage('.safety-card', 'rise', 85);
+  stage('.about-still', 'art', 65);
+  stage('.eyebrow, .footer-banner, .footer-bottom', 'rise');
+  stage('.safety-card', 'rise', 75);
   stage('.safety-grid > .button, .safety-note, .social > .shell > .button', 'rise');
   stage('.feature', 'art');
-  stage('.story > div', 'rise', 90);
-  stage('.reviews > div', 'rise', 90);
-  stage('.catalog-grid > *', 'rise', 65);
-  stage('.values-grid > *', 'rise', 65);
-  stage('.gallery-tile', 'art', 65);
-  stage('.footer-content > *', 'rise', 55);
+  stage('.story-image', 'art');
+  stage('.story-copy > .button', 'rise');
+  stage('.review-window, .review-controls', 'rise', 65);
+  stage('.catalog-grid > *', 'rise', 55);
+  stage('.values-grid > *', 'rise', 55);
+  stage('.gallery-tile', 'art', 55);
+  stage('.footer-content > *', 'rise', 45);
 
   reducedMotion.addEventListener('change', event => {
     if (event.matches) {
