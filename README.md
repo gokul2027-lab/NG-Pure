@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Contact Us preview
+
+Prepared design/contact from main a155e69. Added preview/contact/index.html, contact.css and contact.js. Updated desktop, mobile and footer Contact links in index.html, preview/our-story/about.html, preview/shop/index.html, preview/shop/black-pepper.html and preview/recipes/index.html. Reuses homepage styles, artwork, footer details and motion. Form opens a mailto draft and does not deliver messages directly. Local HTTP link and asset checks, JS syntax and simulated draft encoding passed. Visual review, mobile validation and real email app testing pending. No production or WordPress changes.
+
 ### 2026-12-18 · Four recipe cards
 
 Updated preview/recipes/index.html, recipes.css and recipes.js for the GitHub Pages preview on main. Reused homepage catalog grid, cards, hover and buttons. Added the featured Kerala Pepper Chicken as the fourth listing. Images and buttons open the same recipe dialogs. Local asset paths, card count, dialog targets and JS syntax checked. Repeated rasam imagery and recipe drafts still need review. No WordPress theme changes.
