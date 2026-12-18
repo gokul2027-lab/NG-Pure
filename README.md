@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**16 December 2026 · Theme 1.3.30 · Homepage built locally · GitHub repository connected**
+**18 December 2026 · Theme 1.3.39 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -69,7 +69,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
 | Testimonials | Active card has a stroke. Show the next card partially, navigation arrows and smooth autoplay with a 3-second delay. No visible pause button here. WordPress displays up to eight approved reviews, stays still with one and hides the section with none. |
-| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Keep the hover lift and shadow, without profile or volume overlays. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
+| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Shared warm-gold journal layout, cream frames, editorial captions, hover lift and play affordance; no profile or volume overlays. Two-column touch layout. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
 | Footer | Original icons and three-column desktop layout. “Native Goodness, Pure By Origin” loops right to left with one word space between repeats. |
 
 ## Git and progress routine
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-18 · Branded cursor and Instagram journal
+
+Replaced the lagging decorative pointer follower in both motion scripts with a native-hotspot cream-outlined maroon arrow and matching gold-accented hand cursor on fine-pointer devices. Native text inputs, disabled controls, touch and forced-colors modes retain appropriate browser feedback. Redesigned the shared Instagram section on Home, Our Story, Shop, Black Pepper detail, Contact and the WordPress homepage template: softer golden grain, left-aligned editorial heading, profile CTA, four cream-framed covers with concise captions, hover-only desktop play affordance, small touch play icon, and a two-column narrow layout. Preserve reel images, four original external URLs and profile CTA; do not imply a live feed. Updated shared CSS, both scripts, six preview asset references, template and theme version 1.3.39. Node syntax, HTML structure, image decode and link/path checks passed. Local browser launch is unavailable (Chromium executable missing); visual review follows GitHub Pages deployment. Base main c8dc1ff; GitHub API sync. No WordPress production deployment or WooCommerce changes.
+
 
 ### 2026-12-18 · Custom NG Pure carousel navigation
 

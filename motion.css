@@ -71,7 +71,7 @@
 .catalog-grid .product:has(:focus-visible) .product-visual img,
 .gallery-tile:focus-visible img { scale: 1.04; }
 
-.gallery-tile {
+.gallery-tile:not(.social-grid .gallery-tile) {
   position: relative;
   display: block;
   border-radius: 7.143% / 4.016%;
@@ -79,7 +79,7 @@
   color: var(--ink);
 }
 
-.gallery-expand {
+.gallery-expand:not(.social-grid .gallery-expand) {
   position: absolute;
   inset: 0;
   pointer-events: none;

@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.38
+Version: 1.3.39
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -412,10 +412,20 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 .ng-video-popup button:hover{background:var(--red);color:white}
 
 /* The ring follows the mouse without intercepting links or obscuring the pointer. */
-.ng-cursor{position:fixed;inset:0 auto auto 0;width:0;height:0;pointer-events:none;z-index:9999}
-.ng-cursor::before{content:"";display:block;position:absolute;left:-15px;top:-15px;width:30px;height:30px;border:1.5px solid var(--red);border-radius:50%;box-shadow:0 0 0 1px #fff8;opacity:.72;transition:transform .2s ease-out,border-color .2s ease,background-color .2s ease}
-.ng-cursor.is-link::before{transform:scale(1.45);border-color:#dba124;background-color:#ffc10714}
-body:has(dialog[open]) .ng-cursor{display:none}
+/* A native-hotspot brand cursor: no trailing ring, DOM follower or event listener. */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  html {
+    --ng-arrow-cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%2228%22%20viewBox%3D%220%200%2026%2028%22%3E%3Cpath%20d%3D%22M3%202.5%2022%2015%2013%2016.1%2017%2023.9%2012.8%2026%208.7%2017.8%203%2023Z%22%20fill%3D%22%237a140c%22%20stroke%3D%22%2335120c%22%20stroke-width%3D%222.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3%202.5%2022%2015%2013%2016.1%2017%2023.9%2012.8%2026%208.7%2017.8%203%2023Z%22%20fill%3D%22%237a140c%22%20stroke%3D%22%23f5eee3%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 3;
+    --ng-hand-cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2231%22%20viewBox%3D%220%20-1%2028%2031%22%3E%3Cpath%20d%3D%22M9.3%203a2.1%202.1%200%200%201%204.2%200v9l1.5-1.5a2.2%202.2%200%200%201%203.7%201.5l.8-.6a2.2%202.2%200%200%201%203.4%201.8%202.2%202.2%200%200%201%203%202.1v4.3c0%203.8-1.7%206.3-3%208H12c-1.1-2.8-2.6-4.6-5.7-8l-2.4-2.5a2.2%202.2%200%200%201%203.1-3l2.3%202.1Z%22%20fill%3D%22%237a140c%22%20stroke%3D%22%2335120c%22%20stroke-width%3D%222.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9.3%203a2.1%202.1%200%200%201%204.2%200v9l1.5-1.5a2.2%202.2%200%200%201%203.7%201.5l.8-.6a2.2%202.2%200%200%201%203.4%201.8%202.2%202.2%200%200%201%203%202.1v4.3c0%203.8-1.7%206.3-3%208H12c-1.1-2.8-2.6-4.6-5.7-8l-2.4-2.5a2.2%202.2%200%200%201%203.1-3l2.3%202.1Z%22%20fill%3D%22%237a140c%22%20stroke%3D%22%23f5eee3%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%2023.5h9%22%20stroke%3D%22%23eeb54b%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 11 3;
+    cursor:var(--ng-arrow-cursor),auto;
+  }
+  html :is(a[href],button:enabled,summary,[role="button"]):not([aria-disabled="true"]) {
+    cursor:var(--ng-hand-cursor),pointer;
+  }
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),textarea,[contenteditable="true"]) {cursor:text}
+  :is(p,h1,h2,h3,h4,h5,h6,blockquote):not(:is(a,button,summary) *) {cursor:text}
+  html :is(button:disabled,[aria-disabled="true"]) {cursor:not-allowed}
+}
 
 /* Keep tablet cards wide enough for the product name and purchase action. */
 @media(max-width:1100px){
@@ -539,17 +549,70 @@ body:has(dialog[open]) .ng-cursor{display:none}
   .hero-scene::after{background:linear-gradient(transparent 74%,#0006)}
 }
 
-/* Each cover remains one link to its own Instagram reel. */
-.social-grid .gallery-expand{display:grid;place-items:center;width:auto;height:auto}
-.reel-action{display:inline-flex;align-items:center;gap:7px;padding:5px 16px 5px 6px;border-radius:40px;background:#fff9ed;color:var(--maroon);font:600 16px/1.2 var(--heading);white-space:nowrap;box-shadow:0 4px 18px #21070033;opacity:0;transform:translateY(8px) scale(.94)}
-.gallery-tile:is(:hover,:focus-visible) .gallery-expand{background:rgb(26 12 3 / 24%)}
-.gallery-tile:is(:hover,:focus-visible) .reel-action{opacity:1;transform:none}
-@media(prefers-reduced-motion:no-preference){
-  .gallery-expand{transition:background-color .25s ease}
-  .reel-action{transition:opacity .22s ease,transform .32s var(--motion-ease)}
+
+/* A warmer, editorial Instagram journal shared by home and all other journey sections. */
+section.social#journey {
+  --reel-border:#a76c2840;
+  padding-block:clamp(48px,5.6vw,84px);
+  background:
+    radial-gradient(ellipse at 0% 0%,#fff1d7b8,transparent 70%),
+    linear-gradient(110deg,#f7e4bfe8,#eac47ee8),
+    url("assets/grain.png") repeat;
+  background-color:#eac47e;
+  background-blend-mode:normal,normal,soft-light;
+  text-align:left;
 }
-@media(hover:none),(max-width:720px){
-  .social-grid .gallery-expand{place-items:end start;padding:9px}
-  .reel-action{opacity:1;transform:none;font-size:0;gap:0;padding:2px}
-  .reel-action svg{width:30px;height:30px}
+.social#journey .social-header {display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-bottom:26px;border-bottom:1px solid #8a512b45}
+.social#journey .section-intro {margin:0;text-align:left;max-width:670px}
+.social#journey .eyebrow {min-height:0;min-width:0;margin-bottom:14px;padding:0;background:none;color:var(--maroon);clip-path:none;letter-spacing:.1em;font-size:13px}
+.social#journey .section-intro h2 {margin-bottom:12px;text-shadow:none}
+.social#journey .section-intro p {max-width:560px;margin:0;font-size:clamp(15px,1.4vw,17px);line-height:1.6;text-transform:none;opacity:.9}
+.social#journey .social-profile {flex-shrink:0;margin-bottom:3px}
+.social#journey .social-profile:empty {display:none}
+.social#journey .social-profile .button {min-width:0;white-space:nowrap}
+.social#journey .social-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.65vw,24px);margin:30px 0 0}
+.social-grid .gallery-tile {position:relative;display:flex;flex-direction:column;min-width:0;padding:7px;background:var(--paper);border:1px solid var(--reel-border,#a76c2840);border-radius:20px;box-shadow:0 4px 14px #47220d0c;color:var(--ink);text-decoration:none;overflow:hidden}
+.social-grid .reel-media {position:relative;display:block;overflow:hidden;border-radius:13px;background:#2a200c;isolation:isolate}
+.social-grid .reel-media img {display:block;width:100%;aspect-ratio:280/498;object-fit:cover}
+.social-grid .gallery-expand {position:absolute;inset:0;display:grid;place-items:center;width:auto;height:auto;border-radius:inherit;box-shadow:none;background:transparent;pointer-events:none}
+.social-grid .reel-action {display:grid;place-items:center;width:48px;height:48px;border:1px solid #fff8;border-radius:50%;background:var(--paper);color:var(--maroon);box-shadow:0 4px 18px #21070050;opacity:0;transform:translateY(5px) scale(.92)}
+.social-grid .reel-action::after {content:"";display:block;width:14px;height:17px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:3px}
+.social-grid .reel-caption {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 6px 4px;color:var(--ink);font:600 clamp(14px,1.36vw,18px)/1.25 var(--heading);text-align:left}
+.social-grid .reel-link-arrow {display:grid;place-items:center;position:relative;width:32px;height:32px;flex:none;border:1px solid #a76c2840;border-radius:11px 11px 4px 11px;color:var(--maroon)}
+.social-grid .reel-link-arrow::before {content:"";position:absolute;width:12px;height:1.5px;background:currentColor;transform:rotate(-45deg);border-radius:1px}
+.social-grid .reel-link-arrow::after {content:"";position:absolute;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translate(2px,-2px)}
+.social-grid .gallery-tile:focus-visible {outline-offset:4px;border-color:var(--maroon);box-shadow:0 4px 0 var(--maroon),0 14px 24px #47220d26}
+.social-grid .gallery-tile:focus-visible .gallery-expand {background:#21070036}
+.social-grid .gallery-tile:focus-visible .reel-action {opacity:1;transform:none}
+.social-grid .gallery-tile:focus-visible .reel-link-arrow {background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+@media (hover:hover) and (pointer:fine) {
+  .social-grid .gallery-tile:hover {translate:0 -5px;border-color:#ad783c;box-shadow:0 4px 0 var(--maroon),0 14px 24px #47220d26}
+  .social-grid .gallery-tile:hover .gallery-expand {background:#21070036}
+  .social-grid .gallery-tile:hover .reel-action {opacity:1;transform:none}
+  .social-grid .gallery-tile:hover .reel-link-arrow {background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .social-grid .gallery-tile {transition:translate 300ms var(--motion-ease,ease),box-shadow 300ms ease,border-color 200ms ease}
+  .social-grid .gallery-expand {transition:background-color 250ms ease}
+  .social-grid .reel-action {transition:opacity 220ms ease,transform 300ms var(--motion-ease,ease)}
+  .social-grid .reel-link-arrow {transition:background-color 220ms ease,color 220ms ease,border-color 220ms ease}
+  .social-grid .gallery-tile img {transition:scale 550ms var(--motion-ease,ease)}
+}
+@media (hover:none),(pointer:coarse) {
+  .social-grid .gallery-expand {place-items:end start;padding:8px}
+  .social-grid .reel-action {width:34px;height:34px;opacity:1;transform:none}
+  .social-grid .reel-action::after {width:11px;height:13px}
+}
+@media (max-width:850px) {
+  .social#journey .social-header {align-items:flex-start;flex-direction:column;gap:18px;padding-bottom:22px}
+  .social#journey .social-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+  .social-grid .reel-caption {font-size:clamp(14px,2.5vw,18px)}
+}
+@media (max-width:460px) {
+  .social#journey .social-grid {gap:10px}
+  .social-grid .gallery-tile {padding:5px;border-radius:14px}
+  .social-grid .reel-media {border-radius:9px}
+  .social-grid .reel-caption {gap:4px;padding:6px 2px 2px;min-height:52px}
+  .social-grid .reel-link-arrow {width:25px;height:25px;border-radius:8px 8px 3px 8px}
+  .social#journey .social-profile .button {font-size:15px;padding-inline:18px}
 }

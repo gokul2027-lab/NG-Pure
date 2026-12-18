@@ -481,7 +481,7 @@
   stage('.hero-pouch', 'art');
   stage('.eyebrow, .footer-banner, .footer-bottom', 'rise');
   stage('.safety-card', 'rise', 75);
-  stage('.safety-grid > .button, .safety-note, .social > .shell > .button', 'rise');
+  stage('.safety-grid > .button, .safety-note, .social-profile > .button', 'rise');
   stage('.feature', 'art');
   stage('.story-image', 'art');
   stage('.story-copy > .button', 'rise');
@@ -556,68 +556,6 @@ ngVideoTrigger?.addEventListener('click', function () {
   popup.append(player);
   player.play().catch(() => { /* Native controls remain available. */ });
 });
-
-// A decorative mouse follower. The native pointer remains the click target.
-(() => {
-  if (!document.querySelector('.hero')) return;
-  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const ring = document.createElement('span');
-  ring.className = 'ng-cursor';
-  ring.setAttribute('aria-hidden', 'true');
-  ring.hidden = true;
-  let x, y, targetX, targetY, frame, lastTime;
-
-  function hide() {
-    ring.hidden = true;
-    cancelAnimationFrame(frame);
-    frame = 0;
-  }
-
-  function follow(time) {
-    const ease = 1 - Math.exp(-Math.max(1, time - lastTime) / 55);
-    lastTime = time;
-    x += (targetX - x) * ease;
-    y += (targetY - y) * ease;
-    const settled = Math.hypot(targetX - x, targetY - y) < 0.3;
-    if (settled) {
-      x = targetX;
-      y = targetY;
-    }
-    ring.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    frame = settled ? 0 : requestAnimationFrame(follow);
-  }
-
-  function move(event) {
-    if (event.pointerType !== 'mouse' || event.buttons ||
-        event.target.closest('input,textarea,select,[contenteditable],iframe,dialog')) return hide();
-    targetX = event.clientX;
-    targetY = event.clientY;
-    ring.classList.toggle('is-link', !!event.target.closest('a[href],button:enabled,summary,[role="button"]'));
-    if (ring.hidden) {
-      x = targetX;
-      y = targetY;
-      ring.hidden = false;
-    }
-    if (!frame) {
-      lastTime = performance.now() - 12;
-      frame = requestAnimationFrame(follow);
-    }
-  }
-
-  function sync() {
-    hide();
-    if (enabled.matches) document.body.append(ring);
-    else ring.remove();
-    const method = enabled.matches ? 'addEventListener' : 'removeEventListener';
-    document[method]('pointermove', move);
-    document.documentElement[method]('pointerleave', hide);
-    document[method]('pointerdown', hide, true);
-    document[method]('keydown', hide, true);
-    window[method]('blur', hide);
-  }
-  enabled.addEventListener('change', sync);
-  sync();
-})();
 
 // Homepage carousel. The leaf and slide share one eight-second clock.
 (() => {
