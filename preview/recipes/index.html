@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../style.css?v=1.3.35">
 <link rel="stylesheet" href="../../motion.css?v=1.3.35">
 <script src="../../motion.js?v=1.3.35" defer></script>
-<link rel="stylesheet" href="recipes.css">
+<link rel="stylesheet" href="recipes.css?v=2">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -63,36 +63,57 @@
           </div>
         </article>
   </section>
-  <section class="explore">
+  <section class="explore" id="explore">
     <div class="shell">
       <span class="eyebrow">Explore Recipes</span>
       <h2>Recipes Using <em>Black Pepper</em></h2>
-      <div class="dishes">
-        <article>
-          <div class="dish-photo"><img src="rasam.webp" width="251" height="175" loading="lazy" alt=""></div>
-          <div class="dish-copy">
+      <div class="catalog-grid">
+        <article class="product">
+          <button type="button" class="product-visual" aria-haspopup="dialog" aria-controls="recipe-1" aria-label="Open Pepper Rasam recipe">
+            <img src="rasam.webp" width="251" height="175" loading="lazy" alt="">
+            <img class="product-hover-photo" src="rasam.webp" width="251" height="175" loading="lazy" alt="">
+          </button>
+          <div class="product-copy">
             <h3>Pepper Rasam</h3>
             <p>A warming tomato and tamarind broth with cumin, garlic and crushed pepper.</p>
             <small>Prep 10 min · Cook 15 min</small>
-            <button class="button red has-arrow" aria-haspopup="dialog" aria-controls="recipe-1" aria-label="View Recipe for Pepper Rasam">View Recipe</button>
+            <button class="button yellow has-arrow" aria-haspopup="dialog" aria-controls="recipe-1" aria-label="View Recipe for Pepper Rasam">View Recipe</button>
           </div>
         </article>
-        <article>
-          <div class="dish-photo"><img src="rasam.webp" width="251" height="175" loading="lazy" alt=""></div>
-          <div class="dish-copy">
+        <article class="product">
+          <button type="button" class="product-visual" aria-haspopup="dialog" aria-controls="recipe-2" aria-label="Open Black Pepper Mushroom Fry recipe">
+            <img src="rasam.webp" width="251" height="175" loading="lazy" alt="">
+            <img class="product-hover-photo" src="rasam.webp" width="251" height="175" loading="lazy" alt="">
+          </button>
+          <div class="product-copy">
             <h3>Black Pepper Mushroom Fry</h3>
             <p>Golden pan-fried mushrooms tossed with onions, curry leaves and cracked pepper.</p>
             <small>Prep 10 min · Cook 15 min</small>
-            <button class="button red has-arrow" aria-haspopup="dialog" aria-controls="recipe-2" aria-label="View Recipe for Black Pepper Mushroom Fry">View Recipe</button>
+            <button class="button yellow has-arrow" aria-haspopup="dialog" aria-controls="recipe-2" aria-label="View Recipe for Black Pepper Mushroom Fry">View Recipe</button>
           </div>
         </article>
-        <article>
-          <div class="dish-photo"><img src="rasam.webp" width="251" height="175" loading="lazy" alt=""></div>
-          <div class="dish-copy">
+        <article class="product">
+          <button type="button" class="product-visual" aria-haspopup="dialog" aria-controls="recipe-3" aria-label="Open Pepper Garlic Prawns recipe">
+            <img src="rasam.webp" width="251" height="175" loading="lazy" alt="">
+            <img class="product-hover-photo" src="rasam.webp" width="251" height="175" loading="lazy" alt="">
+          </button>
+          <div class="product-copy">
             <h3>Pepper Garlic Prawns</h3>
             <p>Quick sizzling prawns with plenty of garlic and a generous crack of black pepper.</p>
             <small>Prep 10 min · Cook 15 min</small>
-            <button class="button red has-arrow" aria-haspopup="dialog" aria-controls="recipe-3" aria-label="View Recipe for Pepper Garlic Prawns">View Recipe</button>
+            <button class="button yellow has-arrow" aria-haspopup="dialog" aria-controls="recipe-3" aria-label="View Recipe for Pepper Garlic Prawns">View Recipe</button>
+          </div>
+        </article>
+        <article class="product">
+          <button type="button" class="product-visual" aria-haspopup="dialog" aria-controls="recipe-0" aria-label="Open Kerala Pepper Chicken recipe">
+            <img src="chicken.webp" width="362" height="269" loading="lazy" alt="">
+            <img class="product-hover-photo" src="chicken.webp" width="362" height="269" loading="lazy" alt="">
+          </button>
+          <div class="product-copy">
+            <h3>Kerala Pepper Chicken</h3>
+            <p>Pepper chicken with curry leaves and freshly crushed black pepper.</p>
+            <small>Prep 20 min · Cook 30 min</small>
+            <button class="button yellow has-arrow" aria-haspopup="dialog" aria-controls="recipe-0" aria-label="View Recipe for Kerala Pepper Chicken">View Recipe</button>
           </div>
         </article>
       </div>
@@ -182,7 +203,7 @@
   <p>Preview only. Prices are illustrative.</p>
   <form method="dialog"><button class="button red">Continue Browsing</button></form>
 </dialog>
-<script src="recipes.js"></script>
+<script src="recipes.js?v=2"></script>
 <script src="../shop/bag.js?v=1"></script>
 </body>
 </html>

@@ -18,50 +18,42 @@ main .eyebrow{min-width:188px;min-height:58px;margin-bottom:12px}
 .recipe-feature .dish-copy{padding:40px clamp(36px,5.55vw,80px)}
 .dish-copy p{line-height:1.45;margin:0 0 20px;opacity:.84}
 .recipe-feature p{font-size:17px;line-height:1.55;margin-bottom:28px}
-.dish-copy small{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:auto;margin-bottom:26px;color:#6e6255}
+:is(.dish-copy,.product-copy) small{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:auto;margin-bottom:26px;color:#6e6255}
 .recipe-feature small{color:white;margin-bottom:32px}
-.dish-copy small::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:1.4px solid var(--clock,var(--red));background:linear-gradient(var(--clock,var(--red)) 0 0) 50% 25%/1px 5px no-repeat,linear-gradient(45deg,transparent 40%,var(--clock,var(--red)) 40% 60%,transparent 60%) 72% 72%/4px 4px no-repeat}
+:is(.dish-copy,.product-copy) small::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:1.4px solid var(--clock,var(--red));background:linear-gradient(var(--clock,var(--red)) 0 0) 50% 25%/1px 5px no-repeat,linear-gradient(45deg,transparent 40%,var(--clock,var(--red)) 40% 60%,transparent 60%) 72% 72%/4px 4px no-repeat}
 .recipe-feature small{--clock:#eac32d}
 .dish-copy .button{min-height:55px;min-width:184px}
 .recipe-feature .button{background:#eac32d}
 .explore{background:var(--peach) url('../../assets/why-decoration.svg') center bottom/316px auto no-repeat;padding-bottom:124px}
-.explore h2{margin-bottom:58px}
-.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.dishes article{display:flex;flex-direction:column;background:#fbf4e9;border-radius:20px;overflow:hidden}
-.dish-photo{overflow:hidden}
-.dish-photo img{width:100%}
-.dishes h3{font-size:clamp(21px,1.8vw,26px);font-weight:600}
+.explore h2{margin-bottom:0}
+.explore .product-visual{width:100%;padding:0;cursor:pointer}
+.explore .product-visual img:first-child{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:50%}
+.explore .product-copy small{margin-bottom:18px;line-height:1.45}
+@media(max-width:559px){
+  .explore .product-copy small{font-size:12px;gap:5px;margin-bottom:12px}
+}
 .collection-note{text-align:center;font-size:14px;opacity:.74;margin:40px 0 0}
 .method{width:min(590px,calc(100% - 32px));max-height:86dvh;overscroll-behavior:contain}
 .method form{float:right}
 .method ol{padding-left:1.35em}
 .method li{margin-bottom:10px}
 body:has(.method[open]){overflow:hidden}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .dishes article,.dish-photo img{transition:transform .45s ease,box-shadow .45s ease}
-  .dishes article:hover{transform:translateY(-5px);box-shadow:0 12px 24px #6d330e19}
-  .dishes article:hover img{transform:scale(1.055)}
-}
 @media(max-width:960px){
-  .dishes{gap:14px}
-  .dishes .dish-copy{padding:16px}
   .dish-copy .button{min-width:0;min-height:48px}
   .recipe-feature .dish-copy{padding:32px}
   .recipe-intro p{font-size:16px}
 }
 @media(max-width:760px){
-  .recipe-intro .shell,.recipe-feature article,.dishes{grid-template-columns:1fr}
+  .recipe-intro .shell,.recipe-feature article{grid-template-columns:1fr}
   .recipe-intro .shell{gap:28px;padding-block:30px 40px}
   .recipe-intro img{max-width:350px;justify-self:center}
   .recipe-intro h1{font-size:clamp(28px,9.35vw,52px)}
   .recipe-intro p{max-width:480px}
-  .recipe-feature article,.dishes{width:min(480px,100%);margin:auto}
+  .recipe-feature article{width:min(480px,100%);margin:auto}
   .recipe-feature{padding-inline:16px}
   .recipe-feature article img{height:auto}
-  .recipe-feature .dish-copy,.dishes .dish-copy{padding:24px}
-  .dishes{gap:26px}
+  .recipe-feature .dish-copy{padding:24px}
   .explore h2,.recipe-feature h2{font-size:clamp(30px,8vw,42px);margin-bottom:28px}
-  .explore .shell{max-width:480px}
   .explore{padding-bottom:96px;background-size:240px auto}
   main .eyebrow{min-width:155px;min-height:46px;font-size:13px}
   .product-search{width:34px}

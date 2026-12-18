@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Four recipe cards
+
+Updated preview/recipes/index.html, recipes.css and recipes.js for the GitHub Pages preview on main. Reused homepage catalog grid, cards, hover and buttons. Added the featured Kerala Pepper Chicken as the fourth listing. Images and buttons open the same recipe dialogs. Local asset paths, card count, dialog targets and JS syntax checked. Repeated rasam imagery and recipe drafts still need review. No WordPress theme changes.
+
 ### 2026-12-18 · Recipes preview
 
 Staged on design/recipes from main d4aecd5. Added preview/recipes/ (index.html, recipes.css, recipes.js and fan, chicken and rasam WebP assets from Recipes.png). Linked desktop and mobile Recipes menus in index.html, preview/our-story/about.html, preview/shop/index.html and preview/shop/black-pepper.html. Static preview only, no WordPress changes. Uses the shared motion, navigation, footer and shop bag. Rasam copy corrected. All four recipe methods are drafts. The repeated rasam image follows the mockup.

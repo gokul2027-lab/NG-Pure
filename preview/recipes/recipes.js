@@ -4,6 +4,9 @@ document.querySelectorAll('button[aria-controls^="recipe-"]').forEach(button => 
     recipe.showModal();
     recipe.scrollTop = 0;
   });
+});
+
+document.querySelectorAll('dialog.method').forEach(recipe => {
   recipe.addEventListener('click', event => {
     if (event.target !== recipe) return;
     const box = recipe.getBoundingClientRect();
