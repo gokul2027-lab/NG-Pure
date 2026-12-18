@@ -132,18 +132,18 @@
 /* Elements remain visible until the browser has registered a reveal observer. */
 @media (prefers-reduced-motion: no-preference) {
   /* Keep content and artwork in their original layout. Animate only the visible banner. */
-  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy :is(h1,h2) {
-    animation: ng-banner-in 780ms var(--motion-ease) both;
+  html:not(.ng-loading) .hero-carousel .hero:is(.is-current,.is-outgoing) .hero-copy :is(h1,h2) {
+    animation: ng-banner-in 880ms var(--motion-ease) 40ms both;
   }
-  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy p {
-    animation: ng-banner-in 760ms var(--motion-ease) 110ms both;
+  html:not(.ng-loading) .hero-carousel .hero:is(.is-current,.is-outgoing) .hero-copy p {
+    animation: ng-banner-in 880ms var(--motion-ease) 120ms both;
   }
-  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-copy .button,
-  html:not(.ng-loading) .hero-carousel:not(.has-floating-cta) .hero.is-current .hero-copy .hero-cta-badge {
-    animation: ng-banner-in 700ms var(--motion-ease) 210ms both;
+  html:not(.ng-loading) .hero-carousel .hero:is(.is-current,.is-outgoing) .hero-copy .button,
+  html:not(.ng-loading) .hero-carousel:not(.has-floating-cta) .hero:is(.is-current,.is-outgoing) .hero-copy .hero-cta-badge {
+    animation: ng-banner-in 820ms var(--motion-ease) 180ms both;
   }
-  html:not(.ng-loading) .hero-carousel .hero.is-current .hero-pouch {
-    animation: ng-banner-art 950ms var(--motion-ease) 50ms both;
+  html:not(.ng-loading) .hero-carousel .hero:is(.is-current,.is-outgoing) .hero-pouch {
+    animation: ng-banner-art 1050ms var(--motion-ease) 30ms both;
   }
   .safety-note-arrow { animation: ng-shop-pill-bob 3.8s ease-in-out infinite; }
   .safety-note:focus-visible .safety-note-arrow { animation: none; }
@@ -163,12 +163,12 @@
 }
 
 @keyframes ng-banner-in {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: .78; transform: translateY(10px); }
   to { transform: none; }
 }
 
 @keyframes ng-banner-art {
-  from { opacity: 0; transform: translateY(12px) scale(.975); }
+  from { opacity: .84; transform: translateY(7px) scale(.99); }
   to { transform: none; }
 }
 

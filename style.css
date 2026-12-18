@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.43
+Version: 1.3.44
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -510,7 +510,8 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 /* All slides share a grid cell so changing the image never moves the ticker. */
 .hero-carousel{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;background:#211b11;touch-action:pan-y pinch-zoom}
 .hero-carousel .hero{grid-area:1/1;opacity:0;pointer-events:none}
-.hero-carousel .hero.is-current{opacity:1;pointer-events:auto;z-index:1}
+.hero-carousel .hero.is-current{opacity:1;pointer-events:auto;z-index:2}
+.hero-carousel .hero.is-outgoing{opacity:1;z-index:1}
 .hero-scene .hero-landscape{object-fit:cover;object-position:65% center;max-width:none}
 .hero-scene .hero-layout{height:100%}
 .hero-scene h2{font-weight:500}
@@ -535,7 +536,7 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
   .hero-controls [data-track]{width:clamp(44px,18vw,76px)}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero-carousel .hero{transition:opacity .74s cubic-bezier(.22,1,.36,1)}
+  .hero-carousel .hero.is-current{transition:opacity .92s cubic-bezier(.42,0,.35,1)}
 }
 @media(max-width:1000px){
   .hero-scene::before{background:linear-gradient(90deg,#100b07b8,transparent 85%)}
@@ -578,7 +579,7 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 /* NG Pure floating reel action. Default card design and touch/keyboard play affordance remain intact. */
 .ng-reel-follower{display:none;position:fixed;inset:0 auto auto 0;width:0;height:0;z-index:30;pointer-events:none;transform:translate3d(var(--reel-x,0px),var(--reel-y,0px),0)}
 :is(.ng-reel-badge,.hero-cta-badge){display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(145deg,#c41e13,#a5090b);color:var(--paper);border:1px dashed #f5eee38f;border-radius:50%;box-shadow:0 8px 25px #6b140b60}
-.ng-reel-badge{position:absolute;top:0;left:0;width:clamp(106px,8.6vw,124px);opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity 160ms ease,transform 280ms var(--motion-ease,ease);pointer-events:none}
+.ng-reel-badge{position:absolute;top:0;left:0;width:clamp(106px,8.6vw,124px);opacity:0;transform:translate(-50%,-50%) scale(.78);transition:opacity 190ms ease,transform 320ms cubic-bezier(.22,1,.36,1);pointer-events:none}
 .ng-reel-badge svg,.hero-cta-badge svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
 .ng-reel-badge-lettering{fill:var(--paper);font-family:var(--heading);font-size:15.2px;font-weight:500;letter-spacing:.05px}
 .ng-reel-badge-dash{fill:none;stroke:currentColor;stroke-opacity:.72;stroke-width:.8;stroke-dasharray:2.6 2.6}
@@ -588,7 +589,9 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
   .ng-reel-follower.is-visible .ng-reel-badge{opacity:1;transform:translate(-50%,-50%) scale(1)}
   html .social-grid .gallery-tile.has-reel-follower:hover{cursor:none}
   .social-grid .gallery-tile.has-reel-follower .reel-action{opacity:0;transform:scale(.85)}
-  .ng-reel-follower.is-visible .ng-reel-badge-lettering{transform-origin:64px 64px;animation:ng-reel-lettering 18s linear infinite}
+  .ng-reel-follower.is-visible{will-change:transform}
+  .ng-reel-follower .ng-reel-badge-lettering{transform-origin:64px 64px;animation:ng-reel-lettering 18s linear infinite paused}
+  .ng-reel-follower.is-visible .ng-reel-badge-lettering{animation-play-state:running}
 }
 @keyframes ng-reel-lettering{to{transform:rotate(360deg)}}
 html.ng-loading .ng-reel-follower,body:has(dialog[open]) .ng-reel-follower{display:none}
@@ -598,7 +601,7 @@ html.ng-loading .ng-reel-follower,body:has(dialog[open]) .ng-reel-follower{displ
 .hero .hero-cta-badge:focus-visible{outline:3px solid var(--paper);outline-offset:5px}
 @media(prefers-reduced-motion:no-preference){
   .hero .hero-cta-badge{transition:scale 260ms var(--motion-ease,ease),box-shadow 260ms ease}
-  html:not(.ng-loading) .hero.is-current .hero-cta-badge .ng-reel-badge-lettering{transform-origin:64px 64px;animation:ng-reel-lettering 18s linear infinite}
+  html:not(.ng-loading) .hero:is(.is-current,.is-outgoing) .hero-cta-badge .ng-reel-badge-lettering{transform-origin:64px 64px;animation:ng-reel-lettering 18s linear infinite}
   .hero-cta-badge .ng-reel-badge-arrow{transition:transform 240ms var(--motion-ease,ease)}
   .hero-cta-badge:focus-visible .ng-reel-badge-arrow{transform:translateX(2px)}
   @media(hover:hover) and (pointer:fine){

@@ -557,6 +557,56 @@ ngVideoTrigger?.addEventListener('click', function () {
   player.play().catch(() => { /* Native controls remain available. */ });
 });
 
+// Frame-synced, time-based damping with a small maximum visual lag.
+// The native link stays under the real pointer; only the decorative badge moves.
+function ngSmoothBadgeMotion(follower) {
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+  let frame = null, last = 0, active = false;
+  function draw() {
+    follower.style.setProperty('--reel-x', x + 'px');
+    follower.style.setProperty('--reel-y', y + 'px');
+  }
+  function tick(now) {
+    frame = null;
+    const dt = Math.max(1, Math.min(50, now - last));
+    last = now;
+    const blend = 1 - Math.exp(-dt / 42);
+    x += (targetX - x) * blend;
+    y += (targetY - y) * blend;
+    // Never let a decorative cursor drift so far that a click feels ambiguous.
+    const dx = targetX - x, dy = targetY - y, distance = Math.hypot(dx, dy);
+    if (distance > 24) {
+      x = targetX - dx * 24 / distance;
+      y = targetY - dy * 24 / distance;
+    } else if (distance < .35) {
+      x = targetX;
+      y = targetY;
+    }
+    draw();
+    if (x !== targetX || y !== targetY) frame = requestAnimationFrame(tick);
+  }
+  return {
+    move(nextX, nextY) {
+      targetX = nextX;
+      targetY = nextY;
+      if (!active) {
+        active = true;
+        x = targetX;
+        y = targetY;
+        draw();
+      } else if (frame === null && (x !== targetX || y !== targetY)) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    },
+    stop() {
+      active = false;
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+    }
+  };
+}
+
 // Homepage carousel. The leaf and slide share one eight-second clock.
 (() => {
   const root = document.querySelector('.hero-carousel');
@@ -566,6 +616,7 @@ ngVideoTrigger?.addEventListener('click', function () {
   const tracks = [...controls.querySelectorAll('[data-track]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reduced.matches, visible = true, current = 0, clock, start;
+  let outgoing = null, pending = null, fadeTimer = null;
   const fineHover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
   const follower = document.createElement('span');
   follower.className = 'ng-reel-follower ng-hero-follower';
@@ -574,8 +625,10 @@ ngVideoTrigger?.addEventListener('click', function () {
   badge.className = 'ng-reel-badge';
   follower.append(badge);
   document.body.append(follower);
+  const badgeMotion = ngSmoothBadgeMotion(follower);
   let hovering = false, badgeLink = null, x = 0, y = 0;
   function hideBadge() {
+    badgeMotion.stop();
     follower.classList.remove('is-visible');
     root.classList.remove('is-hero-hovering');
     if (hovering) {
@@ -609,8 +662,7 @@ ngVideoTrigger?.addEventListener('click', function () {
       badge.replaceChildren(svg);
       badgeLink = link;
     }
-    follower.style.setProperty('--reel-x', x + 'px');
-    follower.style.setProperty('--reel-y', y + 'px');
+    badgeMotion.move(x, y);
     root.classList.add('is-hero-hovering');
     follower.classList.add('is-visible');
     if (!hovering) {
@@ -636,10 +688,38 @@ ngVideoTrigger?.addEventListener('click', function () {
     if (running && visible && !hovering && !document.hidden && !document.documentElement.classList.contains('ng-loading')) clock.play();
     else clock.pause();
   }
+  // Keep the previous slide fully opaque underneath the incoming one. Rapid
+  // multiple inputs coalesce to the last requested position instead of flashing.
+  function finishFade(event) {
+    if (!outgoing || (event && (event.target !== slides[current] || event.propertyName !== 'opacity'))) return;
+    clearTimeout(fadeTimer);
+    const previous = outgoing;
+    previous.classList.remove('is-outgoing');
+    outgoing = null;
+    fadeTimer = null;
+    if (pending !== null) {
+      const next = pending;
+      pending = null;
+      // A queued reversal must start a new fade from the now-hidden slide.
+      if (slides[next] === previous && !reduced.matches) void previous.offsetWidth;
+      show(next);
+    }
+  }
+  root.addEventListener('transitionend', finishFade);
+  const requestedSlide = () => pending ?? current;
   function show(index) {
+    const next = (index + slides.length) % slides.length;
+    if (outgoing) {
+      pending = next;
+      return;
+    }
     hideBadge();
     clock?.cancel();
-    current = (index + slides.length) % slides.length;
+    if (next !== current && !reduced.matches) {
+      outgoing = slides[current];
+      outgoing.classList.add('is-outgoing');
+    }
+    current = next;
     slides.forEach((slide, i) => {
       slide.inert = i !== current;
       slide.classList.toggle('is-current', i === current);
@@ -651,10 +731,11 @@ ngVideoTrigger?.addEventListener('click', function () {
     ], {duration:8000, fill:'both'});
     clock.onfinish = () => show(current + 1);
     schedule();
+    if (outgoing) fadeTimer = setTimeout(finishFade, 1100);
   }
   tracks.forEach((track, i) => { track.onclick = () => show(i); });
-  controls.querySelector('.feature-prev').onclick = () => show(current - 1);
-  controls.querySelector('.feature-next').onclick = () => show(current + 1);
+  controls.querySelector('.feature-prev').onclick = () => show(requestedSlide() - 1);
+  controls.querySelector('.feature-next').onclick = () => show(requestedSlide() + 1);
   root.addEventListener('focusin', event => {
     if (event.target.closest('.hero') || event.target.matches(':focus-visible')) {
       running = false;
@@ -670,8 +751,8 @@ ngVideoTrigger?.addEventListener('click', function () {
   controls.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      show(current + (event.key === 'ArrowRight' ? 1 : -1));
-      tracks[current].focus({preventScroll:true});
+      show(requestedSlide() + (event.key === 'ArrowRight' ? 1 : -1));
+      tracks[requestedSlide()].focus({preventScroll:true});
     }
   });
   root.addEventListener('pointerdown', e => {
@@ -684,13 +765,17 @@ ngVideoTrigger?.addEventListener('click', function () {
     if (!start || e.pointerId !== start.id) return;
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     start = null;
-    if (Math.abs(dx) > Math.max(42, 1.5 * Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > Math.max(42, 1.5 * Math.abs(dy))) show(requestedSlide() + (dx < 0 ? 1 : -1));
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(root);
   }
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', () => { running = false; schedule(); });
+  reduced.addEventListener('change', () => {
+    running = false;
+    if (reduced.matches) finishFade();
+    schedule();
+  });
   controls.hidden = false;
   show(0);
   if (document.documentElement.classList.contains('ng-loading')) {
@@ -723,23 +808,24 @@ ngVideoTrigger?.addEventListener('click', function () {
     <path class="ng-reel-badge-arrow" d="M53 64h22M66 55l9 9-9 9"/>
   </svg></span>`;
   document.body.append(follower);
+  const badgeMotion = ngSmoothBadgeMotion(follower);
 
   let active = null, x = 0, y = 0;
   function hide() {
+    badgeMotion.stop();
     active?.classList.remove('has-reel-follower');
     active = null;
     follower.classList.remove('is-visible');
   }
   function move(event) {
     if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons ||
-        document.hidden || document.querySelector('dialog[open]')) return hide();
+        document.hidden || document.documentElement.classList.contains('ng-loading') || document.querySelector('dialog[open]')) return hide();
     const tile = event.target instanceof Element && event.target.closest('.social-grid .gallery-tile');
     if (!tile) return hide();
-    // Keep the centre of the badge precisely at the real click point, even near card edges.
+    // Raw pointer coordinates still determine the active card and click target.
     x = event.clientX;
     y = event.clientY;
-    follower.style.setProperty('--reel-x', x + 'px');
-    follower.style.setProperty('--reel-y', y + 'px');
+    badgeMotion.move(x, y);
     if (tile !== active) {
       active?.classList.remove('has-reel-follower');
       active = tile;

@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.43 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.44 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Smooth badge and banner slider motion
+
+Preserved the approved floating button appearance, sizes, smaller arrow, real link hit areas and all three banner destinations. The Instagram and hero cursor badges now use one frame-synced time-based damping routine (42 ms response, capped at 24 px visual lag, stops at rest and resets immediately when entering a new hover); the real pointer coordinates still determine clicks. Softened badge entrance/exit and preserved lettering rotation phase. Replaced simultaneous banner opacity fades with a 920 ms layered crossfade: previous slide remains fully opaque and inert underneath while the incoming slide fades in, then is hidden with a transition-end or timeout cleanup. Rapid repeated navigation coalesces to the last requested slide, including reversals; reduced motion changes immediately. Gentle title/copy rise and pouch entry, 8-second progress clock, hover pause, swipes and accessible controls retained. Updated style.css, motion.css, both motion.js files, six preview cache references and theme 1.3.44. Node syntax, simulated frame damping/cancel/settle, transition cleanup, rapid inputs, fallback, hover pause, reduced motion and original arrows/links/cache checks passed. Local browser executable is unavailable; deployed desktop visual/interaction check follows publication. No WooCommerce production deployment. Base main d280ec0, GitHub API sync.
+
 
 ### 2026-12-19 · Hover-following banner calls to action
 

@@ -671,6 +671,56 @@ document.querySelectorAll('.hero-carousel, .origin').forEach(root => {
   measure();
 })();
 
+// Frame-synced, time-based damping with a small maximum visual lag.
+// The native link stays under the real pointer; only the decorative badge moves.
+function ngSmoothBadgeMotion(follower) {
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+  let frame = null, last = 0, active = false;
+  function draw() {
+    follower.style.setProperty('--reel-x', x + 'px');
+    follower.style.setProperty('--reel-y', y + 'px');
+  }
+  function tick(now) {
+    frame = null;
+    const dt = Math.max(1, Math.min(50, now - last));
+    last = now;
+    const blend = 1 - Math.exp(-dt / 42);
+    x += (targetX - x) * blend;
+    y += (targetY - y) * blend;
+    // Never let a decorative cursor drift so far that a click feels ambiguous.
+    const dx = targetX - x, dy = targetY - y, distance = Math.hypot(dx, dy);
+    if (distance > 24) {
+      x = targetX - dx * 24 / distance;
+      y = targetY - dy * 24 / distance;
+    } else if (distance < .35) {
+      x = targetX;
+      y = targetY;
+    }
+    draw();
+    if (x !== targetX || y !== targetY) frame = requestAnimationFrame(tick);
+  }
+  return {
+    move(nextX, nextY) {
+      targetX = nextX;
+      targetY = nextY;
+      if (!active) {
+        active = true;
+        x = targetX;
+        y = targetY;
+        draw();
+      } else if (frame === null && (x !== targetX || y !== targetY)) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    },
+    stop() {
+      active = false;
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+    }
+  };
+}
+
 // One cursor-like reel action follows the mouse across the original Instagram cards.
 // The card remains the only link; the decorative badge never intercepts input.
 (() => {
@@ -690,23 +740,24 @@ document.querySelectorAll('.hero-carousel, .origin').forEach(root => {
     <path class="ng-reel-badge-arrow" d="M53 64h22M66 55l9 9-9 9"/>
   </svg></span>`;
   document.body.append(follower);
+  const badgeMotion = ngSmoothBadgeMotion(follower);
 
   let active = null, x = 0, y = 0;
   function hide() {
+    badgeMotion.stop();
     active?.classList.remove('has-reel-follower');
     active = null;
     follower.classList.remove('is-visible');
   }
   function move(event) {
     if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons ||
-        document.hidden || document.querySelector('dialog[open]')) return hide();
+        document.hidden || document.documentElement.classList.contains('ng-loading') || document.querySelector('dialog[open]')) return hide();
     const tile = event.target instanceof Element && event.target.closest('.social-grid .gallery-tile');
     if (!tile) return hide();
-    // Keep the centre of the badge precisely at the real click point, even near card edges.
+    // Raw pointer coordinates still determine the active card and click target.
     x = event.clientX;
     y = event.clientY;
-    follower.style.setProperty('--reel-x', x + 'px');
-    follower.style.setProperty('--reel-y', y + 'px');
+    badgeMotion.move(x, y);
     if (tile !== active) {
       active?.classList.remove('has-reel-follower');
       active = tile;
