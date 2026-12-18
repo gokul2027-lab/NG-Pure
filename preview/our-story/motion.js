@@ -670,3 +670,64 @@ document.querySelectorAll('.hero-carousel, .origin').forEach(root => {
   window.addEventListener('resize', measure);
   measure();
 })();
+
+// One cursor-like reel action follows the mouse across the original Instagram cards.
+// The card remains the only link; the decorative badge never intercepts input.
+(() => {
+  const grids = [...document.querySelectorAll('.social-grid')];
+  if (!grids.length) return;
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  const follower = document.createElement('span');
+  follower.className = 'ng-reel-follower';
+  follower.setAttribute('aria-hidden', 'true');
+  follower.innerHTML = `<span class="ng-reel-badge"><svg viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+    <defs><path id="ng-reel-label-curve" d="M15 64a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs>
+    <circle class="ng-reel-badge-dash" cx="64" cy="64" r="34.5"/>
+    <g class="ng-reel-badge-lettering">
+      <text textLength="135" lengthAdjust="spacing"><textPath href="#ng-reel-label-curve" startOffset="25%" text-anchor="middle">watch reel now.</textPath></text>
+      <text textLength="135" lengthAdjust="spacing"><textPath href="#ng-reel-label-curve" startOffset="75%" text-anchor="middle">watch reel now.</textPath></text>
+    </g>
+    <path class="ng-reel-badge-arrow" d="M48 64h30M66 52l12 12-12 12"/>
+  </svg></span>`;
+  document.body.append(follower);
+
+  let active = null, x = 0, y = 0;
+  function hide() {
+    active?.classList.remove('has-reel-follower');
+    active = null;
+    follower.classList.remove('is-visible');
+  }
+  function move(event) {
+    if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons ||
+        document.hidden || document.querySelector('dialog[open]')) return hide();
+    const tile = event.target instanceof Element && event.target.closest('.social-grid .gallery-tile');
+    if (!tile) return hide();
+    // Keep the centre of the badge precisely at the real click point, even near card edges.
+    x = event.clientX;
+    y = event.clientY;
+    follower.style.setProperty('--reel-x', x + 'px');
+    follower.style.setProperty('--reel-y', y + 'px');
+    if (tile !== active) {
+      active?.classList.remove('has-reel-follower');
+      active = tile;
+      active.classList.add('has-reel-follower');
+    }
+    follower.classList.add('is-visible');
+  }
+  function checkPosition() {
+    if (active && document.elementFromPoint(x,y)?.closest('.social-grid .gallery-tile') !== active) hide();
+  }
+  grids.forEach(grid => {
+    grid.addEventListener('pointerover', move);
+    grid.addEventListener('pointermove', move);
+    grid.addEventListener('pointerleave', hide);
+    grid.addEventListener('pointercancel', hide);
+  });
+  document.addEventListener('scroll', checkPosition, {passive:true,capture:true});
+  document.addEventListener('keydown', hide, true);
+  document.addEventListener('visibilitychange', hide);
+  window.addEventListener('blur', hide);
+  window.addEventListener('resize', hide);
+  window.addEventListener('pageshow', hide);
+  enabled.addEventListener('change', hide);
+})();

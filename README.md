@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**18 December 2026 · Theme 1.3.40 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.41 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -69,7 +69,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
 | Testimonials | Active card has a stroke. Show the next card partially, navigation arrows and smooth autoplay with a 3-second delay. No visible pause button here. WordPress displays up to eight approved reviews, stays still with one and hides the section with none. |
-| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Original centered green eyebrow, heading, yellow patterned background, four portrait covers and bottom CTA; cream image edge, small circular hover play icon, lift and shadow. No captions, profile or volume overlays. Small play icon stays visible on touch. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
+| Instagram | Four linked reel covers from [@ngpure.food](https://www.instagram.com/ngpure.food/), captured 15 December 2026. Original centered green eyebrow, heading, yellow patterned background, four portrait covers and bottom CTA; cream image edge, a red floating Watch Reel cursor badge with curved lettering and a fine dashed ring, lift and shadow. No captions, profile or volume overlays. Static play icon stays available for touch, keyboard and reduced motion. Refresh covers and reel links together. Changing the profile URL does not fetch new reels. |
 | Footer | Original icons and three-column desktop layout. “Native Goodness, Pure By Origin” loops right to left with one word space between repeats. |
 
 ## Git and progress routine
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Floating Instagram reel action
+
+At the owner's request, replaced the fixed desktop Instagram hover play icon with a reference-inspired floating red circular Watch Reel action: cream curved lettering, dashed inner ring, centered forward arrow and gentle text rotation. One decorative, non-intercepting fixed badge follows the exact pointer hotspot across reel cards; it enters only on fine mouse hover, switches between cards and disappears in gaps, on exit, scrolling away, keyboard use or blur. The card link remains the click target. Preserve the original yellow/centered Instagram section, four reel URLs, images, card dimensions and existing lift/shadow. Normal circle cursor elsewhere is unchanged. Keep the existing static play affordance for touch, keyboard, reduced motion and forced colors. Updated shared style.css, both motion.js implementations, six preview cache references and theme version 1.3.41. Node syntax and simulated follower lifecycle (including card changes, gaps, scroll, touch, drag, dialog, keyboard and blur) passed, as did markup and asset reference checks. GitHub Pages deployment and desktop visual check follow; no WordPress production changes. Base main deb7290, GitHub API sync.
+
 
 ### 2026-12-18 · Restore original Instagram layout and simplify cursor
 
