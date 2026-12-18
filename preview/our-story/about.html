@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../motion.css?v=1.4.0">
 <script src="motion.js?v=1.4.8" defer></script>
 <link rel="stylesheet" href="about.css?v=1.4.12">
+<link rel="stylesheet" href="../shop/bag.css?v=2">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -40,10 +41,10 @@
           <span role="status"></span>
         </div>
       </details>
-      <a class="cart-link" href="index.html#preview-cart" aria-label="Shopping bag">
+      <button type="button" class="cart-link" aria-label="Shopping bag" aria-haspopup="dialog" aria-controls="preview-cart">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 6h15L21.5 22h-19zM8.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg>
         <span class="cart-count" data-cart-count hidden>0</span>
-      </a>
+      </button>
       <a class="button red has-arrow contact-button" href="../contact/">Contact</a>
     </div>
   </div>
@@ -262,13 +263,7 @@
   </div>
   <div class="footer-bottom"><div class="shell"><span><img src="../../assets/fssai.svg" width="60" height="29" loading="lazy" alt="FSSAI">Reg. no. 21326246000132</span><small>&copy; 2026 NG Pure. All Rights Reserved</small></div></div>
 </footer>
-<script>
-try {
-  const quantities = JSON.parse(sessionStorage.getItem('ngPurePreviewCart') || '{}');
-  const total = Object.values(quantities).reduce((sum, qty) => sum + Number(qty), 0);
-  const counter = document.querySelector('[data-cart-count]');
-  if (total && counter) { counter.textContent = total; counter.hidden = false; }
-} catch { /* Cart storage may be disabled in private browsing. */ }
-</script>
+
+<script src="../shop/bag.js?v=2"></script>
 </body>
 </html>

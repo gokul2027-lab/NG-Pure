@@ -1,16 +1,46 @@
 // Shared static shop preview. No orders are placed.
 (() => {
-const cart = document.querySelector('#preview-cart');
+const assetBase = new URL('../../assets/', document.currentScript.src);
+const cart = document.createElement('dialog');
+cart.id = 'preview-cart';
+cart.className = 'dialog';
+cart.setAttribute('aria-labelledby', 'cart-title');
+cart.innerHTML = `
+  <form method="dialog">
+    <button class="bag-close" aria-label="Close cart" autofocus>&times;</button>
+    <h2 id="cart-title">Your Cart</h2>
+    <p data-cart-added hidden role="status"></p>
+    <div data-lines></div>
+    <p data-status aria-live="polite"></p>
+    <p class="bag-note">Preview only. Prices are illustrative.</p>
+    <button class="button red has-arrow">Continue Browsing</button>
+  </form>`;
+document.body.append(cart);
+cart.addEventListener('click', event => {
+  if (event.target !== cart) return;
+  const rect = cart.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) cart.close();
+});
 const itemCount = document.querySelector('[data-cart-count]');
 const detail = document.querySelector('#preview-product');
 const lines = cart.querySelector('[data-lines]');
 const addedNotice = cart.querySelector('[data-cart-added]');
 const products = new Map();
 const storageKey = 'ngPurePreviewCart';
-let quantities = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+function readBag(fallback = {}) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+    return Object.fromEntries(Object.entries(saved).filter(([, value]) =>
+      Number.isSafeInteger(value) && value > 0));
+  } catch {
+    return fallback;
+  }
+}
+let quantities = readBag();
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
-    quantities = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+    quantities = readBag(quantities);
     updateCart();
   }
 });
@@ -24,10 +54,15 @@ catalog.forEach(([key, name, price]) => {
   const row = document.createElement('div');
   row.className = 'cart-controls';
   const label = document.createElement('strong');
-  label.style.marginRight = 'auto';
+  const photo = document.createElement('img');
+  photo.alt = '';
+  photo.src = new URL(key === 'pepper' ? 'pepper-pouch.svg' : key + '.jpg', assetBase);
+  const controls = document.createElement('div');
+  controls.className = 'bag-steps';
   const count = document.createElement('span');
   function step(delta) {
     const button = document.createElement('button');
+    button.type = 'button';
     button.textContent = delta > 0 ? '+' : '\u2212';
     button.setAttribute('aria-label', (delta > 0 ? 'Add one ' : 'Remove one ') + name);
     button.onclick = () => {
@@ -38,7 +73,8 @@ catalog.forEach(([key, name, price]) => {
     };
     return button;
   }
-  row.append(label, step(-1), count, step(1));
+  controls.append(step(-1), count, step(1));
+  row.append(photo, label, controls);
   lines.append(row);
   products.set(key, {name, price, row, count, label});
 });
@@ -68,7 +104,10 @@ function updateCart() {
     total += price * qty;
     units += qty;
   });
-  sessionStorage.setItem(storageKey, JSON.stringify(quantities));
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify(quantities));
+  } catch { /* The current page can still hold a cart when storage is disabled. */ }
+  cart.classList.toggle('bag-empty', !units);
   itemCount.hidden = !units;
   itemCount.textContent = units;
   cart.querySelector('[data-status]').textContent = units ? 'Subtotal ' + money(total) : 'Your cart is empty.';
@@ -96,4 +135,5 @@ document.querySelector('.cart-link').addEventListener('click', event => {
 cart.addEventListener('close', () => itemCount.classList.remove('is-updated'));
 
 updateCart();
+if (location.hash === '#preview-cart') cart.showModal();
 })();

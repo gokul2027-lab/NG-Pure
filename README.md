@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-18 · Shared cart popup
+
+GitHub Pages preview on main. Consolidated cart markup, session state, quantity controls and product thumbnails in preview/shop/bag.js and bag.css. Updated index.html, preview/our-story/{about,index}.html, preview/shop/{index,black-pepper}.html, preview/recipes/index.html and preview/contact/index.html to use in-page bag buttons. No cart route, real orders or WooCommerce changes. Verified script syntax, matching triggers and relative asset paths. Browser interaction and session continuity to be checked on deployment.
+
 ### 2026-12-18 · Contact layout fidelity
 
 Updated preview/contact/index.html and contact.css on the main GitHub Pages preview. Corrected the shared heading selector conflict, matched the 1440px design proportions, form and icon colours, regular Playfair type and contact card spacing. The email card uses the dotted address shown in the supplied design, with the footer and form retaining their existing spelling. Kept the homepage navigation, motion, reel behaviour and footer. Local HTTP assets and links, field count and reel count passed. No production theme changes. Mailto still requires the visitor to send the draft.
