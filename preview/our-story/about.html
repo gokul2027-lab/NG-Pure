@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>window.ngLoaderStart=performance.now();document.documentElement.classList.add('ng-loading');setTimeout(()=>document.documentElement.classList.remove('ng-loading','ng-loader-ready','ng-loader-exit'),new URLSearchParams(location.search).get('loader')==='preview'?8500:3000);</script>
+<link rel="stylesheet" href="../../assets/loader.css?v=1">
+<script src="../../assets/loader.js?v=1" defer></script>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +19,13 @@
 <link rel="stylesheet" href="../shop/bag.css?v=4">
 </head>
 <body>
+  <div id="ng-site-loader" hidden aria-hidden="true">
+    <div class="ng-loader-content">
+      <div class="ng-loader-emblem"><img class="ng-loader-logo" src="../../assets/logo.svg" width="71" height="72" alt="" fetchpriority="high"></div>
+      <p class="ng-loader-tagline">Native Goodness, Pure By Origin</p>
+      <div class="ng-loader-track"><span class="ng-loader-progress"></span></div>
+    </div>
+  </div>
 <header class="site-header" id="top">
   <div class="shell nav-layout">
     <details class="mobile-nav">
