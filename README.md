@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.49 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.50 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Restore the approved homepage
+
+The owner declined the Kerala heritage trial. Reverted all decorative trial changes from 7463b36: removed both custom ornament assets, kasavu bands, lozenge heading dividers, floral corners, pepper-vine decorations, and the extra story/product outlining. Restored the exact pre-trial design from 77f8926 (including compact cream-and-gold banner lozenges, hidden hero arrows, smooth autoplay, floating CTA, and all earlier approved layouts and interactions). The homepage, template and CSS match the pre-trial Git blobs exactly after normalizing version/cache tokens. Bumped theme to 1.3.50 and six stylesheet references solely to ensure fresh caches. README retains the trial history. Base main 7463b36 verified against local hashes; use non-force GitHub API commit to preserve history. No WordPress production changes. Pages publication and live check follow.
 
 ### 2026-12-19 · Kerala heritage homepage trial
 

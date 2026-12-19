@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.49
+Version: 1.3.50
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -657,97 +657,4 @@ html.ng-loading .ng-reel-follower,body:has(dialog[open]) .ng-reel-follower{displ
   }
   /* Show a compact, in-place fallback on keyboard focus without moving the text. */
   .hero-carousel.has-floating-cta .hero-cta-badge:focus-visible{width:clamp(72px,7vw,96px)}
-}
-
-
-/* Kerala heritage trial — homepage only.
-   Kasavu textile edges, original Pookkalam-inspired floral medallions and
-   mural-inspired pepper-vine linework. No redesign of the approved sections. */
-.kerala-home,.kerala-home-footer{
-  --heritage-gold:#b8873c;
-  --heritage-weave:
-    linear-gradient(0deg,#89531e26,transparent 20%,#fff1c568 48%,transparent 70%,#83542120),
-    repeating-linear-gradient(90deg,#b17a322e 0 1px,transparent 1px 3px),
-    linear-gradient(90deg,#bb873c,#e4bd78 45%,#d8ae63 55%,#bb873c);
-}
-.kerala-home .quality-ticker,.kerala-home-footer{position:relative}
-.kerala-home .quality-ticker::before,.kerala-home .quality-ticker::after,
-.kerala-home .values::before,.kerala-home-footer::before{
-  content:"";position:absolute;inset-inline:0;pointer-events:none;z-index:1;
-  height:5px;background:var(--heritage-weave);
-  border-block:1px solid #a3773580;
-}
-.kerala-home .quality-ticker::before{top:0;height:3px}
-.kerala-home .quality-ticker::after{bottom:0}
-.kerala-home .values::before,.kerala-home-footer::before{top:0}
-
-/* Decorative headings retain their existing spacing: an engraved gold
-   lozenge between two soft tapered rules occupies only unused whitespace. */
-.kerala-home .section-intro{position:relative}
-.kerala-home .section-intro::after{
-  content:"";position:absolute;pointer-events:none;left:50%;bottom:-19px;
-  translate:-50% 0;width:106px;height:10px;
-  background:linear-gradient(90deg,transparent,#b8873c99 30%,#ad7836 50%,#b8873c99 70%,transparent);
-  clip-path:polygon(0 45%,46% 45%,50% 0,54% 45%,100% 45%,100% 55%,54% 55%,50% 100%,46% 55%,0 55%);
-}
-.kerala-home :is(.safety-panel,.social,.values){position:relative;isolation:isolate}
-.kerala-home :is(.safety-panel,.social)::before,
-.kerala-home :is(.safety-panel,.social)::after{
-  content:"";position:absolute;z-index:-1;pointer-events:none;aspect-ratio:1;
-  background:url("assets/kerala-pookkalam.webp") center/contain no-repeat;
-}
-.kerala-home .safety-panel::before{
-  width:clamp(116px,16vw,216px);left:9px;top:6px;opacity:.52;
-  mask-image:linear-gradient(115deg,#000 12%,#0009 57%,transparent 96%);
-}
-.kerala-home .safety-panel::after{
-  width:clamp(116px,16vw,216px);right:9px;top:6px;opacity:.52;
-  mask-image:linear-gradient(245deg,#000 12%,#0009 57%,transparent 96%);
-}
-.kerala-home .social::before{
-  width:clamp(150px,19vw,270px);left:max(12px,calc((100% - 1340px)/2));top:12px;opacity:.47;
-  mask-image:linear-gradient(120deg,#000 10%,#000a 53%,transparent 98%);
-}
-.kerala-home .social::after{
-  width:clamp(150px,19vw,270px);right:max(12px,calc((100% - 1340px)/2));top:12px;opacity:.47;
-  mask-image:linear-gradient(240deg,#000 10%,#000a 53%,transparent 98%);
-}
-
-/* Thin gold edging evokes the finishing on Kerala's traditional woodwork. */
-.kerala-home .story-image{outline:1px solid #b8873c9c;outline-offset:5px}
-.kerala-home .feature{box-shadow:inset 0 0 0 1px #daad5873}
-
-/* Pepper vine drawn in earth, brass and muted green — restricted to the
-   otherwise empty area alongside the story photo on wide screens. */
-@media(min-width:1120px){
-  .kerala-home .story>div:first-child{position:relative}
-  .kerala-home .story>div:first-child::after{
-    content:"";position:absolute;right:0;bottom:2px;pointer-events:none;
-    width:min(150px,calc(100% - 405px));height:250px;
-    background:url("assets/kerala-pepper-vine.webp") right bottom/contain no-repeat;
-    opacity:.64;
-    mask-image:linear-gradient(0deg,transparent,#000 10%,#000 92%,transparent);
-  }
-}
-.kerala-home .values::after{
-  content:"";position:absolute;pointer-events:none;z-index:-1;
-  right:clamp(8px,2.5vw,36px);bottom:8px;width:clamp(94px,10vw,150px);height:230px;
-  background:url("assets/kerala-pepper-vine.webp") right bottom/contain no-repeat;
-  opacity:.28;mask-image:linear-gradient(270deg,#000 20%,#000b 58%,transparent);
-}
-@media(max-width:1000px){
-  .kerala-home .safety-panel::before,.kerala-home .safety-panel::after{opacity:.31;width:clamp(90px,15vw,150px)}
-  .kerala-home .social::before,.kerala-home .social::after{opacity:.27;width:clamp(100px,17vw,170px)}
-}
-@media(max-width:720px){
-  .kerala-home .section-intro::after{bottom:-15px;width:84px}
-  .kerala-home .safety-panel::before,.kerala-home .social::before{width:112px;top:0;left:1px;opacity:.20}
-  .kerala-home .safety-panel::after,.kerala-home .social::after{width:112px;top:0;right:1px;opacity:.20}
-  .kerala-home .values::after{opacity:.16;height:140px;width:85px;right:0}
-  .kerala-home .story-image{outline-offset:3px}
-}
-@media(forced-colors:active){
-  .kerala-home :is(.quality-ticker,.safety-panel,.social,.values,.section-intro)::before,
-  .kerala-home :is(.quality-ticker,.safety-panel,.social,.values,.section-intro)::after,
-  .kerala-home .story>div:first-child::after,.kerala-home-footer::before{display:none}
 }
