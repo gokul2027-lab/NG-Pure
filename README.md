@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.56 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.57 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -65,6 +65,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | --- | --- |
 | Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
 | Motion | Sections are immediately visible, without scroll-triggered reveals; keep the continuous benefits ticker and approved banner slider/hover motion. Match the first slider navigation controls: round cream/yellow feature and story buttons, round white testimonial arrows, and cream gallery arrows with the original shared directional icon. The homepage uses the original gold moving-leaf progress rails on the left and the original cream/yellow previous/next pair on the right, in a shared fixed row 60px above the banner bottom. The left inset matches the heading/subheading. Respect reduced motion. |
+| Mobile navigation | A compact 44px circular cream control with two unequal red strokes morphs into a cream X on the red open state. Keep the native accessible disclosure, existing navigation links, 900px breakpoint, focus feedback and reduced-motion support. |
 | Food safety | Both cards rest at #F5EEE3 without a shadow. Hover or keyboard focus adds a dark lower shadow, 4 px lift and subtle 1.012 scale to the entire card; the colour and individual image scale remain unchanged. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
@@ -89,6 +90,12 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Modern mobile menu icon
+
+Replaced the basic hamburger character across all six connected pages and the WordPress homepage template with a custom two-stroke red icon inside a softly outlined 44px cream circle. The two strokes align into a neat cream X on a solid red circle while the native menu is open. The 280ms stroke morph and 230ms colour transition run only when reduced motion is not requested; forced colours and keyboard focus are supported. Kept the existing disclosure, navigation links, dropdown styling, brand/header proportions, 900px breakpoint, search and cart unchanged. Updated style.css (1.3.57), both homepage templates and all five inner-page HTML files; refreshed shared stylesheet and route cache keys. Base main e6a7d6f matched all nine edited file hashes. CSS structure, shared native disclosure/markup, cache references and existing motion.js syntax checks passed; rendered mobile open/closed state verification follows GitHub Pages deployment. WordPress production unchanged.
+
+The preceding banner release e6a7d6f deployed successfully. Verified the 60px control-row bottom inset, exact left/text alignment, symmetrical right inset, shared vertical center, arrow/track interaction and stable slide geometry at the available 1348px desktop viewport. Observed one brief blank frame during rapid slide reversal; the original crossfade is unchanged.
 
 ### 2026-12-19 · Fixed hero navigation row
 
