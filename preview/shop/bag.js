@@ -83,14 +83,14 @@ checkout.innerHTML = `
         <div><dt>Delivery</dt><dd>Calculated at live checkout</dd></div>
       </dl>
       <div class="checkout-total"><span>Estimated total</span><strong data-checkout-total></strong></div>
-      <p class="checkout-notice">Preview only. Delivery charges and payment availability will be confirmed when the live store is connected. No details are sent or payments processed.</p>
-      <button type="submit" form="checkout-form" class="button red has-arrow checkout-submit">Preview Order</button>
+      <p class="checkout-notice">Demo checkout: Place Order simulates confirmation only. No real order or payment is created. Delivery charges are confirmed at live checkout.</p>
+      <button type="submit" form="checkout-form" class="button red has-arrow checkout-submit">Place Order</button>
     </aside>
   </div>
   <div class="checkout-complete" hidden>
     <span class="checkout-check" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 32 32"><path d="m7 16 6 6L25 10" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <h3 tabindex="-1">Your checkout preview is ready.</h3>
-    <p>No order was placed, no payment was taken, and your delivery details were not sent. Your items are still in your bag.</p>
+    <h3 tabindex="-1">Your order has been successfully placed!</h3>
+    <p>This is a demo confirmation. No real order was created, no payment was taken, and your delivery details were not sent. Your items are still in your bag.</p>
     <button type="button" class="button red has-arrow" data-back-to-bag>Back To Bag</button>
     <button type="button" class="checkout-text-button" data-checkout-close>Continue Browsing</button>
   </div>`;
@@ -105,6 +105,7 @@ function resetCheckout() {
   checkoutForm.reset();
   checkoutBody.hidden = false;
   checkoutComplete.hidden = true;
+  checkout.classList.remove('is-confirmed');
   checkout.querySelector('#checkout-title').textContent = 'Checkout';
 }
 function openCheckout() {
@@ -144,7 +145,8 @@ checkoutForm.addEventListener('submit', event => {
   checkoutForm.reset();
   checkoutBody.hidden = true;
   checkoutComplete.hidden = false;
-  checkout.querySelector('#checkout-title').textContent = 'Order Preview';
+  checkout.classList.add('is-confirmed');
+  checkout.querySelector('#checkout-title').textContent = 'Order Confirmation (Demo)';
   checkoutComplete.querySelector('h3').focus({preventScroll:true});
 });
 cart.addEventListener('click', event => {

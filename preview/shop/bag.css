@@ -240,3 +240,16 @@ body:has(#preview-cart[open],#preview-checkout[open]) .ng-cursor{display:none}
   #preview-checkout[open]{animation:bag-open .24s ease-out}
   #preview-checkout .bag-close{transition:background .2s,box-shadow .2s}
 }
+
+
+/* The demo confirmation is a compact pop-up, not an empty checkout form. */
+#preview-checkout.is-confirmed{width:min(540px,calc(100% - 28px))}
+#preview-checkout.is-confirmed .checkout-head{padding-block:16px}
+#preview-checkout.is-confirmed .checkout-back{display:none}
+#preview-checkout.is-confirmed #checkout-title{font-size:clamp(20px,4.6vw,26px);line-height:1.2}
+#preview-checkout.is-confirmed .checkout-complete{padding-block:clamp(30px,5vw,54px)}
+#preview-checkout.is-confirmed .checkout-complete h3{font-size:clamp(25px,5.8vw,32px);text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+  #preview-checkout.is-confirmed .checkout-check{animation:checkout-confirm-in .38s cubic-bezier(.22,1,.36,1) both}
+  @keyframes checkout-confirm-in{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+}
