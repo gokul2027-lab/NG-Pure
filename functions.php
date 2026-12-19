@@ -131,7 +131,7 @@ function ng_pure_render_homepage() {
         $cards[ $key . '-link' ] = $url ? 'href="' . esc_url( $url ) . '"' : '';
         $cards[ $key . '-price' ] = $price_html ? '<p class="price">' . $price_html . '</p>' : '';
         $cards[ $key . '-buy' ] = $product
-            ? ng_pure_action( $can_add ? $product->add_to_cart_url() : $url, $can_add ? 'Add To Cart' : 'View Product', 'yellow' )
+            ? ng_pure_action( $can_add ? $product->add_to_cart_url() : $url, $can_add ? 'Add To Bag' : 'View Product', 'yellow' )
             : '<button type="button" class="button yellow" disabled>Coming soon</button>';
         if ( 'pepper' === $key ) {
             $product_url = $url ?: $home . '#pepper';

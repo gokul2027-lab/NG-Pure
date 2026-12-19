@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.59 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.60 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -65,7 +65,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | --- | --- |
 | Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
 | Motion | Sections are immediately visible, without scroll-triggered reveals; keep the continuous benefits ticker and approved banner slider/hover motion. Match the first slider navigation controls: round cream/yellow feature and story buttons, round white testimonial arrows, and cream gallery arrows with the original shared directional icon. The homepage uses the original gold moving-leaf progress rails on the left and the original cream/yellow previous/next pair on the right, in a shared fixed row 60px above the banner bottom. The left inset matches the heading/subheading. Respect reduced motion. |
-| Mobile navigation | All three compact header controls (menu, search, bag) share a 44px cream circle and thin red outline; the two unequal menu strokes morph into a cream X on the red open state. Keep the native accessible disclosure, existing navigation links, 900px breakpoint, focus feedback and reduced-motion support. |
+| Header navigation | Search and shopping bag share a 44px cream circle and thin red outline at every viewport; the compact menu matches them; the two unequal menu strokes morph into a cream X on the red open state. Keep the native accessible disclosure, existing navigation links, 900px breakpoint, focus feedback and reduced-motion support. |
 | Food safety | Both cards rest at #F5EEE3 without a shadow. Hover or keyboard focus adds a dark lower shadow, 4 px lift and subtle 1.012 scale to the entire card; the colour and individual image scale remain unchanged. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
@@ -90,6 +90,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Header circles on all devices and Add To Bag labels
+
+Extended the approved compact 44px cream/red-outline search and shopping-bag buttons to every viewport by relocating the shared circle, hover, focus and reduced-motion/forced-colour rules outside the 900px breakpoint. Mobile menu's visibility, stroke morph and red open state remain unchanged. Kept the existing desktop navigation grid, action sizes, icons, menu, search and bag interactions. Interpreted the owner's “add to bad” as “Add To Bag”, matching the product detail design and bag popup terminology: all eleven old visible Add To Cart labels (including the product dialogs) were replaced, and functions.php now emits Add To Bag for simple purchasable products; the existing data-add attributes, WooCommerce add_to_cart_url call and cart logic are unchanged. Updated style.css (1.3.60), six static HTML cache/route references, functions.php and README. Included the pending 20% yellow wave visibility refinement from review commit bc79db1, whose parent matches main aec02bc. All nine base file hashes matched, CSS structure, global selector scope, six-page label/cache checks and Node syntax passed. PHP runtime and WooCommerce staging are unavailable here, so the server-generated label was source-checked only. Review branch prepared; publish approved batch to main for Pages visual verification. No production WordPress change.
 
 ### 2026-12-19 · Slightly stronger yellow wave pattern
 
