@@ -16,7 +16,7 @@ If the new chat cannot see the workspace, attach the latest theme ZIP. The ZIP i
 
 1. Check the current user request and any uncommitted edits before changing files. The theme includes product hover images and intentional slider, button and ticker motion. Scroll-triggered heading/section reveals are disabled.
 2. Compare the latest main branch with the local checkout before pushing. Keep index.html in sync with template-parts/home.html.
-3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. Custom product listing, detail, cart and checkout designs remain separate work. The current theme uses standard WooCommerce views for those pages.
+3. Test in staging before launch. Confirm product data, delivery terms, licence, social links and real checkout. The static product listing, product detail, cart and checkout designs are implemented; production WooCommerce integration and verified shipping/payment configuration remain separate work. The WordPress theme still uses standard WooCommerce views for these pages.
 
 ## Where to work
 
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Shared checkout pop-up
+
+Completed the static checkout flow as a native accessible dialog that opens directly from the existing cart on Home, Our Story, Shop, Black Pepper detail, Recipes and Contact. The cart is closed before checkout opens, and Back to Bag restores it without changing items. Checkout uses the existing Playfair Display, Inria Serif and Prociono typography, warm paper/peach and maroon palette, rounded buttons, blurred backdrop and existing pack assets. Desktop gets a two-column delivery/payment-preference form and order summary; mobile stacks the same content in a scrollable panel. The summary uses actual preview cart quantities and prices, with delivery explicitly deferred to live checkout. Indian contact and PIN validation, readonly India country, illustrative online/COD preferences and a non-network demo completion are included. No payment data is collected; the form uses method=dialog, prevents submission, clears entered details on close/completion, and keeps only existing cart quantities in sessionStorage. No order, payment or shipping quote is created. Updated preview/shop/bag.js and bag.css plus six HTML cache references (5-checkout); no changes to homepage layout or WordPress checkout. Source markup, JS syntax, CSS block and all six script-reference checks passed; simulated runtime tests passed for empty-cart protection, quantity changes, multi-item summaries, totals, validation, demo completion, privacy reset, back to cart and focus return. Local rendered testing remains unavailable because the Chromium executable is missing. Base main 77875c4 verified against local file hashes; GitHub branch sync follows. Live WooCommerce shipping, taxes, payment gateways, security and order creation remain to be integrated and tested on staging.
 
 ### 2026-12-19 · Shared page typography and spacing
 
