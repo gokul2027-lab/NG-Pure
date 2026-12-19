@@ -57,3 +57,17 @@
   .pepper-notes h2{margin-bottom:10px}
   .product-search{width:34px}
 }
+
+@media(max-width:820px){
+  .detail-layout{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pack-gallery{position:static;width:min(100%,600px);margin-inline:auto}
+  .pepper-info{min-width:0}
+  .pepper-info .page-title{font-size:clamp(30px,7.5vw,42px)}
+  .pepper-info h1 br{display:none}
+}
+@media(max-width:400px){
+  .pack-thumbs{gap:6px}
+  .pack-thumbs button{min-height:44px}
+  .button.bag-add{padding-inline:16px;gap:8px}
+  .bag-add .has-arrow{gap:7px}
+}

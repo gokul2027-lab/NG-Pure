@@ -176,3 +176,25 @@
 /* The full-width founders portrait replaces the temporary harvest backdrop. */
 .about-founders{height:728px;background:var(--peach) url("../../assets/hero-harvest.jpg") 72% center/cover no-repeat}
 .about-founders .founders-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* The artwork remains full-bleed on desktop; leave room for the copy on tablets. */
+@media(min-width:721px) and (max-width:900px){
+  .about-copy .page-title{font-size:clamp(36px,4.8vw,46px)}
+  .has-art .about-intro{min-height:360px}
+}
+@media(max-width:720px){
+  .about-copy .page-title{font-size:clamp(34px,8.5vw,52px)}
+  .about-copy .page-title br{display:none}
+  .about-actions .button{flex:0 1 auto;min-height:48px}
+  .about-steps{grid-auto-rows:auto}
+  .about-steps li{min-height:0}
+  .about-steps.can-stack > li{position:relative;top:auto}
+}
+@media(max-width:400px){
+  .about-actions{width:100%;gap:8px}
+  .about-actions .button{font-size:15px;padding-inline:13px}
+  .about-steps li{padding-inline:18px}
+}
+@media(max-width:1000px){
+  .about-founders{height:clamp(240px,65vw,650px)}
+}

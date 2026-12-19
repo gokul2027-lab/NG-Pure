@@ -253,3 +253,39 @@ body:has(#preview-cart[open],#preview-checkout[open]) .ng-cursor{display:none}
   #preview-checkout.is-confirmed .checkout-check{animation:checkout-confirm-in .38s cubic-bezier(.22,1,.36,1) both}
   @keyframes checkout-confirm-in{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
 }
+
+/* Keep modals within the visible viewport, including when the mobile keyboard opens. */
+@media(max-width:760px){
+  #preview-cart{width:min(554px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  #preview-checkout{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  #preview-checkout .checkout-back{min-height:44px}
+  #preview-checkout .checkout-summary-heading{flex-wrap:wrap}
+  #preview-checkout .checkout-complete{min-height:0;overflow:auto}
+}
+@media(max-width:540px){
+  #preview-cart .bag-row:not([hidden]){grid-template-columns:30% minmax(0,1fr);gap:14px 5%;padding-block:20px}
+  #preview-cart .bag-row img{grid-row:auto}
+  #preview-cart .bag-row > div{min-width:0;overflow-wrap:break-word}
+  #preview-cart .bag-actions{grid-column:1/-1;flex-wrap:wrap}
+  #preview-cart .bag-steps button{min-width:44px;min-height:44px}
+}
+@media(max-width:360px){
+  #preview-cart{--gutter:16px}
+  #preview-cart .bag-total{font-size:19px}
+  #preview-cart .bag-steps span{min-width:40px}
+  #preview-checkout{--checkout-gutter:14px}
+  #preview-checkout .checkout-line{grid-template-columns:49px minmax(0,1fr);row-gap:4px}
+  #preview-checkout .checkout-line img{grid-row:span 2;align-self:start}
+  #preview-checkout .checkout-line>strong{grid-column:2}
+  #preview-checkout .checkout-total{flex-wrap:wrap}
+  #preview-checkout .button{font-size:16px;padding-inline:12px}
+}
+@media(max-height:620px){
+  #preview-cart[open]{display:block}
+  #preview-cart [data-lines]{overflow:visible}
+  #preview-cart .bag-summary{margin-top:16px}
+  #preview-checkout .checkout-head{padding-block:8px;gap:12px}
+  #preview-checkout .checkout-back{min-height:32px}
+  #preview-checkout .checkout-heading{gap:0}
+  #preview-checkout .checkout-complete{min-height:0;overflow:auto}
+}

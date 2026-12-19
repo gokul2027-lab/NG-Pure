@@ -363,8 +363,10 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
   .admin-bar .site-header { top: 46px; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   :root { scroll-padding-top: 84px; }
+}
+@media (max-width: 720px) {
   .gallery-expand { width: 32px; height: 32px; font-size: 18px; }
 }
 
@@ -475,3 +477,7 @@ body:has(.gallery-dialog[open], #preview-cart[open], #preview-information[open])
 
 body:has(.ng-video-popup[open], #preview-product[open]){overflow:hidden}
 
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { scroll-padding-top: 72px; }
+}

@@ -83,7 +83,7 @@
   // The links and disclosures continue to work before the script loads.
   const menu = document.querySelector('.mobile-nav');
   if (menu) {
-    matchMedia('(max-width: 720px)').addEventListener('change', () => { menu.open = false; });
+    matchMedia('(max-width: 900px)').addEventListener('change', () => { menu.open = false; });
     menu.addEventListener('click', event => {
       if (event.target.closest('a')) menu.open = false;
     });

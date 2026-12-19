@@ -83,7 +83,7 @@
   // The links and disclosures continue to work before the script loads.
   const menu = document.querySelector('.mobile-nav');
   if (menu) {
-    matchMedia('(max-width: 720px)').addEventListener('change', () => { menu.open = false; });
+    matchMedia('(max-width: 900px)').addEventListener('change', () => { menu.open = false; });
     menu.addEventListener('click', event => {
       if (event.target.closest('a')) menu.open = false;
     });
@@ -522,7 +522,7 @@ document.querySelectorAll('.hero-carousel, .origin').forEach(root => {
     const height = Math.max(...cards.map(card => card.offsetHeight));
     const top = inset + 16;
     list.style.setProperty('--step-top', top + 'px');
-    list.classList.toggle('can-stack', top + height + 16 <= window.innerHeight);
+    list.classList.toggle('can-stack', window.innerWidth > 720 && top + height + 16 <= window.innerHeight);
   };
   const observer = new ResizeObserver(measure);
   if (header) observer.observe(header);

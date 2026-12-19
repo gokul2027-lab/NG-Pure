@@ -78,3 +78,22 @@
   #enquiry .button{margin-top:46px}
   #draft-info{bottom:80px;font-size:12px}
 }
+
+@media(max-width:900px){
+  .connect{max-width:600px}
+  .connect-title{flex-direction:column;align-items:start;gap:14px}
+  .connect-title p{width:auto;max-width:490px}
+  .connect-grid{grid-template-columns:minmax(0,1fr)}
+  .connect-grid a{min-height:178px;padding:22px}
+  .connect-grid h3{font-size:24px}
+  .connect-grid span{font-size:16px}
+  .connect-grid img{width:100px}
+  .forward{right:22px}
+  .dialog .icon-button{width:44px;height:44px}
+}
+@media(max-width:400px){
+  #enquiry{--pad:18px}
+  #enquiry .button{padding-inline:12px}
+  .connect-grid a{padding:18px}
+  .forward{right:18px}
+}

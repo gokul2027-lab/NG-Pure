@@ -53,3 +53,15 @@ body:has(.method[open]){overflow:hidden}
 }
 .dialog .icon-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:var(--red);font-size:26px;line-height:1;cursor:pointer}
 .gallery-close{float:right}
+
+@media(max-width:900px){
+  .recipe-intro .shell{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:30px 40px;min-height:0}
+  .recipe-intro img{max-width:430px;justify-self:center}
+  .recipe-feature .dish-copy{min-width:0}
+  .method{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+  .method .icon-button{width:44px;height:44px}
+}
+@media(max-width:400px){
+  .recipe-feature .dish-copy{padding:20px}
+  .dish-copy .button{max-width:100%;padding-inline:16px}
+}
