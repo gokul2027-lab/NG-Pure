@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.58 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.59 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -90,6 +90,12 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Slightly stronger yellow wave pattern
+
+Raised the existing grain/wave artwork visibility from 15% to 20% by reducing only the yellow overlay from 85% to 80% in the shared .grain rule used by the FSSAI panel and Instagram sections. Preserve the exact artwork, base yellow, text colours/opacity, cards, layout and interactions. The shared Instagram sections on other pages inherit the same pattern. Estimated minimum contrast over all actual grain pixels is 9.06:1 for dark headings, above 4.5:1 for the existing partially opaque body copy, and 3.57:1 for the large red italic heading emphasis. Updated style.css (1.3.59) and cache/route references across six static pages. Base main aec02bc matched all eight edited source hashes. CSS and contrast calculations passed. Review branch publication and visual verification follow owner approval; WordPress production unchanged.
+
+The previous header-circles release aec02bc was approved, deployed and checked on Home and Our Story at 390 × 844: all three controls have identical 44px circles and 1px red-tinted borders, with zero horizontal overflow. Home search opened with the product suggestions and the empty demo bag opened and closed correctly.
 
 ### 2026-12-19 · Matching mobile header icon circles
 
