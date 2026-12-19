@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.45
+Version: 1.3.46
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -99,7 +99,8 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   /* Figma Home uses a 1440 × 654 canvas with 100px left inset. */
   .hero-landscape{left:-.69444%;width:102.22222%}
   .hero-layout{width:min(100%,1440px);min-height:min(45.41667vw,654px);grid-template-columns:55.41667% 44.58333%}
-  .hero-copy{margin-left:12.53133%;padding:0 0 min(.41667vw,6px)}
+  /* Reference: 102 px inset on the 1150 px banner (8.87% of the full canvas). */
+  .hero-copy{margin-left:16%;padding:0 0 min(.41667vw,6px)}
   .hero :is(h1,h2){font-size:min(5.27778vw,76px);line-height:.94737;max-width:min(38.95834vw,561px);padding-bottom:min(1.31944vw,19px);margin-bottom:min(.69444vw,10px)}
   .hero-break{display:initial}
   .hero :is(h1,h2){white-space:nowrap}

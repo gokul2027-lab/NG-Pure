@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.45 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.46 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Banner text reference alignment
+
+Matched the owner's new 1150 × 527 banner reference: heading and description share the left baseline at approximately 102 px (8.87% of the full banner). On the 1440 px desktop layout this is a 16% inset of the existing 55.41667% copy column, or 127.68 px. Retain the existing font sizes, widths, line breaks and inter-text spacing; the preceding zero-height CTA grid centers the heading/description group vertically without hidden link space. Applied to all three desktop slides, leaving artwork, banner height, responsive layouts, floating interactions, and scroll-reveal removal unchanged. Updated style.css, six shared asset cache references, and version 1.3.46. Verified proportion calculation, markup and asset version consistency; prior Pages build remained queued and the live page still served 1.3.44, so updated rendered alignment must be checked after successful deployment. Base main c6dc577; GitHub API sync. No WordPress production changes.
+
 
 ### 2026-12-19 · Static section scrolling and centered banner copy
 
