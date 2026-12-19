@@ -1,0 +1,91 @@
+/* Inner-page layout corrections. Loaded after page-specific and shared modal styles.
+   Keep the approved desktop canvas and homepage design untouched. */
+@media(max-width:1024px){
+  .ng-inner-page{max-inline-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .ng-inner-page .shell{width:min(1180px,calc(100% - 40px));min-inline-size:0}
+  .ng-inner-page main :is(.about-intro,.detail-layout,.recipe-intro .shell,.talk-layout,.connect-grid,.catalog-grid,.values-grid,.social-grid){min-inline-size:0}
+  .ng-inner-page :is(.about-intro,.detail-layout,.recipe-intro .shell,.talk-layout,.connect-grid,.catalog-grid,.values-grid,.social-grid)>*{min-inline-size:0}
+  .ng-inner-page :is(.page-title,.page-section-heading,.page-intro-copy,.product-copy,.pepper-info,.dish-copy,.connect-title){overflow-wrap:break-word;min-inline-size:0}
+  .ng-inner-page main img{max-inline-size:100%}
+  .ng-inner-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-inner-page .catalog-grid .product-copy{min-inline-size:0}
+  .ng-inner-page .catalog-grid .product-copy .button{min-inline-size:0;max-inline-size:100%;white-space:normal}
+}
+@media(max-width:900px){
+  .ng-inner-page .shell{width:calc(100% - 32px)}
+  .ng-inner-page .nav-layout{min-height:68px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .ng-inner-page .nav-actions{min-width:0;gap:4px}
+  .ng-inner-page .product-search{width:44px;height:44px;flex:none}
+  .ng-inner-page .about-intro{grid-template-columns:minmax(0,1fr);text-align:center;gap:18px;padding-block:32px}
+  .ng-inner-page .about-copy{align-items:center}
+  .ng-inner-page .about-copy .page-title{font-size:clamp(34px,7.2vw,52px);max-width:13ch;text-wrap:balance}
+  .ng-inner-page .about-copy .page-title br{display:none}
+  .ng-inner-page .about-actions{justify-content:center}
+  .ng-inner-page .about-still{width:min(100%,480px);margin-inline:auto}
+  .ng-inner-page .about-hero.has-art{display:flex;flex-direction:column}
+  .ng-inner-page .has-art .about-intro{grid-template-columns:minmax(0,1fr);min-height:0;padding:32px 0 0}
+  .ng-inner-page .has-art .about-art{position:relative;order:2;aspect-ratio:1.6;z-index:0;mask-image:linear-gradient(transparent,#000 22%)}
+  .ng-inner-page .has-art .about-art img{position:absolute;inset:0;object-position:right center}
+  .ng-inner-page .about-steps{grid-auto-rows:auto}
+  .ng-inner-page .about-steps.can-stack>li{position:relative;top:auto}
+  .ng-inner-page .about-purpose article{grid-template-columns:minmax(0,1fr);padding:clamp(16px,3vw,26px);gap:20px}
+  .ng-inner-page .about-purpose article p{max-width:55ch}
+  .ng-inner-page .about-purpose article img{height:auto;min-height:0;aspect-ratio:554/407}
+  .ng-inner-page .detail-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ng-inner-page .pack-gallery{width:min(100%,600px);position:static;margin-inline:auto}
+  .ng-inner-page .pepper-info .page-title{font-size:clamp(30px,6.2vw,44px)}
+  .ng-inner-page .pepper-info .page-title br{display:none}
+  .ng-inner-page .recipe-intro .shell{min-height:0;grid-template-columns:minmax(0,1fr);gap:24px}
+  .ng-inner-page .recipe-intro img{max-width:min(100%,430px)}
+  .ng-inner-page .talk-layout{grid-template-columns:minmax(0,1fr);max-width:600px}
+  .ng-inner-page .connect{max-width:600px}
+  .ng-inner-page #enquiry{min-inline-size:0;width:100%}
+  .ng-inner-page #enquiry :is(input,textarea){font-size:16px;max-width:100%}
+  .ng-inner-page #draft-info{display:block;position:static;width:auto;margin-top:10px;opacity:.85}
+  .ng-inner-page #enquiry .button{margin-top:24px}
+}
+@media(max-width:600px){
+  .ng-inner-page .shell{width:calc(100% - 32px)}
+  .ng-inner-page .page-breadcrumb{margin-bottom:20px}
+  .ng-inner-page main .page-title{font-size:clamp(32px,9vw,43px);line-height:1.08}
+  .ng-inner-page .page-intro-copy{font-size:16px;line-height:1.6}
+  .ng-inner-page .about-actions{gap:10px;width:100%}
+  .ng-inner-page .about-actions .button{max-width:100%;white-space:normal}
+  .ng-inner-page .about-story .origin-body{grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-rows:auto auto auto auto;gap:18px 10px;padding-inline:0}
+  .ng-inner-page .origin-slide h3{grid-area:1/1/2/-1;font-size:clamp(23px,6.5vw,30px);line-height:1.2;text-wrap:balance}
+  .ng-inner-page .origin-slide h3 br{display:none}
+  .ng-inner-page .origin-landscape{grid-area:2/1;align-self:center;width:94%;height:auto;aspect-ratio:4/3;margin:0 0 0 3%;transform:rotate(-3deg)}
+  .ng-inner-page .origin-portrait{grid-area:2/2;align-self:center;width:86%;height:auto;aspect-ratio:3/4;margin:0 5% 0 0;transform:rotate(3deg)}
+  .ng-inner-page .origin-slide p{grid-area:3/1/4/-1;max-width:100%;font-size:16px;margin:2px 0 0}
+  .ng-inner-page .origin-controls{grid-area:4/1/5/-1;gap:12px}
+  .ng-inner-page .about-steps li{min-height:0;grid-template-columns:minmax(0,1fr);gap:15px;padding:52px 20px 30px}
+  .ng-inner-page .about-steps h3{font-size:clamp(26px,7.7vw,34px)}
+  .ng-inner-page .pack-frame{border-radius:12px}
+  .ng-inner-page .pack-thumbs{gap:8px}
+  .ng-inner-page .pack-thumbs button{min-height:44px}
+  .ng-inner-page .bag-add{min-height:54px;gap:10px;padding-inline:16px}
+  .ng-inner-page .bag-add>span:last-child{white-space:nowrap}
+  .ng-inner-page .recipe-feature article{width:min(100%,480px);grid-template-columns:minmax(0,1fr)}
+  .ng-inner-page .recipe-feature article img{height:auto;aspect-ratio:362/269}
+  .ng-inner-page .recipe-feature .dish-copy{padding:22px}
+  .ng-inner-page .connect-grid span{overflow-wrap:anywhere}
+  .ng-inner-page .catalog-grid,.ng-inner-page .values-grid,.ng-inner-page .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ng-inner-page .footer-content{column-gap:16px}
+  .ng-inner-page .footer-content address p{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .ng-inner-page .values-grid{grid-template-columns:minmax(0,1fr)}
+  .ng-inner-page .about-actions .button{font-size:15px;padding-inline:12px}
+  .ng-inner-page .footer-bottom .shell{font-size:14px}
+}
+@media(max-width:360px){
+  .ng-inner-page .catalog-grid{grid-template-columns:minmax(0,1fr)}
+  .ng-inner-page .about-actions{flex-direction:column;align-items:stretch}
+  .ng-inner-page .about-actions .button{width:100%;min-height:48px}
+  .ng-inner-page .pack-thumbs{gap:6px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .ng-inner-page .nav-layout{min-height:56px}
+  .ng-inner-page .nav-layout .brand img{width:44px}
+  .ng-inner-page .about-intro{padding-block:24px}
+}

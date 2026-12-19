@@ -522,7 +522,7 @@ document.querySelectorAll('.hero-carousel, .origin').forEach(root => {
     const height = Math.max(...cards.map(card => card.offsetHeight));
     const top = inset + 16;
     list.style.setProperty('--step-top', top + 'px');
-    list.classList.toggle('can-stack', window.innerWidth > 720 && top + height + 16 <= window.innerHeight);
+    list.classList.toggle('can-stack', window.innerWidth > 900 && top + height + 16 <= window.innerHeight);
   };
   const observer = new ResizeObserver(measure);
   if (header) observer.observe(header);

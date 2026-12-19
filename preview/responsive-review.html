@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NG Pure | Responsive review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5eee3;color:#2a200c;font:15px/1.5 system-ui,sans-serif}
+header,main{width:min(1200px,calc(100% - 32px));margin:auto}
+header{padding:28px 0 12px}
+h1{font:500 30px/1.2 Georgia,serif;margin:0 0 8px;color:#7a140c}
+p{margin:0 0 12px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:16px 0}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+button,select{font:inherit;min-height:44px;border:1px solid #b92418;border-radius:10px;padding:8px 14px;background:#faf8f4;color:#2a200c}
+button{cursor:pointer;background:#b92418;color:white;font-weight:600}
+button:disabled{opacity:.55}
+.stage{overflow:auto;max-width:100%;padding:12px;background:#e8ddce;border-radius:12px}
+iframe{display:block;border:0;background:white;margin:auto;box-shadow:0 3px 18px #2a200c26}
+#result{margin:12px 0;font-variant-numeric:tabular-nums;font-weight:600}
+.report{overflow:auto;border:1px solid #2a200c25;border-radius:12px;margin:18px 0 40px;background:#faf8f4}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid #2a200c18;vertical-align:top}
+th{white-space:nowrap;background:#f6e1ce}
+.good{color:#36693d;font-weight:700}.bad{color:#b92418;font-weight:700}
+#probe{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1}
+</style>
+</head>
+<body>
+<header>
+<h1>Responsive review</h1>
+<p>Inspect any NG Pure page at its actual embedded CSS viewport width. This review page does not change the storefront.</p>
+<a href="../index.html">Return to NG Pure</a>
+</header>
+<main>
+<div class="controls">
+<label>Page<select id="page"><option value="story">Our Story</option><option value="shop">Shop</option><option value="pepper">Black Pepper</option><option value="recipes">Recipes</option><option value="contact">Contact</option><option value="home">Home</option></select></label>
+<label>Viewport<select id="size"><option value="320,568">320 × 568</option><option value="360,800">360 × 800</option><option value="390,844" selected>390 × 844</option><option value="768,1024">768 × 1024</option><option value="844,390">844 × 390 landscape</option><option value="1024,768">1024 × 768</option><option value="1440,900">1440 × 900</option></select></label>
+<button id="run" type="button">Check all pages</button>
+</div>
+<div id="result" role="status">Loading preview…</div>
+<div class="stage"><iframe id="view" title="NG Pure device preview" width="390" height="844"></iframe></div>
+<div class="report">
+<table><thead><tr><th>Page</th><th>Viewport</th><th>Overflow</th><th>Navigation</th><th>Primary columns</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</main>
+<iframe id="probe" title="Layout test frame" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+(() => {
+  const pages={
+    home:{name:"Home",url:"../index.html",grid:".catalog-grid",cols:w=>w<=360?1:w<=900?2:4},
+    story:{name:"Our Story",url:"our-story/about.html",grid:".about-intro",cols:w=>w<=900?1:2},
+    shop:{name:"Shop",url:"shop/index.html",grid:".catalog-grid",cols:w=>w<=360?1:w<=1024?2:4},
+    pepper:{name:"Black Pepper",url:"shop/black-pepper.html",grid:".detail-layout",cols:w=>w<=900?1:2},
+    recipes:{name:"Recipes",url:"recipes/index.html",grid:".recipe-intro .shell",cols:w=>w<=900?1:2},
+    contact:{name:"Contact",url:"contact/index.html",grid:".talk-layout",cols:w=>w<=940?1:2}
+  };
+  const byId=id=>document.getElementById(id);
+  const view=byId("view"),probe=byId("probe"),page=byId("page"),size=byId("size"),result=byId("result"),rows=byId("rows"),run=byId("run");
+  const version=new URLSearchParams(location.search).get("v")||"responsive-review";
+  let token=0;
+  function load(frame,entry,w,h) {
+    return new Promise((resolve,reject)=>{
+      frame.width=w;frame.height=h;
+      const deadline=setTimeout(()=>reject(Error("Page took too long to load")),18000);
+      frame.onload=async()=>{
+        clearTimeout(deadline);
+        try{
+          const doc=frame.contentDocument;
+          if(!doc?.querySelector("main")) throw Error("Page unavailable");
+          if(doc.fonts) await Promise.race([doc.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          resolve(doc);
+        }catch(err){reject(err);}
+      };
+      const url=new URL(entry.url,location.href);
+      url.searchParams.set("v",version);
+      frame.src=url.href;
+    });
+  }
+  function audit(doc,entry,w,h){
+    const win=doc.defaultView,root=doc.documentElement;
+    const overflow=Math.max(0,root.scrollWidth-root.clientWidth);
+    const mobile=win.getComputedStyle(doc.querySelector(".mobile-nav")).display!=="none";
+    const columns=win.getComputedStyle(doc.querySelector(entry.grid)).gridTemplateColumns.trim().split(/\s+/).length;
+    const expected=entry.cols(win.innerWidth);
+    const pass=overflow<=2&&mobile===(win.innerWidth<=900)&&columns===expected&&Math.abs(win.innerWidth-w)<=1;
+    return {overflow,mobile,columns,expected,pass,w:win.innerWidth,h:win.innerHeight};
+  }
+  function writeRow(entry,m){
+    const tr=document.createElement("tr");
+    for (const label of [entry.name,m.w+" × "+m.h,m.overflow+" px",m.mobile?"Compact":"Desktop",m.columns+" / "+m.expected,m.pass?"Pass":"Check"]){
+      const td=document.createElement("td");td.textContent=label;tr.append(td);
+    }
+    tr.lastElementChild.className=m.pass?"good":"bad";
+    rows.append(tr);
+  }
+  async function show(){
+    const id=++token;
+    const entry=pages[page.value],[w,h]=size.value.split(",").map(Number);
+    result.textContent="Loading "+entry.name+" at "+w+" px…";
+    try{
+      const doc=await load(view,entry,w,h);
+      if(id!==token)return;
+      const m=audit(doc,entry,w,h);
+      result.textContent=entry.name+" · "+m.w+" × "+m.h+" · "+m.overflow+" px horizontal overflow · "+(m.pass?"Layout checks passed":"Check layout");
+      result.className=m.pass?"good":"bad";
+    }catch(err){if(id===token){result.textContent=err.message;result.className="bad";}}
+  }
+  page.addEventListener("change",show);size.addEventListener("change",show);
+  run.addEventListener("click",async()=>{
+    run.disabled=true;rows.replaceChildren();
+    let count=0,passed=0;
+    const sizes=[[320,568],[390,844],[768,1024],[844,390],[1024,768],[1440,900]];
+    for(const entry of Object.values(pages))for(const [w,h] of sizes){
+      run.textContent="Checking "+(count+1)+" / "+(sizes.length*Object.keys(pages).length);
+      try{
+        const doc=await load(probe,entry,w,h);
+        const m=audit(doc,entry,w,h);writeRow(entry,m);if(m.pass)passed++;
+      }catch(err){const tr=document.createElement("tr");for(const label of [entry.name,w+" × "+h,"—","—","—",err.message]){const td=document.createElement("td");td.textContent=label;tr.append(td);}tr.lastElementChild.className="bad";rows.append(tr);}
+      count++;
+    }
+    probe.src="about:blank";
+    run.disabled=false;run.textContent="Check all pages";
+    result.textContent=passed+" / "+count+" layout checks passed. Inspect the report below.";
+    result.className=passed===count?"good":"bad";
+  });
+  show();
+})();
+</script>
+</body>
+</html>

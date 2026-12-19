@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.53 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.54 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Inner-page responsive corrections and device review
+
+After the owner reported that only Home was responsive, verified deployed product-detail HTML referenced the previous responsive CSS and had a correct viewport at the available desktop browser size. The original browser executable is unavailable and the cloud browser has no viewport resizing API. Added preview/responsive.css, loaded last on the five inner pages only, with consistent tablet/mobile gutters, explicit shrinkable grids and mobile-first content widths. About reflows the intro, origin story images and purpose cards; Shop retains two columns through 1024px (one on very narrow phones); Black Pepper stacks gallery and details through 900px; Recipes and Contact retain readable stacked layouts and Contact's mail-draft guidance stays in flow. Footer and touch targets respect mobile widths. Moved charset/viewport metadata ahead of loader script in inner pages; static navigation links on all six pages use a release cache key so moving between pages cannot silently reuse the previous cached HTML. No homepage visual styling changed. Added an unlinked noindex device-width review (preview/responsive-review.html) with same-origin rendered iframes and horizontal overflow, navigation and grid-column checks for six sizes across all pages; it is a test utility, not a storefront feature. Node syntax and CSS structural checks passed; all six HTML route/cache/viewport and relative asset references passed except the two previously documented optional About images. Base main 4977a66 matched the working copies. Prepared a review branch; visual device-width checks follow publication on GitHub Pages. No real order, payment or WordPress production change.
 
 ### 2026-12-19 · Responsive storefront across all six pages
 
