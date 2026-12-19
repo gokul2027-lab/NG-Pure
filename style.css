@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.47
+Version: 1.3.48
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -518,21 +518,27 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 .hero-scene h2{font-weight:500}
 .hero-controls:not([hidden]){display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0;z-index:3;padding-bottom:clamp(8px,1.3vw,20px);pointer-events:none}
 .hero-controls button{pointer-events:auto}
-/* Banner only: the leaf progress tracks remain the visible slide controls. */
+/* Compact, spice-inspired lozenges: keep the original 44px touch targets. */
 .hero-carousel .hero-controls .feature-arrow{display:none;pointer-events:none}
-.hero-controls [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;height:44px;cursor:pointer;border-radius:5px;filter:drop-shadow(0 1px 3px #170a02)}
-.hero-controls button:focus-visible{outline:2px solid white;outline-offset:-3px}
-.hero-controls [data-track]{width:clamp(62px,6vw,84px)}
-.hero-controls span{position:relative;width:calc(100% - 12px);height:2px;background:#fff7e789;border-radius:2px}
-.hero-controls [data-track]:hover span{background:#fff7e7}
-.hero-controls [aria-current] span{background:#ffda8077}
+.hero-controls [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;border-radius:6px;filter:drop-shadow(0 1px 3px #170a02b3)}
+.hero-controls button:focus-visible{outline:2px solid #f5eee3;outline-offset:-4px}
+.hero-controls [data-track] span{position:relative;width:8px;height:8px;overflow:hidden;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,4px 100%,0 50%);background:#f5eee3cc}
+.hero-controls [data-track]:hover span{background:#f5eee3}
+.hero-controls [data-track][aria-current] span{width:32px;background:#e4b767a8}
 .hero-controls i{display:none}
-.hero-controls [aria-current] i{display:block;position:absolute;left:-100%;width:100%;height:100%;color:#ffcd47;transform:translateX(100%)}
-.hero-controls [aria-current] span{clip-path:inset(-18px -8px -5px 0)}
-.hero-controls i::before{content:"";position:absolute;inset:0;background:currentColor}
-.hero-controls i::after{content:"";position:absolute;right:-7px;bottom:1px;width:16px;height:16px;background:currentColor;clip-path:path("M8 16 C8 7 2 5 0 5 Q0 13 7 14 L7 16 Z M8 16 Q7 6 16 2 Q16 12 9 14 L9 16 Z")}
-@media(max-width:1000px),(max-height:500px){
-  .hero-controls [data-track]{width:clamp(44px,18vw,76px)}
+.hero-controls [data-track][aria-current] i{display:block;position:absolute;inset:0 auto 0 -100%;width:100%;height:100%;background:#ffdb86;transform:translateX(100%)}
+@media(prefers-reduced-motion:no-preference){
+  .hero-controls [data-track] span{transition:width .32s cubic-bezier(.22,.68,.36,1),background-color .2s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-controls [data-track][aria-current] span{background:#ffdb86}
+  .hero-controls [data-track][aria-current] i{display:none}
+}
+@media(forced-colors:active){
+  .hero-controls [data-track] span{forced-color-adjust:none;background:ButtonText}
+  .hero-controls [data-track][aria-current] span{background:Highlight}
+  .hero-controls [data-track][aria-current] i{display:none}
+  .hero-controls button:focus-visible{outline-color:Highlight}
 }
 @media(prefers-reduced-motion:no-preference){
   .hero-carousel .hero.is-current{transition:opacity .92s cubic-bezier(.42,0,.35,1)}
