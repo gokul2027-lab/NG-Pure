@@ -289,3 +289,8 @@ body:has(#preview-cart[open],#preview-checkout[open]) .ng-cursor{display:none}
   #preview-checkout .checkout-heading{gap:0}
   #preview-checkout .checkout-complete{min-height:0;overflow:auto}
 }
+
+/* The success state should hug its content, not retain the checkout form height.
+   Keep the confirmation scrollable on very short phones. */
+#preview-checkout.is-confirmed{height:fit-content}
+#preview-checkout.is-confirmed .checkout-complete{flex:0 1 auto;min-height:0}
