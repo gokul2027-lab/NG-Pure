@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.50 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.51 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Left-aligned numeric banner pagination
+
+Added a reference-inspired compact cream pill immediately below each banner description, with a large bold current number, slash and small total (01 / 03, 02 / 03, 03 / 03). The numbers belong to each actual slide, so they follow the existing crossfade, swipe and manual selection without a new timer or script. The slide's existing accessible position label remains authoritative. On fine-pointer desktop the pill occupies an additional zero-height grid row to preserve the approved heading/description vertical centre, while the focused CTA sits beside it; on smaller/coarse-pointer layouts the pill sits in normal flow beside the CTA. Keep prior bottom clickable gold/cream progress markers, hidden banner arrows, autoplay, floating CTA and all other page designs. Changed index.html, template-parts/home.html, style.css (1.3.51) and six shared stylesheet cache references. Local markup, numbering, scoping, cache and JS syntax checks passed. Base main 11081c0 verified against local hashes; GitHub API sync and live desktop check follow. WordPress staging/production unchanged.
 
 ### 2026-12-19 · Restore the approved homepage
 
