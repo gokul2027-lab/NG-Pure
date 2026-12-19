@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.57
+Version: 1.3.58
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -354,9 +354,9 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   .desktop-nav,.nav-actions .contact-button{display:none}
   .mobile-nav{display:block}.brand img{width:52px}
   .nav-actions{gap:4px}
-  /* Compact two-stroke menu, with a brand-coloured open state and a native
-     details/summary disclosure. Keep its existing 44px touch target. */
-  .mobile-nav summary{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;list-style:none;cursor:pointer;line-height:1;color:var(--red);background:var(--paper);border:1px solid #b9241838;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  /* Give all three compact header actions the approved menu circle.
+     Scope the selector so the cart-button reset cannot remove its outline. */
+  .site-header :is(.mobile-nav summary,.nav-search summary,.cart-link){display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;list-style:none;cursor:pointer;line-height:1;color:var(--red);background:var(--paper);border:1px solid #b9241838;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .mobile-nav summary::marker{content:""}
   .mobile-nav summary::-webkit-details-marker{display:none}
   .mobile-nav .menu-icon{position:relative;display:block;width:23px;height:24px;pointer-events:none}
@@ -366,19 +366,19 @@ main section h2 em{font-style:italic;font-weight:400;color:var(--red)}
   .mobile-nav[open]>summary{background:var(--red);border-color:var(--red);color:var(--paper)}
   .mobile-nav[open] .menu-icon>span:first-child{transform:translateY(4px) rotate(45deg)}
   .mobile-nav[open] .menu-icon>span:last-child{width:23px;transform:translateY(-4px) rotate(-45deg)}
-  .mobile-nav summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .site-header :is(.mobile-nav summary,.nav-search summary,.cart-link):focus-visible{outline:2px solid var(--red);outline-offset:3px}
   @media(hover:hover) and (pointer:fine){
-    .mobile-nav:not([open]) summary:hover{background:var(--peach);border-color:#b9241866}
+    .site-header :is(.mobile-nav:not([open]) summary,.nav-search summary,.cart-link):hover{background:var(--peach);border-color:#b9241866}
   }
   @media(prefers-reduced-motion:no-preference){
-    .mobile-nav summary{transition:background-color 230ms ease,border-color 230ms ease,color 230ms ease}
+    .site-header :is(.mobile-nav summary,.nav-search summary,.cart-link){transition:background-color 230ms ease,border-color 230ms ease,color 230ms ease}
     .mobile-nav .menu-icon>span{transition:width 280ms cubic-bezier(.22,1,.36,1),transform 280ms cubic-bezier(.22,1,.36,1)}
   }
   @media(forced-colors:active){
-    .mobile-nav summary{border-color:ButtonText;color:ButtonText}
+    .site-header :is(.mobile-nav summary,.nav-search summary,.cart-link){border-color:ButtonText;color:ButtonText}
     .mobile-nav[open]>summary{background:Highlight;color:HighlightText;border-color:Highlight}
     .mobile-nav .menu-icon>span{forced-color-adjust:none}
-    .mobile-nav summary:focus-visible{outline-color:Highlight}
+    .site-header :is(.mobile-nav summary,.nav-search summary,.cart-link):focus-visible{outline-color:Highlight}
   }
   .mobile-nav nav{position:absolute;z-index:5;top:100%;left:0;background:var(--paper);width:min(280px,100%);padding:10px 16px;box-shadow:0 6px 20px #0002;border-radius:0 0 12px 12px}
   .mobile-nav a{display:flex;align-items:center;min-height:44px;border-radius:8px;padding:6px 10px}
