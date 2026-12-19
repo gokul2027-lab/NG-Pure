@@ -1,16 +1,10 @@
 .product-search{display:grid;place-items:center;width:44px;height:44px;color:var(--red)}
 /* Measurements from the 1440px contact frame, capped at the homepage shell. */
-.talk,.connect,.social{--unit:clamp(.65px,.06944444vw,1px);padding-block:calc(80 * var(--unit))}
+.talk,.connect{--unit:clamp(.65px,.06944444vw,1px);padding-block:var(--ng-section-space)}
 .talk{background:var(--peach);scroll-margin-top:90px}
 .talk-layout{display:grid;grid-template-columns:48.3% 45.42%;column-gap:5.93%}
-.talk-copy{display:flex;flex-direction:column;align-items:flex-start}
-.talk-copy .crumbs{background:none;color:inherit;font-size:max(12px,calc(14 * var(--unit)));line-height:1.5;margin-bottom:calc(21 * var(--unit))}
-.crumbs::before,.crumbs::after{content:none}
-.crumbs a{text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
-.talk-copy h1{font:400 calc(68 * var(--unit))/1.06 var(--heading);color:black;text-shadow:0 4px 54px #0003;margin-bottom:calc(20 * var(--unit))}
-.talk-copy em{color:var(--red)}
-.talk-copy p{font-size:max(14px,calc(20 * var(--unit)));line-height:1.45;max-width:95%;opacity:.82;margin-bottom:18px}
+.talk-copy{display:flex;flex-direction:column;align-items:flex-start;--page-title-size:clamp(36px,4.7vw,68px)}
+.talk-copy .page-intro-copy{max-width:95%;margin-bottom:18px}
 .talk-copy img{margin:auto auto 0;width:96%;height:auto}
 #enquiry{--pad:calc(40 * var(--unit));position:relative;background:#790d12;color:white;border-radius:calc(20 * var(--unit));padding:var(--pad);align-self:start}
 #enquiry h2{font:600 calc(23 * var(--unit))/1.3 var(--heading);color:white;text-shadow:none;margin:0 0 calc(14 * var(--unit))}
@@ -25,12 +19,12 @@
 #enquiry label span{position:absolute;left:0;top:calc(24 * var(--unit));pointer-events:none;opacity:.82;font-size:max(13px,calc(18 * var(--unit)));line-height:1.5;transform-origin:left top}
 #enquiry :is(input,textarea):is(:focus,:not(:placeholder-shown),:autofill)+span{transform:translateY(calc(-22 * var(--unit))) scale(.76)}
 #enquiry :is(input,textarea):focus{outline:0;border-color:var(--yellow);box-shadow:0 1px var(--yellow)}
-#enquiry .button{margin-top:calc(50 * var(--unit));width:100%;min-height:calc(55 * var(--unit));padding-block:6px;background:#eabe2d;font-size:max(13px,calc(17 * var(--unit)))}
+#enquiry .button{margin-top:calc(50 * var(--unit));width:100%;min-height:max(49px,calc(55 * var(--unit)));padding-block:6px;background:var(--yellow);font-size:max(13px,calc(17 * var(--unit)))}
 #draft-info{position:absolute;bottom:calc(var(--pad) + 63 * var(--unit));left:5%;width:90%;text-align:center;line-height:1.2;font-size:clamp(12px,1vw,14px);opacity:0}
 #enquiry:focus-within #draft-info{opacity:.9}
 .connect-title{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:calc(56 * var(--unit))}
-#chat-title{font-size:calc(58 * var(--unit));margin:0}
-.connect-title p{width:40.5%;font:400 max(13px,calc(17 * var(--unit)))/1.75 Prociono,Georgia,serif;margin:0;opacity:.82}
+#chat-title{margin:0}
+.connect-title p{width:40.5%;font:400 var(--ng-copy-size)/var(--ng-copy-leading) var(--body);margin:0;opacity:.8}
 .connect-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(20 * var(--unit))}
 .connect-grid a{
   position:relative;display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;overflow:hidden;
@@ -40,9 +34,8 @@
 .connect-grid img{position:absolute;bottom:0;right:0;width:29%;height:auto;z-index:-1}
 .channel,.forward{width:calc(48 * var(--unit));height:calc(48 * var(--unit));padding:calc(11 * var(--unit));border-radius:50%;background:#ce9125;fill:white;margin-bottom:20px}
 .forward{position:absolute;right:calc(30 * var(--unit));width:calc(54 * var(--unit));height:calc(54 * var(--unit));background:var(--red);color:white;fill:none;padding:calc(14 * var(--unit))}
-.connect-grid h3{margin:auto 0 calc(12 * var(--unit));font:400 calc(30 * var(--unit))/1.15 var(--heading);color:black}
+.connect-grid h3{margin:auto 0 calc(12 * var(--unit));font:500 calc(30 * var(--unit))/1.15 var(--heading);color:var(--ink)}
 .connect-grid span{font-size:max(13px,calc(18 * var(--unit)));line-height:1.45;color:#3b4051;overflow-wrap:anywhere;max-width:100%}
-.social{background:var(--yellow)}
 .dialog .icon-button{float:right;width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:var(--red);font-size:26px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){
   #enquiry label span,.connect-grid a,.forward{transition:transform .3s var(--motion-ease),box-shadow .3s ease}
@@ -50,25 +43,16 @@
   .connect-grid a:is(:hover,:focus-visible) .forward{transform:translateX(4px)}
 }
 
-@media(min-width:941px){
-  .talk-layout,.connect,.social>.shell{width:min(81.94444%,1180px)}
-  .social .eyebrow{min-width:calc(190 * var(--unit));min-height:calc(53 * var(--unit));padding:6px 12px;font-size:max(11px,calc(14.56 * var(--unit)));margin-bottom:calc(16 * var(--unit))}
-  #journey-title{font-size:calc(50 * var(--unit));margin-bottom:calc(16 * var(--unit))}
-  .social .section-intro p{max-width:calc(550 * var(--unit));font-size:max(12px,calc(16 * var(--unit)));line-height:1.65}
-  .social-grid{margin:calc(30 * var(--unit)) 0;gap:calc(20 * var(--unit))}
-  .social>.shell>.button{min-width:calc(267 * var(--unit));min-height:calc(49 * var(--unit));font-size:max(13px,calc(17 * var(--unit)));padding:6px 15px}
-}
 @media(max-width:940px){
   .talk,.connect{--unit:.8px}
   .talk-layout{grid-template-columns:1fr;gap:32px;max-width:600px}
   .talk-copy img{display:none}
-  .talk-copy p{margin:0;font-size:17px}
+  .talk-copy .page-intro-copy{margin:0}
   #enquiry :is(input,textarea),#enquiry label span{font-size:16px}
   #enquiry h2{font-size:22px}
   #enquiry .button{min-height:48px;font-size:16px}
   #draft-info{bottom:calc(var(--pad) + 53px)}
   .connect-title{margin-bottom:32px}
-  #chat-title{font-size:clamp(34px,4.8vw,45px)}
   .connect-title p{font-size:16px}
   .connect-grid h3{font-size:21px}
   .connect-grid a{padding:18px}
@@ -88,8 +72,7 @@
   .product-search{width:34px}
 }
 @media(max-width:600px){
-  .talk-copy h1{font-size:clamp(29px,9.1vw,52px)}
-  .talk,.connect{padding-block:38px}
+  .talk-copy{--page-title-size:var(--ng-title-size)}
   #enquiry{--pad:22px}
   #enquiry :is(input,textarea){min-height:60px}
   #enquiry .button{margin-top:46px}

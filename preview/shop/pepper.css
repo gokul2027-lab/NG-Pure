@@ -1,10 +1,6 @@
 /* 1180 px desktop shell with the photo aligned to the purchase controls. */
 .product-search{display:grid;place-items:center;width:44px;height:44px;color:var(--red)}
-.pepper-detail{padding:60px 0 100px}
-.hero.crumbs{background:none;color:var(--ink);font-size:15px;line-height:1.6;overflow:visible;margin-bottom:46px}
-.hero.crumbs::before,.hero.crumbs::after{content:none}
-.crumbs a{text-decoration:none;color:inherit}
-.crumbs a:hover{color:var(--red)}
+.pepper-detail{padding:clamp(32px,4.17vw,60px) 0 var(--ng-section-space)}
 .detail-layout{display:grid;grid-template-columns:minmax(0,580fr) minmax(0,550fr);gap:4.24%;align-items:start}
 .pack-gallery{position:sticky;top:110px}
 .pack-frame,.pack-thumbs button{background:#2d1500;border-radius:15px;overflow:hidden;aspect-ratio:1.225}
@@ -20,9 +16,8 @@
   .pack-gallery img{transition:transform .35s ease}
   .pack-thumbs button:hover img{transform:scale(1.07)}
 }
-.pepper-info{font:400 16.38px/1.6667 var(--body)}
-.pepper-info h1{font:500 clamp(34px,3.5vw,50px)/1.2 var(--heading);margin:0 0 20px}
-.pepper-info p,.pepper-notes ul{margin:0;color:rgb(42 32 12 / 80%)}
+.pepper-info{font:400 var(--ng-copy-size)/var(--ng-copy-leading) var(--body);--page-title-size:var(--ng-section-title-size)}
+.pepper-info p:not(.page-intro-copy),.pepper-notes ul{margin:0;color:rgb(42 32 12 / 80%)}
 .unit-price{margin:30px 0 32px;padding:20px 0 32px;border-block:1px solid rgb(42 32 12 / 16%)}
 .unit-price strong{display:block;font:700 50px/1.2 var(--body);letter-spacing:-.035em;color:var(--red);margin-bottom:18px}
 .pepper-info label{display:block;font-weight:700;font-size:18px;margin-bottom:16px}
@@ -43,8 +38,7 @@
 .pepper-notes li::marker{font-size:.65em}
 @media(max-height:750px){.pack-gallery{position:static}}
 @media(max-width:900px){
-  .pepper-detail{padding:36px 0 62px}
-  .hero.crumbs{margin-bottom:30px}
+  .pepper-detail{padding:36px 0 var(--ng-section-space)}
   .pack-thumbs{gap:8px;margin-top:12px}
   .unit-price{padding:16px 0;margin:22px 0}
   .unit-price strong{font-size:40px;margin-bottom:8px}
@@ -55,10 +49,9 @@
 @media(max-width:720px){
   .detail-layout{grid-template-columns:1fr;gap:32px}
   .pack-gallery{position:static}
-  .pepper-detail{padding:24px 0 48px}
-  .hero.crumbs{margin-bottom:20px;font-size:14px}
+  .pepper-detail{padding:24px 0 var(--ng-section-space)}
   .pack-thumbs button{border-radius:9px}
-  .pepper-info h1{margin-bottom:14px;font-size:clamp(30px,8vw,40px)}
+  .pepper-info{--page-title-size:clamp(30px,8vw,40px)}
   .pepper-info h1 br{display:none}
   .pepper-info{font-size:16px}
   .pepper-notes h2{margin-bottom:10px}

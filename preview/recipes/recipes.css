@@ -1,18 +1,15 @@
 .product-search{display:grid;place-items:center;width:44px;height:44px;color:var(--red)}
 .recipe-intro,.explore{background:var(--peach)}
 .recipe-intro .shell{display:grid;grid-template-columns:55% 44%;justify-content:space-between;align-items:center;min-height:clamp(390px,35.3vw,508px);padding-block:48px}
-.recipe-intro nav{font-size:14px;margin-bottom:clamp(18px,2.5vw,36px)}
-.recipe-intro nav a{text-decoration:none}
-.recipe-intro h1{font-size:clamp(36px,4.7vw,68px);line-height:1.07;margin-bottom:20px}
-.recipe-intro em{color:var(--red)}
-.recipe-intro p{max-width:530px;font-size:18px;line-height:1.65;opacity:.82;margin:0}
+.recipe-intro{--page-title-size:clamp(36px,4.7vw,68px)}
+.recipe-intro .page-intro-copy{max-width:530px}
 .recipe-intro img{width:100%}
 .recipe-intro img{mask-image:linear-gradient(90deg,transparent,#000 1%,#000 99%,transparent),linear-gradient(transparent,#000 1%,#000 99%,transparent);mask-composite:intersect}
-main section h2{font-size:clamp(34px,4vw,58px);margin-bottom:36px}
-main .eyebrow{min-width:188px;min-height:58px;margin-bottom:12px}
-.recipe-feature,.explore{padding-block:clamp(52px,5.56vw,80px)}
+.recipe-feature,.explore{padding-block:var(--ng-section-space)}
 .recipe-feature{text-align:center;position:relative;overflow:hidden}
-.recipe-feature article{position:relative;display:grid;grid-template-columns:44.3% 1fr;align-items:center;width:min(1240px,calc(100% - 64px));margin:auto;background:#780e12 url('../../assets/pepper-decoration.svg') center/100% 100% no-repeat;border-radius:20px;color:white;text-align:left;overflow:hidden}
+.recipe-feature .section-intro{margin-bottom:32px}
+.recipe-feature .eyebrow,.explore .eyebrow{margin-bottom:var(--ng-heading-gap)}
+.recipe-feature article{position:relative;display:grid;grid-template-columns:44.3% 1fr;align-items:center;width:min(1180px,calc(100% - 64px));margin:auto;background:#780e12 url('../../assets/pepper-decoration.svg') center/100% 100% no-repeat;border-radius:20px;color:white;text-align:left;overflow:hidden}
 .recipe-feature article img{width:100%;height:100%;object-fit:cover}
 .dish-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(18px,2vw,30px)}
 .recipe-feature .dish-copy{padding:40px clamp(36px,5.55vw,80px)}
@@ -23,7 +20,6 @@ main .eyebrow{min-width:188px;min-height:58px;margin-bottom:12px}
 :is(.dish-copy,.product-copy) small::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:1.4px solid var(--clock,var(--red));background:linear-gradient(var(--clock,var(--red)) 0 0) 50% 25%/1px 5px no-repeat,linear-gradient(45deg,transparent 40%,var(--clock,var(--red)) 40% 60%,transparent 60%) 72% 72%/4px 4px no-repeat}
 .recipe-feature small{--clock:#eac32d}
 .dish-copy .button{min-height:55px;min-width:184px}
-.recipe-feature .button{background:#eac32d}
 .explore{background:var(--peach) url('../../assets/why-decoration.svg') center bottom/316px auto no-repeat;padding-bottom:124px}
 .explore h2{margin-bottom:0}
 .explore .product-visual{width:100%;padding:0;cursor:pointer}
@@ -41,24 +37,19 @@ body:has(.method[open]){overflow:hidden}
 @media(max-width:960px){
   .dish-copy .button{min-width:0;min-height:48px}
   .recipe-feature .dish-copy{padding:32px}
-  .recipe-intro p{font-size:16px}
 }
 @media(max-width:760px){
   .recipe-intro .shell,.recipe-feature article{grid-template-columns:1fr}
   .recipe-intro .shell{gap:28px;padding-block:30px 40px}
   .recipe-intro img{max-width:350px;justify-self:center}
-  .recipe-intro h1{font-size:clamp(28px,9.35vw,52px)}
-  .recipe-intro p{max-width:480px}
+  .recipe-intro{--page-title-size:var(--ng-title-size)}
+  .recipe-intro .page-intro-copy{max-width:480px}
   .recipe-feature article{width:min(480px,100%);margin:auto}
   .recipe-feature{padding-inline:16px}
   .recipe-feature article img{height:auto}
   .recipe-feature .dish-copy{padding:24px}
-  .explore h2,.recipe-feature h2{font-size:clamp(30px,8vw,42px);margin-bottom:28px}
   .explore{padding-bottom:96px;background-size:240px auto}
-  main .eyebrow{min-width:155px;min-height:46px;font-size:13px}
   .product-search{width:34px}
 }
 .dialog .icon-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:var(--red);font-size:26px;line-height:1;cursor:pointer}
 .gallery-close{float:right}
-.recipe-intro .crumbs{background:none;color:inherit}
-.recipe-intro .crumbs::before,.recipe-intro .crumbs::after{content:none}

@@ -1,13 +1,10 @@
 /* Our Story shares the theme shell, type, button and section styles. */
-.about-page{--section-gap:clamp(48px,6vw,80px);overflow-wrap:break-word}
+.about-page{--section-gap:var(--ng-section-space);overflow-wrap:break-word}
 .about-intro{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding-block:clamp(32px,4vw,56px)}
-.about-intro h1{font-size:clamp(40px,5.28vw,76px);line-height:1.02;margin-bottom:22px}
-.about-intro em{color:var(--red)}
-.about-intro nav{font-size:15px;margin-bottom:38px}
-.about-intro nav a{color:var(--red);text-decoration:none}
-.about-intro nav a:hover{text-decoration:underline}
+.about-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.about-copy .page-title{margin:0 0 var(--ng-banner-action-gap);line-height:1.04}
 /* Figma banner CTAs — solid red/gold pills with directional arrows. */
-.about-actions{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px}
+.about-actions{display:flex;gap:24px;flex-wrap:wrap;margin-top:0}
 .about-actions .button{min-height:55px;padding:10px 26px;gap:11px;border:0;white-space:nowrap;font:400 20px/24px Prociono,Georgia,serif}
 .about-actions .button.red{width:194px;max-width:100%}
 .about-actions .about-read{width:228px;max-width:100%;background:#ffb602;color:var(--ink)}
@@ -21,10 +18,6 @@
 .about-story{scroll-margin-top:16px}
 .about-story,.about-process,.about-purpose{padding-block:var(--section-gap)}
 .about-page :is(.about-story,.about-purpose) .section-intro{max-width:720px;margin-bottom:48px}
-@media(min-width:1001px){
-
-  .about-intro h1{line-height:.95}
-}
 @media(max-width:1000px){
   .about-actions{gap:12px}
   .about-actions .button{min-height:48px;padding:10px 18px;font-size:16px;line-height:22px;gap:8px}
@@ -33,9 +26,8 @@
 @media(max-width:720px){
   .about-intro{grid-template-columns:1fr}
   .about-intro{padding-top:24px;text-align:center}
-  .about-intro h1{font-size:clamp(36px,11.4vw,56px)}
-  .about-intro nav{margin-bottom:24px}
-  .about-actions{justify-content:center;margin-top:24px;gap:10px}
+  .about-copy{align-items:center}
+  .about-actions{justify-content:center;gap:10px}
   .about-still{width:min(96%,400px);margin-inline:auto}
   .about-page :is(.about-story,.about-purpose) .section-intro{margin-bottom:30px}
 }
@@ -48,9 +40,6 @@
 .has-art .about-art{visibility:visible}
 .has-art .about-still{display:none}
 .has-art .about-intro{min-height:40.13672vw;grid-template-columns:50% 1fr;padding-block:clamp(24px,3vw,48px)}
-.has-art .about-intro h1{font-size:clamp(38px,5.28vw,76px)}
-.has-art .about-intro nav{margin-bottom:clamp(20px,2.64vw,38px)}
-.has-art .about-actions{margin-top:clamp(18px,2.36vw,34px)}
 @media(min-width:721px) and (max-width:1000px){
   .has-art .about-actions{gap:8px}
   .has-art .about-actions .button{padding-inline:12px;font-size:15px;min-height:44px}
@@ -58,16 +47,14 @@
 @media(max-width:720px){
   .about-hero.has-art{display:flex;flex-direction:column}
   .has-art .about-intro{grid-template-columns:1fr;min-height:0;padding:28px 0 0}
-  .has-art .about-intro h1{font-size:clamp(36px,11.4vw,56px)}
   .has-art .about-art{position:relative;order:2;aspect-ratio:1.4;z-index:0;mask-image:linear-gradient(transparent,#000 23%)}
   .about-art img{position:absolute;inset:0;object-position:right center}
 }
 
 /* Our Beginning — 1180px content area */
-.about-story.shell{container-type:inline-size;padding-block:clamp(56px,6.7vw,92px) clamp(64px,7.3vw,100px)}
+.about-story.shell{container-type:inline-size;padding-block:var(--ng-section-space)}
 .about-page .about-story .section-intro{margin-bottom:8cqw}
-.about-story .eyebrow{min-width:0;min-height:0;padding:1.35cqw 1.7cqw;font-size:1.16cqw;margin-bottom:1.25cqw}
-.about-story h2{font-size:4.07cqw;line-height:1.28;margin:0;text-shadow:0 12px 27px #48200625}
+.about-story .section-intro .page-section-heading{margin-bottom:0}
 .origin{touch-action:pan-y pinch-zoom}
 .origin-track{display:flex;gap:6px;width:100%;margin:-22px 0 calc(5.15cqw - 22px)}
 .origin-track [data-track]{display:grid;place-items:center;background:none;border:0;padding:0;height:44px;cursor:pointer;border-radius:5px}
@@ -96,8 +83,6 @@
   @keyframes origin-in{from{opacity:0;translate:0 6px}}
 }
 @container(max-width:990px){
-  .about-story .eyebrow{font-size:12px;padding:12px 16px;margin-bottom:14px}
-  .about-story h2{font-size:clamp(26px,4.5cqw,42px)}
   .origin-slide p{font-size:16px;margin-top:0}
   .origin-slide h3{font-size:3cqw}
 }
@@ -164,8 +149,7 @@
 /* What we believe: 1180px shell, 28px photo inset, 56px copy inset. */
 .about-purpose .shell{container-type:inline-size}
 .about-page .about-purpose .section-intro{margin-bottom:clamp(28px,4cqw,48px)}
-.about-purpose .eyebrow{min-width:0;min-height:0;padding:clamp(12px,1.36cqw,16px) clamp(16px,1.7cqw,20px);font-size:clamp(12px,1.15cqw,13.6px);margin-bottom:clamp(12px,1.25cqw,15px)}
-.about-purpose #purpose-title{font-size:clamp(30px,4.07cqw,48px);line-height:1.27;margin:0;text-wrap:balance}
+.about-purpose #purpose-title{margin:0;text-wrap:balance}
 .about-purpose #purpose-title em{display:block}
 .about-purpose article{
   display:grid;grid-template-columns:minmax(0,1fr) 47cqw;

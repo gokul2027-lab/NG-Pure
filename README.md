@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.52 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.53 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Shared page typography and spacing
+
+Refined the About hero using the supplied Figma screenshot: consistent dark breadcrumb with bold current page, corrected title capitalization, matching line-height and explicit vertical gaps in a flex stack instead of overlapping/collapsing margins. The original red/gold pills, arrows, artwork and links are preserved. Added shared inner-page typography and spacing tokens to style.css, based on the approved homepage; applied them to About, Shop, Black Pepper detail, Recipes and Contact. Kept page-specific content, layout and special-purpose controls. Removed standalone overrides that made the Contact Instagram section different from all other pages; it now uses the same grain, shell, headings, gallery, CTA and responsive rules. Standardized font loading, breadcrumb/section heading styles and section spacing; Recipes uses the homepage shell and shared yellow CTA. The homepage only receives a cache/version bump; its visual rules, template and content remain intact. Updated the five inner-page stylesheets, six page HTML cache references and theme 1.3.53. Figma node lookup failed and the connector reported its Starter plan rate limit, so measured spacing is inferred from the supplied crop; exact full-frame Figma verification remains pending. Base main 1c47d46 verified against local file hashes. HTML checks passed for all six pages (unique IDs, shared header/footer, Instagram cards, breadcrumbs, heading classes and accessible control references including dynamically injected cart), CSS brace balance and JS syntax passed. Local rendered QA could not start because the Chromium launcher binary is missing; browser review is pending publishing. Changes are staged on a separate GitHub branch for owner approval. No WordPress production deployment.
 
 ### 2026-12-19 · About hero Figma CTA buttons
 
