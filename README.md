@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.46 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.47 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,11 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Hide banner navigation arrows
+
+At the owner's request, hide both previous/next arrow buttons in the homepage hero at every viewport size, using the banner-only selector in style.css (including removal from keyboard focus). Retain the three clickable leaf/progress indicators, arrow-key handling on these controls, touch swipe, autoplay, crossfade and floating CTA. Arrow buttons remain in the markup for the existing script; all other carousels and product/review/gallery arrows are unchanged. Bumped theme 1.3.47 and the six style.css preview cache references; scripts and artwork unchanged. Previous d9158b8 alignment was published and visually confirmed at 8.87% left inset and 50% vertical center on all slides. Scoped style and control markup checks passed; Pages publication and desktop visual check follow. Base main d9158b8; GitHub API sync. No WordPress production changes.
+
 
 ### 2026-12-19 · Banner text reference alignment
 
