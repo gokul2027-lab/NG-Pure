@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.48 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.49 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,12 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Kerala heritage homepage trial
+
+At the owner's request, test a modern Kerala-inspired decorative layer on the homepage before extending it to other pages. Original transparent WebP artwork: a pookkalam-inspired floral medallion (assets/kerala-pookkalam.webp) and mural-inspired pepper-vine linework (assets/kerala-pepper-vine.webp). Kasavu-inspired narrow gold textile bands accent the benefits ticker, values section and homepage footer; centered gold lozenge dividers ornament existing section headings. The floral artwork is faded into the corners of the existing FSSAI and Instagram backgrounds, with a pepper-vine beside the story image on wide screens and a subtle vine in the values section. Story image receives a fine gold outline. All ornament layers are decorative, noninteractive, static, scale down for narrow screens and are disabled in forced colours. Keep the approved banner, artwork, layout, section colours, cards, hover effects, and navigation. Only the homepage and its footer have the new scope classes (index.html and template-parts/home.html); the other pages are unchanged visually. Bumped style.css to 1.3.49 and refreshed six stylesheet cache references.
+
+Local asset decode/size, CSS balance, scope, template, cache consistency and JS syntax checks passed. Original raster motifs are new art, not replacements for photographs or brand assets. Base main 77f8926 was verified against local source hashes; both asset blobs were verified against local hashes. GitHub API sync and Pages desktop review follow. Do not extend the trial to other pages until approved. WordPress staging and production unchanged.
 
 ### 2026-12-19 · Compact banner slide indicators
 
