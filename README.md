@@ -90,6 +90,10 @@ For each change, update the current status, affected instructions and progress l
 
 ## Progress log
 
+### 2026-12-19 · About hero Figma CTA buttons
+
+Matched the supplied Figma screenshot of the two About banner actions: solid red Shop Spices pill with a right arrow and solid golden-yellow (#FFB602) Read Our Story pill with a downward arrow and dark text. Desktop proportions are 194 × 55 and 228 × 55 px with a 24 px gap, inferred from the supplied scaled crop. Compact layouts retain responsive spacing and at least 44 px button height. Reused the existing text-roll, hover and keyboard focus behavior, links and smooth scroll with no shared-style or homepage edits. Updated preview/our-story/about.html and about.css (1.4.17-figma-buttons); source check and GitHub main sync from b9adca6. GitHub Pages visual check follows deployment. No WordPress production changes.
+
 ### 2026-12-19 · Remove numeric banner pagination
 
 The owner requested removal of the numeric pill. Restored the approved pre-pagination banner markup and CSS from 11081c0, including the focus-only CTA position, existing clickable slide progress indicators, hidden arrows and smooth autoplay; other page layouts and scripts remain unchanged. Updated index.html, template-parts/home.html, style.css (1.3.52) and six stylesheet cache references. Verified local baseline against main a8e7518 and checked that restored files match 11081c0 after normalizing cache/version tokens. GitHub API non-force sync follows; Pages deployment and WordPress staging are separate. No production WordPress changes.

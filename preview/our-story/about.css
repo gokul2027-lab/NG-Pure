@@ -6,9 +6,15 @@
 .about-intro nav{font-size:15px;margin-bottom:38px}
 .about-intro nav a{color:var(--red);text-decoration:none}
 .about-intro nav a:hover{text-decoration:underline}
-.about-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
-.about-read{color:var(--maroon);border:1px solid var(--maroon)}
-.about-read:hover{background:var(--paper)}
+/* Figma banner CTAs — solid red/gold pills with directional arrows. */
+.about-actions{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px}
+.about-actions .button{min-height:55px;padding:10px 26px;gap:11px;border:0;white-space:nowrap;font:400 20px/24px Prociono,Georgia,serif}
+.about-actions .button.red{width:194px;max-width:100%}
+.about-actions .about-read{width:228px;max-width:100%;background:#ffb602;color:var(--ink)}
+.about-actions .about-read::after{rotate:90deg}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .about-actions .about-read:hover::after{translate:0 3px}
+}
 .about-still{position:relative;isolation:isolate;background:var(--peach)}
 .about-spices{width:100%;height:auto;mix-blend-mode:multiply}
 .about-still .about-mark{position:absolute;width:30%;height:auto;left:30%;top:4%;transform:rotate(-5deg);filter:drop-shadow(0 7px 9px #52130028)}
@@ -18,10 +24,11 @@
 @media(min-width:1001px){
 
   .about-intro h1{line-height:.95}
-  .about-actions .button{min-height:55px;font:400 17px/24px Prociono,Georgia,serif}
 }
-@media(max-width:900px){
-  .about-actions .button{padding-inline:15px;font-size:16px}
+@media(max-width:1000px){
+  .about-actions{gap:12px}
+  .about-actions .button{min-height:48px;padding:10px 18px;font-size:16px;line-height:22px;gap:8px}
+  .about-actions .button.red,.about-actions .about-read{width:auto}
 }
 @media(max-width:720px){
   .about-intro{grid-template-columns:1fr}
