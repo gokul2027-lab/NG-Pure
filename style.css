@@ -1,7 +1,7 @@
 /*
 Theme Name: NG Pure
 Description: NG Pure storefront and WooCommerce homepage.
-Version: 1.3.55
+Version: 1.3.56
 Text Domain: ng-pure
 */
 :root{--paper:#f5eee3;--peach:#f6e1ce;--ink:#2a200c;--red:#b92418;--maroon:#7a140c;--yellow:#ffc107;--green:#36693d;--card:#faf8f4;--heading:"Playfair Display",Georgia,serif;--body:"Inria Serif",Georgia,serif}
@@ -537,15 +537,27 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 .hero-scene .hero-landscape{object-fit:cover;object-position:65% center;max-width:none}
 .hero-scene .hero-layout{height:100%}
 .hero-scene h2{font-weight:500}
-/* Original gold leaf progress rails, positioned from the active paragraph's
-   real left edge. The animated leaf follows the existing eight-second clock. */
-.hero-carousel{--hero-track-width:clamp(62px,6vw,84px)}
-.hero-controls:not([hidden]){display:flex;align-items:center;justify-content:flex-start;position:absolute;left:var(--hero-controls-left,32px);bottom:clamp(8px,1.3vw,20px);z-index:3;height:44px;width:max-content;pointer-events:none}
-.hero-controls.is-positioned{top:var(--hero-controls-top);bottom:auto}
+/* Fixed banner navigation: the leaf rails and original arrow pair share a
+   single row, 60px above the bottom edge on every slide and viewport. */
+.hero-carousel{
+  --hero-track-width:clamp(62px,6vw,84px);
+  --hero-controls-inset:max(32px,calc((100% - 1180px)/2));
+  --hero-controls-bottom:60px;
+  --hero-controls-height:48px;
+}
+.hero-controls:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;position:absolute;inset-inline:var(--hero-controls-inset);bottom:var(--hero-controls-bottom);z-index:3;height:var(--hero-controls-height);pointer-events:none}
 .hero-controls button{pointer-events:auto}
-.hero-carousel .hero-controls .feature-arrow{display:none;pointer-events:none}
-.hero-controls [data-track]{display:grid;place-items:center start;background:none;border:0;padding:0;width:var(--hero-track-width);height:44px;cursor:pointer;border-radius:5px;filter:drop-shadow(0 1px 3px #170a02);touch-action:manipulation}
+.hero-tracks,.hero-arrows{display:flex;align-items:center}
+.hero-tracks{flex:0 1 auto;min-width:0}
+.hero-arrows{flex:none;gap:10px}
+.hero-carousel .hero-controls .feature-arrow{position:relative;inset:auto;transform:none;flex:none}
+@media(min-width:1001px) and (min-height:501px){
+  /* Same capped 1440px canvas and 55.41667% × 16% copy offset as .hero-copy. */
+  .hero-carousel{--hero-controls-inset:calc(max(0px,(100% - 1440px)/2) + min(8.866667%,127.68px))}
+}
+.hero-controls [data-track]{display:grid;place-items:center start;background:none;border:0;padding:0;flex:0 1 var(--hero-track-width);width:var(--hero-track-width);min-width:44px;height:44px;cursor:pointer;border-radius:5px;filter:drop-shadow(0 1px 3px #170a02);touch-action:manipulation}
 .hero-controls button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.hero-controls .feature-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .hero-controls [data-track] span{position:relative;width:calc(100% - 12px);height:2px;background:#fff7e789;border-radius:2px}
 .hero-controls [data-track]:hover span{background:#fff7e7}
 .hero-controls [aria-current] span{background:#ffda8077}
@@ -556,10 +568,10 @@ dialog.ng-video-popup{position:fixed;inset:0;margin:auto;width:min(960px,92vw,ca
 .hero-controls i::after{content:"";position:absolute;right:-7px;bottom:1px;width:16px;height:16px;background:currentColor;clip-path:path("M8 16 C8 7 2 5 0 5 Q0 13 7 14 L7 16 Z M8 16 Q7 6 16 2 Q16 12 9 14 L9 16 Z")}
 @media(max-width:1000px),(max-height:500px){
   .hero-carousel{--hero-track-width:clamp(44px,18vw,76px)}
-  .hero-controls:not([hidden]){left:var(--hero-controls-left,32px)}
 }
 @media(max-width:720px){
-  .hero-controls:not([hidden]){left:var(--hero-controls-left,16px)}
+  .hero-carousel{--hero-controls-inset:16px}
+  .hero-arrows{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-controls [data-track][aria-current] span{background:#ffcd47}
@@ -674,9 +686,8 @@ html.ng-loading .ng-reel-follower,body:has(dialog[open]) .ng-reel-follower{displ
 }
 
 
-/* The in-flow touch CTA follows the leaf rails; the fine-pointer desktop
-   copy remains centered without making the decorative rails take layout space. */
-.hero-carousel .hero-copy p{margin-bottom:58px}
+/* Keep the in-flow touch CTA clear of the fixed navigation row. */
+.hero-carousel .hero-copy p{margin-bottom:clamp(16px,2vw,30px)}
 
 /* Desktop hover CTA: the hit area remains over the whole slide, but the
    hidden circular link no longer counts towards the copy's vertical height. */
@@ -767,8 +778,7 @@ main .page-section-heading em{font-style:italic;font-weight:400;color:var(--red)
   .gallery-expand{min-width:44px;min-height:44px}
 }
 @media(max-width:559px){
-  /* The leaf rails sit in the reserved copy gap; retain breathing space under the art. */
-  .hero-carousel .hero-layout{padding-bottom:22px}
+  /* Retain breathing space below the product art. */
   .hero-carousel .hero-pouch{margin-bottom:8px}
   .hero-carousel .hero-scene .hero-layout{align-content:start}
   .hero-carousel .hero-copy{min-width:0}
@@ -795,3 +805,8 @@ main .page-section-heading em{font-style:italic;font-weight:400;color:var(--red)
   .gallery-expand{min-width:44px;min-height:44px}
   .dialog .icon-button{min-width:44px;min-height:44px}
 }
+
+
+/* Reserve the fixed control row on compact and in-flow CTA layouts. The
+   higher-specificity desktop floating-CTA rule preserves the centered copy. */
+.hero-carousel .hero-layout{padding-bottom:calc(var(--hero-controls-bottom) + var(--hero-controls-height) + 16px)}

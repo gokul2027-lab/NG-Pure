@@ -478,34 +478,6 @@ function ngSmoothBadgeMotion(follower) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reduced.matches, visible = true, current = 0, clock, start;
   let outgoing = null, pending = null, fadeTimer = null;
-  // Anchor the visible rails to the active copy, including the capped desktop
-  // canvas and wrapped mobile paragraphs. Reserve space in CSS for the touch CTA.
-  let alignFrame = 0;
-  function alignControls() {
-    if (alignFrame) cancelAnimationFrame(alignFrame);
-    alignFrame = requestAnimationFrame(() => {
-      alignFrame = 0;
-      const paragraph = slides[current].querySelector('.hero-copy p');
-      if (!paragraph) return;
-      const banner = root.getBoundingClientRect();
-      const copy = paragraph.getBoundingClientRect();
-      const top = Math.min(copy.bottom - banner.top + 8, banner.height - controls.offsetHeight - 8);
-      controls.style.setProperty('--hero-controls-left', (copy.left - banner.left) + 'px');
-      controls.style.setProperty('--hero-controls-top', Math.max(0, top) + 'px');
-      controls.classList.add('is-positioned');
-    });
-  }
-  if ('ResizeObserver' in window) {
-    const controlsObserver = new ResizeObserver(alignControls);
-    controlsObserver.observe(root);
-    slides.forEach(slide => {
-      const copy = slide.querySelector('.hero-copy');
-      if (copy) controlsObserver.observe(copy);
-    });
-  }
-  window.addEventListener('resize', alignControls, {passive: true});
-  document.fonts?.ready.then(alignControls);
-
   const fineHover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
   const follower = document.createElement('span');
   follower.className = 'ng-reel-follower ng-hero-follower';
@@ -528,15 +500,14 @@ function ngSmoothBadgeMotion(follower) {
   function setHoverMode() {
     root.classList.toggle('has-floating-cta', fineHover.matches);
     hideBadge();
-    alignControls();
   }
   setHoverMode();
   function moveBadge(event) {
     if (!fineHover.matches || event.pointerType !== 'mouse') {
-      if (root.classList.contains('has-floating-cta')) { root.classList.remove('has-floating-cta'); alignControls(); }
+      if (root.classList.contains('has-floating-cta')) { root.classList.remove('has-floating-cta'); }
       return hideBadge();
     }
-    if (!root.classList.contains('has-floating-cta')) { root.classList.add('has-floating-cta'); alignControls(); }
+    if (!root.classList.contains('has-floating-cta')) { root.classList.add('has-floating-cta'); }
     if (document.hidden || document.documentElement.classList.contains('ng-loading') ||
         document.querySelector('dialog[open]')) return hideBadge();
     x = event.clientX;
@@ -616,7 +587,6 @@ function ngSmoothBadgeMotion(follower) {
       if (i === current) tracks[i].setAttribute('aria-current', 'true');
       else tracks[i].removeAttribute('aria-current');
     });
-    alignControls();
     clock = tracks[current].querySelector('i').animate([
       {transform:'translateX(12%)'}, {transform:'translateX(100%)'}
     ], {duration:8000, fill:'both'});
@@ -647,7 +617,7 @@ function ngSmoothBadgeMotion(follower) {
     }
   });
   root.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse') { root.classList.remove('has-floating-cta'); hideBadge(); alignControls(); }
+    if (e.pointerType !== 'mouse') { root.classList.remove('has-floating-cta'); hideBadge(); }
     start = e.isPrimary && e.pointerType === 'touch' && !e.target.closest('button,a')
       ? {id:e.pointerId, x:e.clientX, y:e.clientY} : null;
   });
