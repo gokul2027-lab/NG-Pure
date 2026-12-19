@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.51 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.52 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Remove numeric banner pagination
+
+The owner requested removal of the numeric pill. Restored the approved pre-pagination banner markup and CSS from 11081c0, including the focus-only CTA position, existing clickable slide progress indicators, hidden arrows and smooth autoplay; other page layouts and scripts remain unchanged. Updated index.html, template-parts/home.html, style.css (1.3.52) and six stylesheet cache references. Verified local baseline against main a8e7518 and checked that restored files match 11081c0 after normalizing cache/version tokens. GitHub API non-force sync follows; Pages deployment and WordPress staging are separate. No production WordPress changes.
 
 ### 2026-12-19 · Left-aligned numeric banner pagination
 
