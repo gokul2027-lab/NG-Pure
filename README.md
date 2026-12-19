@@ -2,7 +2,7 @@
 
 [Preview the NG Pure homepage on GitHub Pages](https://gokul2027-lab.github.io/NG-Pure/)
 
-**19 December 2026 · Theme 1.3.54 · Homepage built locally · GitHub repository connected**
+**19 December 2026 · Theme 1.3.55 · Homepage built locally · GitHub repository connected**
 
 NG Pure is a Kerala spice brand. This project turns its approved Figma homepage into a responsive WordPress theme with WooCommerce. Wayanadan Black Pepper is the featured product. The intended destination is ngpure.com on Hostinger. No live deployment has been verified.
 
@@ -64,7 +64,7 @@ For a fresh clone or staging site, install the theme under wp-content/themes/ng-
 | Area | Expected behaviour |
 | --- | --- |
 | Typography and buttons | Playfair Display headings, Inria Serif body, green angled labels, red italic emphasis, pill buttons and consistent thin arrow icons. Warm paper #F5EEE3 and peach #F6E1CE. |
-| Motion | Sections are immediately visible, without scroll-triggered reveals; keep the continuous benefits ticker and approved banner slider/hover motion. Match slider navigation controls: mirrored rounded corners, cream/maroon surfaces, a gold edge, fine directional arrows and a short arrow glide. Respect reduced motion. |
+| Motion | Sections are immediately visible, without scroll-triggered reveals; keep the continuous benefits ticker and approved banner slider/hover motion. Match the first slider navigation controls: round cream/yellow feature and story buttons, round white testimonial arrows, and cream gallery arrows with the original shared directional icon. The homepage uses the gold moving-leaf progress rails aligned beneath the active slide description; banner arrow buttons stay hidden. Respect reduced motion. |
 | Food safety | Both cards rest at #F5EEE3 without a shadow. Hover or keyboard focus adds a dark lower shadow, 4 px lift and subtle 1.012 scale to the entire card; the colour and individual image scale remain unchanged. Keep the FSSAI logo and licence panel. The entire rounded down-arrow cue moves vertically at the second card's right edge. |
 | First harvest and products | Featured pepper on maroon. Black Pepper, Cardamom, Cloves and Bay Leaves use the same interactions. Resting cards and image panels use #FAF8F4. Hover adds peach, a dark image edge, lift and zoom. |
 | Our Story and values | A subtle 1 px divider spans the product grid, with 80 px above and below on desktop. Zoom the story illustration inside its frame. Keep the four value cards' red, yellow, purple and green lower shadows visible at rest. Lift on hover. |
@@ -89,6 +89,10 @@ If origin/main exists, inspect its history and compare its tree with local main.
 For each change, update the current status, affected instructions and progress log in the same batch. Include date, files, reason, checks, Git status and next steps. Keep the latest entry first. Record commit IDs for earlier work when known. Use git log for the current commit to avoid a self-referential hash. Keep the preview copy and ZIP aligned. Report failed checks and pending pushes plainly.
 
 ## Progress log
+
+### 2026-12-19 · Restore original navigation arrows and left-aligned moving leaf
+
+Restored the first navigation arrow designs directly from the pre-redesign Git source af6093b: round cream previous/yellow next featured and story controls, white circular testimonial buttons, original round gallery buttons and shared masked line arrow. Preserved original navigation directions, focus indicators and touch target sizes (at least 44px). Replaced the compact diamond/lozenge banner markers with the exact earlier cream/gold progress rails, 2px line and animated 16px leaf artwork from e35c8a1. The existing 8-second slide timer now moves the leaf along each active rail; clicking, keyboard navigation, swipe and smooth fades remain unchanged, and the banner arrows remain hidden. Align the actual first rail with the active description via measured DOM geometry, update on resize, slide changes and font/layout changes, and place the controls immediately under the subheading. The desktop floating CTA retains the approved vertically centered text; on touch/reduced motion there is space before the in-flow CTA, with a keyboard fallback beside the rails on wide desktop. Updated style.css (theme 1.3.55), motion.css, motion.js, About CSS and the six preview cache/navigation keys. The homepage template already contains the same three track markup; no changes needed there. Node syntax, CSS structural, three-track/hidden-arrow markup, route/cache and relative asset checks passed. Base main 00f21ab verified against working file hashes. Previous deployment 00f21ab passed all 42 rendered checks and the compact demo confirmation at 320px/360px; test the new leaf geometry and navigation on the deployed preview once published. WordPress production remains unchanged.
 
 ### 2026-12-19 · Published responsive review and mobile checkout verification
 
